@@ -46,3 +46,5 @@ Some other common commands:
   * `git reset --hard origin/master`
 - To list remote branches:
   * `git branch -r`
+- To remove untracked (but not ignored) files, like after a merge:
+  * `git clean -f` (or `git clean -n` to see what will be removed first)
