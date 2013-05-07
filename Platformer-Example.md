@@ -56,6 +56,11 @@
 - determineResultOfCollision()
 - overlaps()
 
+## Services
+
+- graphics
+- keyboard
+
 ## Layout
 
 - process: Switch on model.gameState
@@ -82,7 +87,7 @@
           - set: 
             - model.level.hero.lives--
             - model.gameState = "play"
-            - model.level.hero.position = generateSafePosition()
+            - model.level.hero.position = tools.generateSafePosition()
         - false:
           - set: model.gameState = "title"
   - play: 
@@ -91,18 +96,18 @@
     - action: draw background
     - bind: from model.level.blocks.bricks where onScreen(brick.position, constants.sizes.brick) select brick 
       - action: draw block (type = brick, position = brick.position)
-    - bind: from model.level.blocks.bricks where overlaps(model.level.hero.position, constants.sizes.hero, brick, constants.sizes.brick]) select brick 
+    - bind: from model.level.blocks.bricks where tools.overlaps(model.level.hero.position, constants.sizes.hero, brick, constants.sizes.brick]) select brick 
       - action: handle block collision (model.level.hero, brick)
-    - bind: from model.level.enemies where onScreen(enemy.position, constants.sizes[enemy.type)]) select enemy 
+    - bind: from model.level.enemies where tools.onScreen(enemy.position, constants.sizes[enemy.type)]) select enemy 
       - action: draw enemy
-    - process: If hasWon(model.level.hero, model.levels.size)
+    - process: If tools.hasWon(model.level.hero, model.levels.size)
       - set: model.gameState = "win"
-    - bind: from model.level.enemies where overlaps(model.level.hero.position, constants.sizes.hero, enemy.position, constants.sizes[enemy.type)]) select enemy, index(enemy) as enemyIndex 
-      - process: Switch on determineResultOfCollision(model.level.hero, model.enemy)
+    - bind: from model.level.enemies where tools.overlaps(model.level.hero.position, constants.sizes.hero, enemy.position, constants.sizes[enemy.type)]) select enemy, index(enemy) as enemyIndex 
+      - process: Switch on tools.determineResultOfCollision(model.level.hero, model.enemy)
         - "kill":
           - set: remove model.level.enemies[enemyIndex]
         - "die":
           - set: model.gameState = "dead"
-    - process: if !onScreen(hero.position)
+    - process: if !tools.onScreen(hero.position)
       - set: model.gameState = "dead"
 
