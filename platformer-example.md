@@ -1,0 +1,6 @@
+- Switch on state
+  - title: Show title screen
+  - win: Show winning screen
+  - lose: Show losing screen
+  - play: 
+    - 
