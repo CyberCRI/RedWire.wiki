@@ -1,11 +1,14 @@
 ## Model
 
+```coffeescript
   {
     gameState: "title"
   }
+```
 
 ## Constants
 
+```coffeescript
   { 
     levels: [
       {
@@ -35,6 +38,7 @@
       brick: [10, 10]
       goomba: [10, 10]
   }
+```
 
 ## Assets
 
@@ -43,6 +47,14 @@
   - goomba
   - brick
   - ...
+
+## Tools (functions)
+
+- generateSafePosition()
+- onScreen()
+- hasWon()
+- determineResultOfCollision()
+- overlaps()
 
 ## Layout
 
@@ -79,6 +91,8 @@
     - action: draw background
     - bind: from model.level.blocks.bricks where onScreen(brick.position, constants.sizes.brick) select brick 
       - action: draw block (type = brick, position = brick.position)
+    - bind: from model.level.blocks.bricks where overlaps(model.level.hero.position, constants.sizes.hero, brick, constants.sizes.brick]) select brick 
+      - action: handle block collision (model.level.hero, brick)
     - bind: from model.level.enemies where onScreen(enemy.position, constants.sizes[enemy.type)]) select enemy 
       - action: draw enemy
     - process: If hasWon(model.level.hero, model.levels.size)
@@ -89,20 +103,6 @@
           - set: remove model.level.enemies[enemyIndex]
         - "die":
           - set: model.gameState = "dead"
+    - process: if !onScreen(hero.position)
+      - set: model.gameState = "dead"
 
-## TODO: 
-
-- Add collisions with bricks
-- Falling through floor
-
-
-## Notes for Yann:
-
-- include place for comments everywhere
-  - assets, constants, model, layout (both nodes and edges), functions
-- include debugging information:
-  - patches sent to the model for a given action
-  - patch conflict
-  - syntax error
-  - exception 
-- include constants (similar to model, but cannot be changed by actions)
