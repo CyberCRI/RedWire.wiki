@@ -1,11 +1,48 @@
 ## Model
 
-- hero
-  - lives
-  - position
-- enemies
-- blocks
-- gameState
+  {
+    gameState: "title"
+  }
+
+## Constants
+
+  { 
+    levels: [
+      {
+        hero: 
+          lives: 3
+          position: [10, 50]
+        enemies: [
+          { 
+            type: "goomba"
+            position: [100, 50]
+          },
+          { 
+            type: "goomba"
+            position: [200, 50]
+          },
+          ...
+        ]
+        blocks: 
+          bricks: [ [0, 50], [10, 50], [20, 50], ... ]
+          ...
+        ]
+        size: [1000, 500]
+      }
+    ]
+    sizes:
+      hero: [10, 20]
+      brick: [10, 10]
+      goomba: [10, 10]
+  }
+
+## Assets
+
+- images:
+  - hero
+  - goomba
+  - brick
+  - ...
 
 ## Layout
 
@@ -13,7 +50,7 @@
   - title: 
     - process: Do for some time 
       - action: Show title screen
-    - set: model.hero.lives = constants.lives
+    - set: model.level = constants.levels[0]
   - win: 
     - process: Sequence
       - process: Do for some time 
@@ -28,30 +65,41 @@
     - process: Sequence
       - process: Do for some time 
         - action: Show dying screen
-      - process: Switch on (model.hero.lives > 0)
+      - process: Switch on (model.level.hero.lives > 0)
         - true:
           - set: 
-            - model.hero.lives--
+            - model.level.hero.lives--
             - model.gameState = "play"
-            - model.hero.position = generateSafePosition()
+            - model.level.hero.position = generateSafePosition()
         - false:
           - set: model.gameState = "title"
   - play: 
     - action: handle direction movement (keyboard)
     - action: draw hero (graphics)
     - action: draw background
-    - bind: from model.blocks where onScreen(block.position, block.size) select block 
-      - action: draw block
-    - bind: from model.enemies where onScreen(enemy.position, enemy.size) select enemy 
+    - bind: from model.level.blocks.bricks where onScreen(brick.position, constants.sizes.brick) select brick 
+      - action: draw block (type = brick, position = brick.position)
+    - bind: from model.level.enemies where onScreen(enemy.position, constants.sizes[enemy.type)]) select enemy 
       - action: draw enemy
-    - process: If hasWon(model.hero)
+    - process: If hasWon(model.level.hero, model.levels.size)
       - set: model.gameState = "win"
-    - process: If hasDied(model.hero)
-      - set: model.gameState = "dead"
+    - bind: from model.level.enemies where overlaps(model.level.hero.position, constants.sizes.hero, enemy.position, constants.sizes[enemy.type)]) select enemy, index(enemy) as enemyIndex 
+      - process: Switch on determineResultOfCollision(model.level.hero, model.enemy)
+        - "kill":
+          - set: remove model.level.enemies[enemyIndex]
+        - "die":
+          - set: model.gameState = "dead"
+
+## TODO: 
+
+- Add collisions with bricks
+- Falling through floor
 
 
 ## Notes for Yann:
 
+- include place for comments everywhere
+  - assets, constants, model, layout (both nodes and edges), functions
 - include debugging information:
   - patches sent to the model for a given action
   - patch conflict
