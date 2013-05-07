@@ -22,17 +22,39 @@ The approach of gamEvolve is not to abandon the imperative language and librarie
 
 First, all state is immutable and sequenced. At each loop of the program, the program sends a set of patches to the state, that are then applied to create the new state. The old state is kept, however, so that the programmer can go back in time and replay the situation, or change the code and see what would have happened. 
 
+![state_sequence](images/diagrams/state_sequence.png)
+
 If multiple patches are sent, they are applied in parallel. If any patches try to modify the same part of the state during the same loop, the conflict is detected and signaled.
+
+![state_conflict](images/diagrams/state_conflict.png)
 
 Next, all patches are tracked based on what code changed it. This allows the programmer to track down what code changed a particular part of the state after the fact, and to silence (or mute) the changes of particular code to diagnose incorrect behavior.
 
 ### Code
 
-Following a best practice in game development, the code of the game loop is structured as a tree. Most nodes of this tree are _actions_, which have a single `update` function that is called every loop. Actions can only act on the environment via  their parameters. In the spirit of dependency injection, these parameters can be bound to different sources, such as state, constants, assets, and even expressions of functions. When the action modifies a parameter that is linked to the state, the change is sent as a patch to be applied for the next loop. No other action in the tree sees the change until then. It is as if all actions are run in parallel.
+Following a best practice in game development, the code of the game loop is structured as a tree. Most nodes of this tree are _actions_, which have a single `update` function that is called every loop. Actions can only act on the environment via  their parameters. In the spirit of dependency injection, these parameters can be bound to different sources, such as state, constants, assets, and even expressions of functions. 
 
-By default, all actions are run at every loop, but this can be controlled by _processes_. Processes are used to align several actions into a sequence, to run a certain action only for a given amount of time, and to handle errors. Before running the actions, processes are asked which of their children are activated. After being run, actions and processes send signals - such as `DONE` or `ERROR`- up to their parents. After the child actions complete, the parent processes are informed of the signals provided by their children, and can take action such as modify the state so that at the next loop a different action will be activated.
+![action_params](images/diagrams/action_params.png)
 
-Another type of node is _bind_, which can be used in two ways. First, they can be used to define symbols and provide parameter values for nodes beneath them in the tree. For example, the symbol `font` could be bound to `"Arial"` so that all child nodes will use this as a default value. A more advanced use is to apply the same child actions with multiple sets of parameter values. For example, the "Draw Goomba" action could be run for each of the goombas in an array. Similar to LINQ expressions, bind nodes are written as queries. Continuing the previous example, the bind expression could be written to only select goombas that are on the screen at the time. 
+When the action modifies a parameter that is linked to the state, the change is sent as a patch to be applied for the next loop. No other action in the tree sees the change until then. It is as if all actions are run in parallel.
+
+![action_state](images/diagrams/action_state.png)
+
+By default, all actions are run at every loop, but this can be controlled by _processes_. Processes are used to align several actions into a sequence, to run a certain action only for a given amount of time, and to handle errors. 
+
+![process_time](images/diagrams/process_time.png)
+
+Before running the actions, processes are asked which of their children are activated. After being run, actions and processes send signals - such as `DONE` or `ERROR`- up to their parents. After the child actions complete, the parent processes are informed of the signals provided by their children, and can take action such as modify the state so that at the next loop a different action will be activated.
+
+![process_sequence](images/diagrams/process_sequence.png)
+
+Another type of node is _bind_, which can be used in two ways. First, they can be used to define symbols and provide parameter values for nodes beneath them in the tree. For example, the symbol `font` could be bound to `"Arial"` so that all child nodes will use this as a default value. 
+
+![bind_var](images/diagrams/bind_var.png)
+
+A more advanced use is to apply the same child actions with multiple sets of parameter values. For example, the "Draw Goomba" action could be run for each of the goombas in an array. Similar to LINQ expressions, bind nodes are written as queries. Continuing the previous example, the bind expression could be written to only select goombas that are on the screen at the time. 
+
+![bind_from](images/diagrams/bind_from.png)
 
 Since pure functions are a great way to write reusable code with no side effects, gameEvolve lets programmers call these functions within actions, but also in bind expressions. 
 
@@ -40,6 +62,12 @@ Since pure functions are a great way to write reusable code with no side effects
 
 Typical imperative systems handle output through a mix of function calls and state machines (like OpenGL or the HTML Canvas API), and input through events. To provide a simpler abstraction for I/O, gameEvolve takes a different route, and sandboxes I/O within _services_. Actions can read the data that services provide as input, and write to the services output, similar to how state is treated. But since services are not stateful, the input data is recalculated before each new game loop, and the output is handled (or "emptied") at the end of it.
 
-For example, perhaps there is a "Move Mario" action reacts to button presses. By taking in the keyboard service as a parameter, it can check which keys are down and react appropriately. There could also be a "Draw Goomba" action that displays the enemy at its position. It does so by adding a new image to the list of shapes sent to the graphics service.
+For example, perhaps there is a "Move Mario" action reacts to button presses. By taking in the keyboard service as a parameter, it can check which keys are down and react appropriately. 
+
+![service_keyboard](images/diagrams/service_keyboard.png)
+
+There could also be a "Draw Goomba" action that displays the enemy at its position. It does so by adding a new image to the list of shapes sent to the graphics service.
+
+![service_graphics](images/diagrams/service_graphics.png)
 
 One wonderful result of this design is that gamEvolve can record all user input, allowing the programmer to check what would have happened if the game was written differently. Another benefit is that the system can track which action is drawing a given shape on the screen.
