@@ -28,16 +28,16 @@ To review changes:
 1. Switch to the remote branch
   * `git fetch origin`
   * `git checkout MY_BRANCH_NAME`
-2. Perform a code review (see below). Any comments should be put into the pull request. Changes can be pushed to the feature branch. 
+2. Perform a code review (see the [code review guide](https://github.com/CyberCRI/gamEvolve/wiki/Code-review)). Any comments should be put into the pull request. Changes can be pushed to the feature branch. 
 3. Compile
 4. Test the feature.
-5. Run regression tests (below)
+5. Run regression tests ( see the [regression tests guide](https://github.com/CyberCRI/gamEvolve/wiki/Regression-Tests))
 6. If all is well, accept the pull request and delete the remote branch. 
   - Depending on the changes, GitHub may be able to merge automatically. If not, you need to do it yourself:
       * `git checkout master`
       * `git merge MY_BRANCH_NAME`
       * `git push origin master`
-7. Deploy! (see below)
+7. Deploy! (see the [deployment guide](https://github.com/CyberCRI/gamEvolve/wiki/Deployment))
 8. Drink 2 beers
 
 Some other common commands:
