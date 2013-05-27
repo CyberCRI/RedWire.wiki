@@ -9,3 +9,4 @@ Feel free to check these out:
 - [Code Review](https://github.com/CyberCRI/gamEvolve/wiki/Code-review)
 - [Regression Tests](https://github.com/CyberCRI/gamEvolve/wiki/Regression-Tests)
 - [Deployment](https://github.com/CyberCRI/gamEvolve/wiki/Deployment)
+- [Hot Topics](https://github.com/CyberCRI/gamEvolve/wiki/Hot-Topics)
