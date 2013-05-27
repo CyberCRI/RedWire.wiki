@@ -14,3 +14,29 @@ How to make sure, given a computation loop l(t0), and values a(t0), b(t0), c(t0)
   4. deduce position from previous position and new speed  
 
 How would we proceed with an action-based architecture?
+
+##Grouping information (logic, graphic)
+Let's take the *"optics game"* example.  
+The problem with our current action-based architecture is that information about an optical device is scattered across the entire code.  
+There's code relative to devices, managing light transmission, in *drawLight*:  
+
+    if(element.type == "wall")
+    ...
+    else if(element.type == "mirror")
+
+there's code relative to devices, managing drag and drop, in *clickListener* (even though it's redirected through tools):  
+
+    if(that.tools.isMovable(piecePressed, that.params.constants.unmovablePieces)) {
+
+and there's of course code to display devices in *drawPiece*:  
+
+    drawObject("pieces", that.params.type, 1, 50, that.params.col, that.params.row, that.params.constants.cellSize, that.params.constants.upperLeftBoardMargin, that.params.rotation);
+  
+How can we couple, or regroup, graphic and logic data?
+
+##Fusion Action-based + Component-based?
+Let's explore the possibility to merge the advantages of the Action-based architecture (ABA) with the Component-based architecture (CBA). How can we have:
+  - **the CBA grouping of methods and attributes** that enables to have all the code related to an object in 1 place without additional development of GUI
+  - **the ABA deterministic behavior** that makes it easier to debug
+?
+  
