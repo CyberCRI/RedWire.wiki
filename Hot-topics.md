@@ -15,6 +15,19 @@ How to make sure, given a computation loop l(t0), and values a(t0), b(t0), c(t0)
 
 How would we proceed with an action-based architecture?
 
+### Response
+
+The "action-based" architecture gives you a few different ways to compute:
+
+1. "Tools", or pure functions, that compute immediately.
+2. "Actions", which can compute in parallel using the current state, and together create a new state. An action does not have access to another's actions computation result until the next time step. Actions can call tools.
+
+Now back to the physics-engine problem posed. I see two solutions: 
+
+1) Have a "simulate object" action that only takes the past time step into account, and computes the new position (and velocity, etc.) in the new time step. If this simulate object action is run in parallel for each object, the new time step will integrate all the changes.
+
+2) Have one big "simulate everything" function that just calculates the new attributes of every object in the system. It can use any mutable state it wants, since it will be forgotten at the end of the computation. Have this function called by an action in order to update the state at each time step. 
+
 ##Grouping information (logic, graphic)
 Let's take the *"optics game"* example.  
 The problem with our current action-based architecture is that information about an optical device is scattered across the entire code.  
