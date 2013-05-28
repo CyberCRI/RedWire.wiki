@@ -28,6 +28,8 @@ Now back to the physics-engine problem posed. I see two solutions:
 
 2) Have one big "simulate everything" function that just calculates the new attributes of every object in the system. It can use any mutable state it wants, since it will be forgotten at the end of the computation. Have this function called by an action in order to update the state at each time step. 
 
+Which solution is better probably depends on the physics computations involved. If you are using an existing library, for example, the 2nd solution will probably be easier to get working.
+
 ##Grouping information (logic, graphic)
 Let's take the *"optics game"* example.  
 The problem with our current action-based architecture is that information about an optical device is scattered across the entire code.  
@@ -46,6 +48,14 @@ and there's of course code to display devices in *drawPiece*:
     drawObject("pieces", that.params.type, 1, 50, that.params.col, that.params.row, that.params.constants.cellSize, that.params.constants.upperLeftBoardMargin, that.params.rotation);
   
 How can we couple, or regroup, graphic and logic data?
+
+### Response
+
+Right now, the lack of a few key features is keeping us from decoupling the actions from each other in a nice way. Once expressions (#11), when/switch processes (#120), and potentially supernodes (#100) are implemented, we should be able to layout games in more logical ways.
+
+For example, we could layout all mouse interaction in one branch of the graph, drawing in another branch, and physics calculations on yet another. Or, we could group things together by "object", so that the graphics, mouse interaction, and perhaps even physics go together (the physics could be done by defining a new "tool" function that handles a particular type of piece, for example).
+
+However, the "action-based" approach is definitely not an object-oriented or component-based approach. And so there is not necessarily an easy way for an object to come pre-packaged with all the behaviors. On the other hand, we should gain much more flexibility, especially when modifying an existing system.
 
 ##Fusion Action-based + Component-based?
 Let's explore the possibility to merge the advantages of the Action-based architecture (ABA) with the Component-based architecture (CBA). How can we have:
