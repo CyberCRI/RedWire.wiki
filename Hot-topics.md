@@ -63,3 +63,8 @@ Let's explore the possibility to merge the advantages of the Action-based archit
   - **the ABA deterministic behavior** that makes it easier to debug
 ?
   
+### Response
+
+Again, the "action-based" approach is definitely not an object-oriented or component-based approach. The whole point it to decouple functions and the data that they operate on. For more information, please watch http://www.infoq.com/presentations/Simple-Made-Easy  
+
+There may very well be a way to merge the two approaches, but I don't have any ideas on that front.
