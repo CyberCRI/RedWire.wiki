@@ -12,9 +12,27 @@
     - Add "supernodes" or "boards" (#100)
     - Implement drag n' drop (no issue yet)
 
+- Open questions (grey areas)
+    - What's the best way to implement drag n' drop?
+    - How do supernodes work if they have private state? Does this conflict with parallel computation within binds?
+    
+
 ## 2nd step: Implement moving squares game
 - Perhaps done by Yann?
 - New features needed:
     - Link to external data service (http://datahub.io/)
+    - Play-only mode 
+
+- Open questions (grey areas)
+    - What's the best way to record user events and send to data service? 
+
 
 ## 3rd step: Write basic GUI and test it with users (programmers, scientists, students, etc.) 
+
+- New features
+    - Debugging, graph drawing, etc.
+
+- Open questions (grey areas)
+    - How usable is the GUI?
+    - Do users find the platform understandable? Focus on different types of users (not just existing programmers). Throw a game jam.
+    - How long does it take users to transform one game into another?
