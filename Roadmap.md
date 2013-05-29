@@ -18,7 +18,7 @@
     
 
 ## 2nd step: Implement moving squares game
-- Perhaps done by Yann?
+
 - New features needed:
     - Link to external data service (http://datahub.io/)
     - Play-only mode 
