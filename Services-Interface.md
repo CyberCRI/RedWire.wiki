@@ -90,9 +90,9 @@ To draw shapes, use the `drawShape()` tool. This automatically adds the shape to
     c.  `destroy()`: Called when the service should be cleanly stopped (before a reload, for example). All event listeners should be canceled, for example, or DOM elements removed. 
 
 3.  The game loop runs (often many times):
-    a.  `provideData()` is called on each service
-    b.  The game code is run
-    c.  `establishData(data)` is called on each service
+    1.  `provideData()` is called on each service
+    2.  The game code is run
+    3.  `establishData(data)` is called on each service
 
 4. In case of reload, the services are stopped by calling `destroy()` on each one. 
 
