@@ -6,15 +6,15 @@ Furthermore, the only state that a service should contain regards its internal o
 
 The callback that creates the service can receive an "options" parameter that can be used to specify any static configuration for the service (for example, the graphics service has the order and names of layers set in the options).
 
-# Existing services
+## Existing services
 
-## Keyboard service
+### Keyboard service
 
 The keyboard service is input-only. It provides the a single value:
 
 *   `keysDown`: An object containing as keys all the keyboard keys considered pressed for this game loop. To find out which keycode to check for, check out [this keycode table].
 
-## Mouse service
+### Mouse service
 
 The mouse service performs input and output. It provides the following:
 
@@ -22,7 +22,7 @@ The mouse service performs input and output. It provides the following:
 
 *   `position`: An object with `x` and `y` properties, describing the current position of the mouse cursor, relative to the upper-left corner of the game canvas.
 
-## Graphics service
+### Graphics service
 
 The graphics service is input and output, using the Canvas API. It can be configured with two options:
 
@@ -30,15 +30,54 @@ The graphics service is input and output, using the Canvas API. It can be config
 
 *   `layers`: An array of layer names. The order is important, as each layer is considered as on top of the layers preceding it in the list. If no list is given, the services creates a single layer called "default".
 
-On the input side, this configuration is provided to the game code. On the output side, the graphics service looks at a single parameter `shapes`, a list of shapes to draw. Each shape is an object, contains the following parameters:
+On the input side, this configuration is provided to the game code. On the output side, the graphics service looks at a single parameter `shapes`, a list of shapes to draw. Each shape is an object, which can contain the following parameters:
 
-* 
+*   `layer` (optional): The name of the layer that the shape should be drawn on. If not is given, the "default" layer is used.
+*   `order (optional)`: A number. Within a layer, shapes with a higher order are placed on top of lower order ones. Defaults to 0.
+*   `fillStyle` and `strokeStyle`: Contains properties for filling shapes and for drawing around shapes, respectively. One or both can be given. The values can be a CSS color value (as a string) or a gradient (an object).  If none is given, then that operation is not done (for example, if `strokeStyle is defined, but not `fillStyle`, then only the boundary of the shape will be drawn). If it is a gradient, the following properties apply:
+    *   `type`: `radialGradient` or `linearGradient`
+    *   For radial gradients, include the following properties:
+        *   `start`: An object
+            *   `position`: 2-element array
+            *   `radius`: Starting radius
+        *   `end`: An object
+            *   `position`: 2-element array 
+            *   `radius`: Ending radius
+        *   `colorStops`: An array of objects containing
+            *   `position`: A number between 0 and 1
+            *   `color`: A CSS color value (string)
+    *   For linear gradients: 
+        *   `startPosition`: 2-element array 
+        *   `endPosition`: 2-element array 
+        *   `colorStops`: An array of objects containing
+            *   `position`: A number between 0 and 1
+            *   `color`: A CSS color value (string)
+*   `translation` (optional):   A 2-element array
+*   `rotation` (optional):   A number in degrees
+*   `scale` (optional):   A single number or a 2-element array
+*   `composition` (optional):  Sets the "globalCompositionOperation" for that shape. See [Mozilla's demo] for examples. 
+*   `type`: The kind of shape to draw. For each shape, extra properties may apply, as described below:
+    *   `rectangle`: A box. The following properties apply:
+        *   `lineWidth`: The width of the line around the box (requires `strokeStyle` to be defined as well)
+        *   `position`: 2-element array
+        *   `size`: 2-element array
+    *   `image`: A picture, stored an asset. The following properties apply:
+        *   `position`: 2-element array
+    *   `text`: A string or a Javascript value that can be transformed to JSON. The following properties apply:
+        *   `font` (optional): A CSS string
+        *   `textAlign` (optional): "left", "right", or "center"
+    *   `path`: An array of points to draw in a line or polygon. The following properties apply (see [Line styles reference] for more details:
+        *   `lineWidth` (optional): A number
+        *   `lineCap` (optional): "butt", "round", or "square"
+        *   `lineJoint` (optional): "bevel", "round", or "miter"
+        *   `miterLimit` (optional): A number > 0
+    *   `circle`:
+        *   `position`: 2-element array
+        *   `radius`: A number
 
+To draw shapes, use the `drawShape()` tool. This automatically adds the shape to the list of shapes that will be drawn at the end of the execution of the game code.
 
-drawShape()
-
-
-# Creating a new service
+## Creating a new service
 
 1.  Services register with the application using the `registerService()` function of `app.js`. The  function takes two parameters, a name and a callback to create the service.
 
@@ -59,3 +98,5 @@ drawShape()
 
 
 [this keycode table]: http://www.cambiaresearch.com/articles/15/javascript-char-codes-key-codes 
+[Mozilla's demo]: https://developer.mozilla.org/samples/canvas-tutorial/6_1_canvas_composite.html
+[Line styles details]: http://www.whatwg.org/specs/web-apps/current-work/multipage/the-canvas-element.html#line-styles
