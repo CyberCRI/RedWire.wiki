@@ -87,9 +87,9 @@ By default the HTML is placed over the canvas layers using absolute positioning,
 
 The HTML service interface has `out` and `in` objects. The first can be manipulated by game code to tell the service what HTML templates to display, and what data to use for them. The second provides the values entered by the user, useful in the case that the user can manipulate them (using form elements, for example). 
 
-Both `out` and `in` are in the format `{ formName: { asset: "", values: { name: value, ... }, ... }, ...}`
+Both `out` and `in` are in the format `{ templateName: { asset: "", values: { name: value, ... }, ... }, ...}`
 
-*   `formName`: Replace this key with a unique name that you use for your template. 
+*   `templateName`: Replace this key with a unique name that you use for your template. 
 *   `asset`: The name of the HTML asset that is used as a template
 *   `values`: An object mapping attribute names to the data associated with them.
 
@@ -97,27 +97,28 @@ Here is an example HTML template, using a form. To understand it, it is worth lo
 
     <p>Please enter a little information about yourself into the boxes below. Click "continue" when complete.</p>
     <p>Your age is</p>
-    <input data-value="form.age"/>
+    <input data-value="data.age"/>
     <p>Your gender is</p>
-    <input id="radioMale" type="radio" name="gender" data-checked="form.gender" value="male"/>
+    <input id="radioMale" type="radio" name="gender" data-checked="data.gender" value="male"/>
     <label for="radioMale">Male</label>
     <br>
-    <input id="radioFemale" type="radio" name="gender" data-checked="form.gender" value="female"/>
+    <input id="radioFemale" type="radio" name="gender" data-checked="data.gender" value="female"/>
     <label for="radioFemale">Female</label>
     <br>
-    <button data-on-click="form.done">Continue</button>
+    <button data-on-click="data.done">Continue</button>
 
-Notice that all values are bound to the "form" object. Rivets.JS allows other objects to be bound as well, but that is not supported in the current integration.
+Notice that all values are bound to the `data` object. Rivets.JS allows other objects to be bound as well, but that is not supported in the current integration.
 
 Rivets.JS uses direct function calls to handle DOM events, which is not compatible with GamEvolve. Instead, the target of the event (such as `data-on-click="form.done"` in the above example) is treated as a boolean. It is set to true for the tick immediately following the event firing, and false the rest of the time.
 
-The "updateHtmlForm" tool can be useful to gather form data from the player. The first time it is run, it displays the template using the values provided by the model. After that, all data sent by the HTML service are copied over to the model. It takes the following parameters:
+The "updateHtmlTemplate" tool can be useful to gather form data from the player. The first time it is run, it displays the template using the values provided by the model. After that, all data sent by the HTML service are copied over to the model. It takes the following parameters:
 
 *   `htmlService` (inout): A link to the HTML service
 *   `modelValues` (inout) : A link to the data used to fill the template
 *   `assetName` (in): The name of the asset containing the template
-*   `formName` (in): A unique name for the template. 
+*   `templateName` (in): A unique name for the template. 
 
+To format your HTML templates, consider loading a new CSS file, which applies styles to the `#gameContant` div and it's children. 
 
 ## Creating a new service
 
