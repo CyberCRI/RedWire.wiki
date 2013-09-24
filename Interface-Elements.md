@@ -1,0 +1,86 @@
+# Interface elements
+
+## Time control
+
+* Play/pause
+* Step forward/back
+* Slider through time (show thumbnails)
+* Reset button
+
+
+## Saving
+
+* Commit 
+* Branch/fork 
+* Show previous versions?
+
+
+## State
+
+* Before window
+    * Modify/add/remove as a tree
+* After window
+    * Show changes
+* Hover to see what actions did or can change the state
+
+
+## Assets
+
+* Visualize
+    * For images, show thumbnails
+    * For sound, show sound clip (and allow preview?)
+    * For text files, use editor 
+        * Save on change
+* Add/remove
+* Rename
+
+
+## Library 
+
+* Seperate into tools, actions, and processes
+    * Drag and drop into tree
+    * Add new item
+
+
+## Tree
+
+* Show
+    * Title
+    * Documentation?
+    * Type
+    * Activation
+    * Error
+    * Process/action
+    * Highlight when selected elsewhere
+    * Log messages
+* Controls
+    * Solo/mute 
+    * Add/remove
+    * Input and output parameters
+        * Change parameters
+        * Add/remove output parameters
+    * Edit code 
+
+
+## Services
+
+* Mouse
+    * Show mouse position on screen
+* Keyboard
+    * Show keyboard keys
+* HTTP
+    * Ongoing requests and responses
+* Graphics
+    * Trace which actions drew what
+    * Control layers
+        * Add/remove
+        * Hide 
+* Time
+    * Show time 
+
+
+# Use Cases
+
+* Create a new game from scratch
+* Take an existing game and modify it
+* Remix two or more games together
