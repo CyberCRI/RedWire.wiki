@@ -120,15 +120,37 @@ The "updateHtmlTemplate" tool can be useful to gather form data from the player.
 
 To format your HTML templates, consider loading a new CSS file, which applies styles to the `#gameContant` div and it's children. 
 
+### HTTP Service
+
+The HTTP service sends and receives HTTP requests in an asynchronous manner. Behind the scenes, it uses JQuery's AJAX methods.
+
+It doesn't require any configuration options. To use it, add a new key to the `services.http.requests` object. The value should be an object with the following options:
+
+* `url`: String - Should be absolute 
+* `method`: String - `GET`, `POST`, `PUT` or `DELETE`. The default is `GET`. 
+* `data`: String - Will be put into the request body.
+* `contentType`: String - Content type of the request body. The default is `application/x-www-form-urlencoded; charset=UTF-8`
+* `cache`: Boolean - If `false`, the service will attempt to bypass the browser's default caching behavior. The default is `true`.
+
+Once the response comes back, the HTTP service will add a key in the `services.http.responses` object with the following object:
+
+* `status`: String - The HTTP response code.
+* If the request succeeded, then:
+    * `data`: The body of the HTTP response, possibly parsed by JQuery into a JS object.
+* Otherwise:
+    * `error`: The error returned by the server. 
+
+The response is allowed to persist in `services.http.responses` until it is removed by game code.
+
 ## Creating a new service
 
-1.  Services register with the application using the `registerService()` function of `app.js`. The  function takes two parameters, a name and a callback to create the service.
+1.  Services register with the application using the `registerService()` function of `app.js`. The function takes two parameters, a name and a callback to create the service.
 
 2.  Services are created when the game loads (or reloads) by calling the callback function and passing the options object to it. The callback must return an object with three items: 
 
-    a.  `provideData()` - Takes no arguments and returns the data to be given to the game code. For example, the keyboard service provides a list of keys that are down.
+    a.  `provideData(config, assets)` - Takes no arguments and returns the data to be given to the game code. For example, the keyboard service provides a list of keys that are down.
 
-    b.  `establishData(data)`: Takes the data as manipulated by the game code. For example, the graphics service reads the list of shapes to be rendered on the screen.
+    b.  `establishData(data, config, assets)`: Takes the data as manipulated by the game code. For example, the graphics service reads the list of shapes to be rendered on the screen.
 
     c.  `destroy()`: Called when the service should be cleanly stopped (before a reload, for example). All event listeners should be canceled, for example, or DOM elements removed. 
 
