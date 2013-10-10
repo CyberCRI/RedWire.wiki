@@ -128,7 +128,7 @@ It doesn't require any configuration options. To use it, add a new key to the `s
 
 * `url`: String - Should be absolute 
 * `method`: String - `GET`, `POST`, `PUT` or `DELETE`. The default is `GET`. 
-* `data`: String - Will be put into the request body.
+* `data`: String - Will be added to URL as parameters for a GET request, or put into the request body otherwise.
 * `contentType`: String - Content type of the request body. The default is `application/x-www-form-urlencoded; charset=UTF-8`
 * `cache`: Boolean - If `false`, the service will attempt to bypass the browser's default caching behavior. The default is `true`.
 
