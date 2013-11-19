@@ -1,6 +1,4 @@
-# Getting Started
-
-## Prerequisites
+### Prerequisites
 
 * [Node.js](http://nodejs.org/)
 
@@ -9,3 +7,11 @@
 * Install the node modules by running `npm install` within the `platform` folder
 
 * Global installation of CoffeeScript : `sudo npm install -g coffee-script`
+
+### Build
+
+CoffeeScript includes a simple build system called [Cake](http://coffeescript.org/#cake). It allows you to (from the `platform` folder) :
+* Compile the CoffeeScript files into JavaScript : `cake build`
+* Watch CoffeeScript files and compile them every time they are edited : `cake watch`
+
+If you can't run cake, make sure you have correctly setup your **global** (`-g`) installation of CoffeeScript.
