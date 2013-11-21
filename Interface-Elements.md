@@ -8,8 +8,9 @@
 * **Reset button**
 
 
-## Saving
+## Game management
 
+* **List games**
 * **Save** (only available when project belongs to you)
 * **Branch/fork** 
 * Show previous versions as tree
