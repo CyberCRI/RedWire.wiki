@@ -17,7 +17,7 @@
 
 ## State
 
-* Before window
+* **Before window**
     * Modify/add/remove as a tree
 * After window
     * Show changes
@@ -26,20 +26,21 @@
 
 ## Assets
 
+* **List**
+* **Add/remove**
+* Rename
 * Visualize
     * For images, show thumbnails
     * For sound, show sound clip (and allow preview?)
     * For text files, use editor 
         * Save on change
-* Add/remove
-* Rename
-
 
 ## Library 
 
-* Seperate into tools, actions, and processes
+* **Separate into tools, actions, and processes**
     * Drag and drop into tree
     * Add new item
+    * Icons
 
 
 ## Tree
