@@ -2,17 +2,17 @@
 
 ## Time control
 
-* Play/pause
-* Step forward/back
+* **Play/pause**
+* **Step forward/back**
 * Slider through time (show thumbnails)
-* Reset button
+* **Reset button**
 
 
 ## Saving
 
-* Commit 
-* Branch/fork 
-* Show previous versions?
+* **Save** (only available when project belongs to you)
+* **Branch/fork** 
+* Show previous versions as tree
 
 
 ## State
