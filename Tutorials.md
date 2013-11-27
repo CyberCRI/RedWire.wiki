@@ -1,8 +1,8 @@
 # Tutorials
 
-## Getting started
+## Getting Started
 
-As the new visual interface is still under development, it is currently better to create new games for the engine in a text editor.
+_Warning:_ As the new visual interface is still under development, it is currently better to create new games for the engine in a text editor. Also, the games are written using JSON files and short JavaScript functions. We assume here that you already know how to write basic JavaScript and JSON.
 
 Follow the instructions in [Getting Started] in order to download the platform onto your machine. We suggest using Google Chrome to run the game engine, although Firefox is also supported. Most browsers will require you to run a local web server in order to access the code, such as Lighttp, Apache, or Python's SimpleHTTPServer. 
 
@@ -16,7 +16,7 @@ So far, so good, but you only see a white screen because the game currently is n
 
 ### Drawing 
 
-In a text editor, load up the file `platform/site/helloworld/layout.json`. The "layout" describes the bricks of code that are run at each time step (each frame). In its current state, the layout it described in JSON format. We assume here that you know how to write JSON already.
+In a text editor, load up the file `platform/site/helloworld/layout.json`. The "layout" describes the bricks of code that are run at each time step (each frame) in JSON format.
 
 Currently you see only a single brick, an action called `doInParallel`, which simply runs its children. We will now add a child brick which will draw a circle on the screen.
 
@@ -32,7 +32,7 @@ Insert the following as an element in the "children" array:
 
 Save the file and reload the browser, you should see a blue circle on the screen. The "send" brick tells the engine to write values somewhere. The destination is on the left, in this case the graphics service that draws using the canvas. On the right is the value to draw, which is a shape described once again in JSON, and put into a string. 
 
-At this point you can play around with the code within the browser. On the bottom pane, click "Layout". You will see the code you just wrote repeated there in an editor. Everytime you change the code, the engine will take the changes into account. Try changing the color of the circle to red, for example, or adjust the radius.
+At this point you can play around with the code within the browser. On the bottom pane, click "Layout". You will see the code you just wrote repeated there in an editor. Every time you change the code, the engine will take the changes into account. Try changing the color of the circle to red, for example, or adjust the radius.
 
 ### Mouse
 
@@ -271,11 +271,174 @@ You'll also need to add the `activeChild` attribute to the model, which `doInSeq
 }
 ```
 
-
 ### Tools
 
+In addition to the standard JavaScript functions provided by the browser, we can also call our own functions, called Tools. For example, let's change our example to draw the circle a bit away from the mouse cursor:
+
+```javascript
+{
+  "action": "doInParallel",
+  "children": [ 
+    {
+      "send": {
+        "services.graphics.shapes": "{ shape1: { type: 'circle', fillStyle: services.mouse.down && 'green' || 'blue', position: tools.subtractVectors(services.mouse.position, [100, 100]), radius: 100 } }"
+      }
+    }
+  ]
+}
+```
+
+Here, we call `tools.subtractVectors(a, b)`, which takes returns the equivalent of `a - b`, but which must to be expressed in JavaScript as `[a[0] - b[0], a[1] - b[1]]`. 
+
+Another tool that is commonly used is `drawShapes`. This must be called in order to draw several shapes from different blocks.
+
+```javascript
+{
+  "action": "doInParallel",
+  "children": [ 
+    {
+      "send": {
+        "services.graphics.shapes": "tools.drawShape({ type: 'circle', fillStyle: 'blue', position: services.mouse.position, radius: 100 })"
+      }
+    },
+    {
+      "send": {
+        "services.graphics.shapes": "tools.drawShape({ type: 'rectangle', strokeStyle: 'black', lineWidth: 5, position: [100, 100], size: [400, 300] })"
+      }
+    }
+  ]
+}
+```
+
+Tools behave basically the same as standard functions, except they are "pure", meaning that are deterministic and cannot modify their parameters.
 
 ### HTML
+
+The graphics service that we've shown before is practical for drawing shapes, but not for text and for forms. For that, you're better off using HTML and CSS. In the following example, we'll use a HTML file.
+
+If you open asset.json, you'll see two assets referenced. The first is an HTML file called `controls`, and the second is a CSS file.
+
+```javascript
+{
+    "controls": "assets/controls.html",
+    "controlsCss": "assets/controls.css"
+}
+```
+
+Assets are loaded automatically before the game starts. To show the HTML file, we can send it to the HTML service. Switch back to layout.json and add the following:
+
+```javascript
+{
+  "action": "doInParallel",
+  "children": [ 
+    {
+      "send": { 
+        "services.html.send.controls": "{ asset: 'controls' }"
+      }
+    }
+  ]
+}
+```
+
+This shows the HTML. The CSS does not need to be explicitly loaded. If you open up `helloworld/assets/controls.css`, you'll see that the styling is put under the #gameContent tag. This ensures that the style doesn't effect other parts of the game editor.
+
+```css
+#gameContent h1 {
+    position: absolute;
+    top: 25px;
+    left: 330px;
+}
+```
+
+Now let's make the HTML dynamic. First, we'll modify `assets/controls.html`:
+
+```html
+<h1>Hello <span data-text="data.name">World</span>!</h1>
+```
+
+Notice that we added a `span` with a special attribute `data-text`. This signifies that the text in the tag should be replaced with whatever `data.name`is. We then modify the layout like so:
+
+```javascript
+{
+  "action": "doInParallel",
+  "children": [ 
+    {
+      "send": { 
+        "services.html.send.controls": "{ asset: 'controls', values: { name: 'Hector' } }"
+      }
+    }
+  ]
+}
+```
+
+Under `values`, we put all the data that is sent to the HTML template. We can also get information back from the template using forms. Change the HTML to the following:
+
+```html
+<div>
+    <h1>Hello <span data-text="data.name">World</span>!</h1>
+    How do you feel today? 
+    <input data-value="data.feeling"></input>
+</div>
+```
+
+Since we changed the HTML, let's update the CSS too:
+
+```css
+#gameContent div {
+    position: absolute;
+    top: 25px;
+    left: 30px;
+}
+```
+
+And the model:
+
+```javascript
+{
+    "form": {
+        "name": "Hector",
+        "feeling": ""
+    }
+}
+```
+
+With this setup, we can use an action called `doInParallel`. It synchronizes model values with those provided by the template. 
+
+```javascript
+{
+  "action": "doInParallel",
+  "children": [ 
+    {
+      "action": "updateHtmlTemplate",
+      "params": {
+        "in": {
+          "htmlService": "services.html",
+          "modelValues": "model.form",
+          "assetName": "'controls'",
+          "templateName": "'controls'"
+        },
+        "out": {
+          "services.html": "params.htmlService",
+          "model.form": "params.modelValues"
+        }
+      }
+    }
+  ]
+}
+```
+
+When you run this code and enter something into the text box, you'll see the model update with the same value.
+
+Finally, you can use HTML buttons as well. For example, the following button will set the `done` value to `true` when the button is pressed:
+
+```html
+<button data-on-click="data.done">Done</button>
+```
+
+GamEvolve uses the excellent library Rivets.JS for the HTML templating. For more information, check out the their documentation [TODO: add link]. 
+
+
+## Extending 
 
 ### Writing action
 
@@ -285,3 +448,5 @@ You'll also need to add the `activeChild` attribute to the model, which `doInSeq
 
 [TODO: links to wiki]
 [TODO: make sure shapes are always drawn as object or array?]
+[TODO: add issue to execute the game within an iframe so that CSS doesn't hit the editor]
+[TODO: check out rivets with input and output with the same value]
