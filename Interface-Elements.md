@@ -2,22 +2,23 @@
 
 ## Time control
 
-* Play/pause
-* Step forward/back
+* **Play/pause**
+* **Step forward/back**
 * Slider through time (show thumbnails)
-* Reset button
+* **Reset button**
 
 
-## Saving
+## Game management
 
-* Commit 
-* Branch/fork 
-* Show previous versions?
+* **List games**
+* **Save** (only available when project belongs to you)
+* **Branch/fork** 
+* Show previous versions as tree
 
 
 ## State
 
-* Before window
+* **Before window**
     * Modify/add/remove as a tree
 * After window
     * Show changes
@@ -26,20 +27,21 @@
 
 ## Assets
 
+* **List**
+* **Add/remove**
+* Rename
 * Visualize
     * For images, show thumbnails
     * For sound, show sound clip (and allow preview?)
     * For text files, use editor 
         * Save on change
-* Add/remove
-* Rename
-
 
 ## Library 
 
-* Seperate into tools, actions, and processes
+* **Separate into tools, actions, and processes**
     * Drag and drop into tree
     * Add new item
+    * Icons
 
 
 ## Tree
