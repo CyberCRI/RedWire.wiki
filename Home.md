@@ -1,6 +1,6 @@
 Welcome to the gamEvolve wiki!
 
-If you are designing games, start with the [Tutorials](Tutorials).
+If you are designing games, start with the [Tutorials](wiki/Tutorials).
 
 Feel free to check these out:
 
