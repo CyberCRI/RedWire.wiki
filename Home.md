@@ -1,5 +1,7 @@
 Welcome to the gamEvolve wiki!
 
+If you are designing games, start with the [Tutorials](Tutorials).
+
 Feel free to check these out:
 
 - [Getting Started](https://github.com/CyberCRI/gamEvolve/wiki/Getting-Started) Page
