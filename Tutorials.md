@@ -4,13 +4,13 @@
 
 _Warning:_ As the new visual interface is still under development, it is currently better to create new games for the engine in a text editor. Also, the games are written using JSON files and short JavaScript functions. We assume here that you already know how to write basic JavaScript and JSON.
 
-Follow the instructions in [Getting Started] in order to download the platform onto your machine. We suggest using Google Chrome to run the game engine, although Firefox is also supported. Most browsers will require you to run a local web server in order to access the code, such as Lighttp, Apache, or Python's SimpleHTTPServer. 
+Follow the instructions in [Getting Started](Getting-Started) in order to download the platform onto your machine. We suggest using Google Chrome to run the game engine, although Firefox is also supported. Most browsers will require you to run a local web server in order to access the code, such as Lighttp, Apache, or Python's SimpleHTTPServer. 
 
-Assuming your server launches the game on port 8000, you can see the editor by browsing to `http://localhost:8000/`
+Assuming your server launches the game on port 8000, you can see the editor by browsing to (localhost:8000/)[http://localhost:8000/]
 
 ## Hello World
 
-First, switch to the "helloworld" project. You can do this in the editor by changing the URL from `?optics` to `?helloworld`. The interface should load up, and you will see "Game Updated" in the top section of the screen. If you look at the Log in the bottom section, you will see the same message repeated. 
+First, switch to the "helloworld" project. You can do this in the editor by changing the end of URL from `?optics/` to `?helloworld/`. The interface should load up, and you will see "Game Updated" in the top section of the screen. If you look at the Log in the bottom section, you will see the same message repeated. 
 
 So far, so good, but you only see a white screen because the game currently is not doing anything at all!
 
@@ -20,14 +20,19 @@ In a text editor, load up the file `platform/site/helloworld/layout.json`. The "
 
 Currently you see only a single brick, an action called `doInParallel`, which simply runs its children. We will now add a child brick which will draw a circle on the screen.
 
-Insert the following as an element in the "children" array:
+We will insert an element in the "children" array:
 
 ```javascript
+{
+  "action": "doInParallel",
+  "children": [ 
     {
       "send": {
         "services.graphics.shapes": "[{ type: 'circle', fillStyle: 'blue', position: [150, 200], radius: 100 }]"
       }
     }
+  ]
+}
 ```
 
 Save the file and reload the browser, you should see a blue circle on the screen. The "send" brick tells the engine to write values somewhere. The destination is on the left, in this case the graphics service that draws using the canvas. On the right is the value to draw, which is a shape described once again in JSON, and put into a string. 
@@ -310,7 +315,7 @@ Another tool that is commonly used is `drawShapes`. This must be called in order
 }
 ```
 
-Tools behave basically the same as standard functions, except they are "pure", meaning that are deterministic and cannot modify their parameters.
+Tools behave basically the same as standard functions, except they are "pure", meaning that are referentially transparent and cannot modify their parameters.
 
 ### HTML
 
@@ -435,18 +440,21 @@ Finally, you can use HTML buttons as well. For example, the following button wil
 <button data-on-click="data.done">Done</button>
 ```
 
-GamEvolve uses the excellent library Rivets.JS for the HTML templating. For more information, check out the their documentation [TODO: add link]. 
+GamEvolve uses the excellent library [Rivets.JS](http://www.rivetsjs.com/) for the HTML templating. For more information, check out the (their documentation)[http://www.rivetsjs.com/docs/]. 
 
 
 ## Extending 
 
+TODO
+
 ### Writing action
+
+TODO
 
 ### Writing tools
 
+TODO
+
 ## More information
 
-[TODO: links to wiki]
-[TODO: make sure shapes are always drawn as object or array?]
-[TODO: add issue to execute the game within an iframe so that CSS doesn't hit the editor]
-[TODO: check out rivets with input and output with the same value]
+For more information on input/output, including drawing, HTML, charts, mouse and keyboard, check out our [Services Interface](Services-Interface). For a more theoretical brief, look at our [Manifesto](gamEvolve-Manifesto).
