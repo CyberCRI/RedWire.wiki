@@ -6,7 +6,7 @@ _Warning:_ As the new visual interface is still under development, it is current
 
 Follow the instructions in [Getting Started](Getting-Started) in order to download the platform onto your machine. We suggest using Google Chrome to run the game engine, although Firefox is also supported. Most browsers will require you to run a local web server in order to access the code, such as Lighttp, Apache, or Python's SimpleHTTPServer. 
 
-Assuming your server launches the game on port 8000, you can see the editor by browsing to (localhost:8000/)[http://localhost:8000/]
+Assuming your server launches the game on port 8000, you can see the editor by browsing to [localhost:8000/](http://localhost:8000)
 
 ## Hello World
 
@@ -440,7 +440,7 @@ Finally, you can use HTML buttons as well. For example, the following button wil
 <button data-on-click="data.done">Done</button>
 ```
 
-GamEvolve uses the excellent library [Rivets.JS](http://www.rivetsjs.com/) for the HTML templating. For more information, check out the (their documentation)[http://www.rivetsjs.com/docs/]. 
+GamEvolve uses the excellent library [Rivets.JS](http://www.rivetsjs.com/) for the HTML templating. For more information, check out the [their documentation](http://www.rivetsjs.com/docs/). 
 
 
 ## Extending 
