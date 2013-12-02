@@ -442,19 +442,257 @@ Finally, you can use HTML buttons as well. For example, the following button wil
 
 GamEvolve uses the excellent library [Rivets.JS](http://www.rivetsjs.com/) for the HTML templating. For more information, check out the [their documentation](http://www.rivetsjs.com/docs/). 
 
-
 ## Extending 
 
-TODO
-
-### Writing action
-
-TODO
+GamEvolve can be extended by writing your own actions and tools. If need be, you can also write your own input and output services. 
 
 ### Writing tools
 
-TODO
+To write new tools, open up `site/helloworld/tools.js`
+
+### Writing actions
+
+There are two types of actions, those that have children and those who do not. Actions with children can control which of their children are active at a particulier time, whereas actions without children are simply executed once. Let's write one of each. 
+
+First, load up `site/helloworld/actions.js`. Notice that it is a JavaScript file rather than a JSON file as you have seen up to now. That is because it contains JavaScript functions. Add this following just after the last action in the list, `updateHtmlTemplate`:
+
+```javascript
+  sayHi: {
+    paramDefs: { },
+    update: function() { 
+      this.log(GE.logLevels.INFO, "Hi there!");
+    }
+```javascript
+
+
+What we have done is create an action with no parameters which logs messages at every frame (the possible log levels are "ERROR", "WARN", "INFO" and "LOG"). You can see that the `update` function didn't take any arguments, but we can use `this` to access special properties such as `log`. 
+
+In order to use this action, we need to put it in the layout. Let's do that by replacing `layout.json` with the following:
+
+```javascript
+{
+  "action": "sayHi"
+}
+```
+
+You should see "Hi there!" written out to the console. If you hit play, the message will be repeated continously. Now let's say we want it to say our name. In order to get this information, we'll get it sent to us from the model. Change the action in `actions.js` to the following:
+
+```javascript
+  sayHi: {
+    paramDefs: {
+      "name": { direction: "in" }
+    },
+    update: function() { 
+      this.log(GE.logLevels.INFO, "Hi there", this.params.name);
+    }
+  },
+```
+
+We added something to the section `paramDefs`, an object that lists the parameters our action takes. For each, we can give an direction: either "in", "out", or "inout". Parameters labeled `in` are sent to the action, but any modifications the action makes to the parameter are ignored.   
+
+If you reload the browser at this point, you'll see an error message like `Error executing code: Error: Missing input parameter value for action: sayHi`. This is because we need to provide a value for the parameter. One way to do that is to give a default value. Change our action to the following:
+
+```javascript
+  sayHi: {
+    paramDefs: {
+      "name": { direction: "in", "default": "'Jonny Jon'" }
+    },
+    update: function() { 
+      this.log(GE.logLevels.INFO, "Hi there", this.params.name);
+    }
+  },
+``` 
+
+Notice the extra quotes around `Jonny Jon`. This is necessary to define it as a string, rather than a number, an array, or some other kind of value.
+
+We can also wire up the parameter to a value in the model. First, let's change `model.json` to the following:
+
+```javascript
+{
+  "name": "Billy Bob"
+}
+```
+
+and now we'll change `layout.json`:
+
+```javascript
+{
+  "action": "sayHi",
+  "params": {
+    "in": {
+      "name": "model.name"
+     }
+  }
+}
+```
+
+If you reload the browser, you'll see "Hello Billy Bob". Of course, we didn't have to wire up the parameter directly to the model. Instead we could have used a constant value, or a function that modifies a value from the model (such as putting it in uppercase). That's what makes this framework so flexible.
+
+Now let's say we want to number these messages. If you are used to writing JavaScript, you would expect at this point to create a local variable that contains a counter. Because actions cannot contain their own state, we will need that counter stored in the model, and passed to us via the model. 
+
+Let's change out action definition in `actions.js`:
+
+```javascript
+  sayHi: {
+    paramDefs: {
+      "counter": { direction: "inout" }
+    },
+    update: function() { 
+      this.log(GE.logLevels.INFO, "Hi there #", this.params.counter);
+      this.params.counter++;
+    }
+  },
+```
+
+The `counter` parameter is "inout", rather than just in, because we want the action to be able to modify it. This means that we need to wire both the `in` and `out` sections of action in the layout. But first we need to modify the model:
+
+```javascript
+{
+  "counter": 0
+}
+```
+
+and the layout:
+
+```javascript
+{
+  "action": "sayHi",
+  "params": {
+    "in": {
+      "counter": "model.counter"
+    },
+    "out": {
+      "model.counter": "params.counter"
+    }
+  }
+}
+```
+
+Since `counter` is an "inout" parameter, we wired it to the the counter in the `out` section of the action. The `params` argument provides the values of all the "out" and "inout" parameters provided to the action.
+
+When you hit play, you should see the incrementing counter numbers both in the log messages and in the the model itself.
+
+Let's say that we only want this action to execute every 5 frames. There are several ways to do it: 
+
+* Modify the action to only output every 5 times.
+* Use an `if` action as a parent, and set it's condition to `model.counter % 5 > 0`.
+* Write a custom action to act as a parent.
+
+Of these, the second solution is both the quickest, most readable, and the most generic approach. However, in this tutorial we'll take the 3rd solution, writing a custom action, in order to illustrate how to do it.
+
+First, let's modify `actions.js` so that our `sayHi` action takes a name. We'll also add a new action `doOnceInAWhile`: 
+
+```javascript
+  sayHi: {
+    paramDefs: {
+      "name": { direction: "in" }
+    },
+    update: function() { 
+      this.log(GE.logLevels.INFO, "Hi there", this.params.name);
+    }
+  },
+
+  doOnceInAWhile: {
+    paramDefs: {
+      "counter": { direction: "inout" }
+    },
+    listActiveChildren: function() { 
+      if(this.params.counter % 5 > 0) return [];
+      else return this.children;
+    },
+    handleSignals: function() { 
+      this.params.counter++;
+    }
+  },
+```
+
+Since `doOnceInAWhile` is an action with children, it has a different structure. Rather than an `update()` function, it has two other functions: `listActiveChildren()` is called first, to determine which actions will need to be run during this frame. The function should return an array of child names. By default, children are simply named by their place in the array, such as 0, 1, 2, etc. It is also possible to give them custom names by adding a `name` property in their JSON description.
+
+In any case, when `listActiveChildren()` is called, `this.children` contains the array of names for its children. So in our case, we want to return `this.children` when we want our child blocks to be run (we don't care how many children we have), and an empty array (`[]`) when we don't want any of them to be run.
+
+The second function that our new action takes is `handleSignals()`. This function is called _after_ all children blocks have been run. It can be used to modify the model, and also to take into account any signals sent up by the child action. In this case, our action doesn't send any signals, so we'll just increment the counter.
+
+Now we'll modify the layout so that `sayHi` is a child of `doOnceInAWhile`:
+
+```javascript
+{
+  "action": "doOnceInAWhile",
+  "params": {
+    "in": {
+      "counter": "model.counter"
+    },
+    "out": {
+      "model.counter": "params.counter"
+    }
+  },
+  "children": [ 
+    {
+      "action": "sayHi",
+      "params": {
+        "in": {
+          "name": "'Missy'"
+        }
+      }
+    } 
+  ]
+}
+```
+
+Here, we added a "out"
+
+When you reload the browser and run this code, you should see the model updating continously, and the `Hello Missy` message being logged every 5 frames.
+
+Now let's imagine that `sayHi` wants to communicate that it has finished and should be called any more. To do this, we can have it send a _signal_ to its parent. Any value can be sent as a signal, but by default we use the signal `GE.signals.DONE` to indicate that an action has finished. Sending a signal is as easy as returning a value from the `update()` function. Let's modify `actions.js`:
+
+```javascript
+  sayHi: {
+    paramDefs: {
+      "name": { direction: "in" }
+    },
+    update: function() { 
+      this.log(GE.logLevels.INFO, "Hi there", this.params.name);
+      return GE.signals.DONE;
+    }
+  },
+
+  doOnceInAWhile: {
+    paramDefs: {
+      "counter": { direction: "inout" },
+      "continue": { direction: "inout" }
+    },
+    listActiveChildren: function() { 
+      if(!this.params.continue) return [];
+      else if(this.params.counter % 5 > 0) return [];
+      else return this.children;
+    },
+    handleSignals: function() { 
+      if(this.params.counter < 60) {
+        this.params.counter++;
+      } 
+      else {
+        this.params.continue = false;
+        return GE.signals.DONE;
+      }
+
+    }
+  },
+```
+
+You can see that for `sayHi` we have it return the DONE signal at each frame when `update()` is called. We also changed `doOnceInAWhile` to add an extra parameter called `continue`. In the `listActiveChildren()` function we check if the `continue` parameter is false, in which case we always deactivate the children. Finally, the `handleSignals()` function sets the `continue` parameter to false when the counter reaches a certain value. It also returns the DONE signal itself in this case.
+
+If you run this code, you'll see log messages every 5 frames, but only until the counter reaches 60, at which point it will stop.
+
+### Writing services
+
+All input and output (such as graphics, sound, and network requests) go through "services". These services have a special role within the framework, because they operate before and after the game code runs on each frame. Services must keep track of the state of the system and synchronize this state with the game code. Because of this, services must be crafted in a particular way, and are packaged directly with the game engine rather than with a particular game.
+
+To write your own services, check out the [Services Interface documentation](Services-Interface) and the `src/services.coffee` file in the repository.
 
 ## More information
 
 For more information on input/output, including drawing, HTML, charts, mouse and keyboard, check out our [Services Interface](Services-Interface). For a more theoretical brief, look at our [Manifesto](gamEvolve-Manifesto).
+
+
+TODO: bind
+
+TODO: foreach
