@@ -673,7 +673,7 @@ Now we'll modify the layout so that `sayHi` is a child of `doOnceInAWhile`:
 }
 ```
 
-Here, we added a "out"
+Here, we added a "out" parameter that updates model.counter. Within this expression, `params` refers to the "out" parameter, as modified by the action `doOnceInAWhile`.
 
 When you reload the browser and run this code, you should see the model updating continously, and the `Hello Missy` message being logged every 5 frames.
 
