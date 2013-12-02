@@ -454,7 +454,7 @@ To write new tools, open up `site/helloworld/tools.js`. You'll see that tools ar
   givePiDigits: function(digitCount) {
     return Math.PI.toFixed(digitCount);
   },
-``` 
+```
 
 Next, we'll add a variable to the model that we can modify:
 
@@ -462,7 +462,7 @@ Next, we'll add a variable to the model that we can modify:
 {
   "pi": 0
 }
-``` 
+```
 
 And finally we'll wire it up into the layout:
 
@@ -472,7 +472,7 @@ And finally we'll wire it up into the layout:
     "model.pi": "tools.givePiDigits(3)"
   }
 }
-``` 
+```
 
 You can see that using a tool in the layout is as simple as calling it as a "normal" function, as part of the `tools` object. If you reload the browser you'll see `3.142` written to the model.
 
@@ -497,7 +497,7 @@ First, load up `site/helloworld/actions.js`. Notice that it is a JavaScript file
     update: function() { 
       this.log(GE.logLevels.INFO, "Hi there!");
     }
-```javascript
+```
 
 
 What we have done is create an action with no parameters which logs messages at every frame (the possible log levels are "ERROR", "WARN", "INFO" and "LOG"). You can see that the `update` function didn't take any arguments, but we can use `this` to access special properties such as `log`. 
@@ -536,7 +536,7 @@ If you reload the browser at this point, you'll see an error message like `Error
       this.log(GE.logLevels.INFO, "Hi there", this.params.name);
     }
   },
-``` 
+```
 
 Notice the extra quotes around `Jonny Jon`. This is necessary to define it as a string, rather than a number, an array, or some other kind of value.
 
