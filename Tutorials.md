@@ -448,7 +448,42 @@ GamEvolve can be extended by writing your own actions and tools. If need be, you
 
 ### Writing tools
 
-To write new tools, open up `site/helloworld/tools.js`
+To write new tools, open up `site/helloworld/tools.js`. You'll see that tools are written as simple JavaScript functions. Let's create a new tool that returns the number pi to a given number of digits. Add a function to the end of `tools.js` that looks like this:
+
+```javascript
+  givePiDigits: function(digitCount) {
+    return Math.PI.toFixed(digitCount);
+  },
+``` 
+
+Next, we'll add a variable to the model that we can modify:
+
+```javascript
+{
+  "pi": 0
+}
+``` 
+
+And finally we'll wire it up into the layout:
+
+```javascript
+{
+  "send": {
+    "model.pi": "tools.givePiDigits(3)"
+  }
+}
+``` 
+
+You can see that using a tool in the layout is as simple as calling it as a "normal" function, as part of the `tools` object. If you reload the browser you'll see `3.142` written to the model.
+
+From a tool, you can call other tools, using the variable `this.tools`. You can also call the log function using `this.log`. For example:
+
+```javascript
+  givePiDigits: function(digitCount) {
+    this.log(GE.logLevels.INFO, "Looking for pi...");
+    return Math.PI.toFixed(digitCount);
+  },
+```
 
 ### Writing actions
 
