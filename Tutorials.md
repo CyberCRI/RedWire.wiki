@@ -317,6 +317,78 @@ Another tool that is commonly used is `drawShapes`. This must be called in order
 
 Tools behave basically the same as standard functions, except they are "pure", meaning that are referentially transparent and cannot modify their parameters.
 
+### Looping using foreach
+
+Let's say you have a list of objects, and you want to perform the same operation, like generating and drawing a shape, for each one. We could use a tool that generates a this list of shapes, and pass that to `tools.drawShapes()`. Or, we could "loop" over the list with a `foreach` block.
+
+Replace the contents of `layout.json` with the following:
+
+```javascript
+{
+  "foreach": {
+    "from": [100, 200, 300],
+    "bindTo": "offset"
+  },
+  "children": [
+    {
+      "send": {
+        "services.graphics.shapes": "tools.drawShape({ type: 'rectangle', position: [bindings.offset, 100], size: [50, 50], fillStyle: 'green' })" 
+      }
+    }
+  ]
+}
+``` 
+
+The `foreach` block takes at least two parameters: `from` is the array or object that is should loop over, and `bindTo` is the variable (or "binding") that it should the current value into. Like actions, `foreach` blocks can have children. What's special is that within the children, we can access all the variables. In addition, these children have access to the `bindings` object, which in this case contains either 100, 200, or 300. Like the rest of the blocks, children of `foreach` nodes are run concurrently, so you cannot count on them running in a particular sequence.
+
+When you reload the browser you should see 3 green squares drawn on the screen. By adding more values to `from`, you can draw more boxes.
+
+If you need to know the index of the array, or map, you can do so by adding an `index` parameter to the `foreach` block. In the case of arrays, the index will contain numeric values starting with 0, and with object this will contain the string key.
+
+```foreach
+{
+  "foreach": {
+    "from": [100, 200, 300],
+    "bindTo": "offset",
+    "index": "offsetIndex"
+  },
+  "children": [
+    {
+      "send": {
+        "services.graphics.shapes": "tools.drawShape({ type: 'rectangle', position: [bindings.offset, bindings.offsetIndex * 100], size: [50, 50], fillStyle: 'green' })" 
+      }
+    }
+  ]
+}
+```
+
+You can also loop over values in the model. Let's put those same values into `model.json`:
+
+```javascript
+{
+  "offsets": [100, 200, 300]
+}
+```
+
+And now reference those in `layout.json`:
+
+```javascript
+{
+  "foreach": {
+    "from": "model.offsets",
+    "bindTo": "offset",
+    "index": "offsetIndex"
+  },
+  "children": [
+    {
+      "send": {
+        "services.graphics.shapes": "tools.drawShape({ type: 'rectangle', position: [bindings.offset, bindings.offsetIndex * 100], size: [50, 50], fillStyle: 'green' })" 
+      }
+    }
+  ]
+}
+```
+
 ### HTML
 
 The graphics service that we've shown before is practical for drawing shapes, but not for text and for forms. For that, you're better off using HTML and CSS. In the following example, we'll use a HTML file.
@@ -727,7 +799,3 @@ To write your own services, check out the [Services Interface documentation](Ser
 
 For more information on input/output, including drawing, HTML, charts, mouse and keyboard, check out our [Services Interface](Services-Interface). For a more theoretical brief, look at our [Manifesto](gamEvolve-Manifesto).
 
-
-TODO: bind
-
-TODO: foreach
