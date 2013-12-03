@@ -339,13 +339,13 @@ Replace the contents of `layout.json` with the following:
 }
 ``` 
 
-The `foreach` block takes at least two parameters: `from` is the array or object that is should loop over, and `bindTo` is the variable (or "binding") that it should the current value into. Like actions, `foreach` blocks can have children. What's special is that within the children, we can access all the variables. In addition, these children have access to the `bindings` object, which in this case contains either 100, 200, or 300. Like the rest of the blocks, children of `foreach` nodes are run concurrently, so you cannot count on them running in a particular sequence.
+The `foreach` block takes at least two parameters: `from` is the array or object that is should loop over, and `bindTo` is the variable (or "binding") that it should the current value into. Like actions, `foreach` blocks can have children. What's new here is that these children are run repeatedly, once for each value of the list. Within the children, we can access the bindings via the `bindings` object, which in this case contains either 100, 200, or 300. Like the other blocks, children of `foreach` nodes are run concurrently, and not necessarily in order.
 
 When you reload the browser you should see 3 green squares drawn on the screen. By adding more values to `from`, you can draw more boxes.
 
-If you need to know the index of the array, or map, you can do so by adding an `index` parameter to the `foreach` block. In the case of arrays, the index will contain numeric values starting with 0, and with object this will contain the string key.
+If you need to know the index of the array or object, you can do so by adding an `index` parameter to the `foreach` block. In the case of arrays, the index will contain numeric values starting with 0, and with objects this will contain the string key.
 
-```foreach
+```javascript
 {
   "foreach": {
     "from": [100, 200, 300],
