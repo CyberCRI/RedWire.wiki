@@ -6,6 +6,7 @@
 * **Step forward/back**
 * Slider through time (show thumbnails)
 * **Reset button**
+* **Refresh frame button** (perhaps not necessary if it refreshes after each code change) 
 
 
 ## Game management
