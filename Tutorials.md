@@ -224,7 +224,48 @@ In order to handle mouse interaction with shapes, we can use the `detectMouse` a
 
 When you are dealing with several shapes at once, you can use the `meta` attribute of shapes to distinguish them from one another. The meta attribute can be any JavaScript object, including numbers, arrays, and strings.
 
-# When 
+#### When 
+
+When you need to activate one of several actions depending on a single value, the `when` action is more pratical then a bunch of nested `if` actions. It is similar to `switch` statements in C-like languages.
+
+To use it, we just need to label the children of the `when` action with the `name` attribute. In the following example, we'll take different action depending on the value of the state output by the `detectMouse` action we just presented:
+
+```javascript
+{
+  "action": "when",
+  "params": {
+    "in": {
+      "value": "model.mouseDetection.state"
+    }
+  },
+  "children": [
+    {
+      "name": "hover",
+      "send": {
+        "services.mouse.cursor": "'pointer'"
+      }  
+    },
+    {
+      "name": "startDrag",
+      "send": {
+        "model.dragging": "true"
+      }
+    },
+    {
+      "name": "drag",
+      "send": {
+        "services.mouse.cursor": "'move'"
+      }
+    },
+    {
+      "name": "endDrag",
+      "send": {
+        "model.dragging": "false"
+      }
+    }
+  ]
+}
+```
 
 ### Sequences
 
