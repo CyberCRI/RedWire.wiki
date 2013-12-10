@@ -55,6 +55,8 @@ We can also detect whether the mouse is pressed or not. For example, the code be
     }
 ```
 
+In order to check for mouse interaction with shapes, we can use the `detectMouse` action, which we'll introduce later.
+
 ### Model
 
 Let's image that we want the circle to grow larger as we hold down the mouse button. In order to do this, we need to current state (the radius) and update it on each frame. In gamEvolve, all state is stored in the Model, which is found in `model.json`.
@@ -206,6 +208,23 @@ Back in the layout, we'll change the expression we give to the `if`, and add a s
   ]
 }
 ```
+
+#### Mouse Interaction with Shapes
+
+In order to handle mouse interaction with shapes, we can use the `detectMouse` action. This action takes several parameters:
+
+* Input:
+    * shapes: A list of shapes to handle mouse interaction. The ones coming first in the list have priority over those placed later.
+    * mousePosition: Tie this to `services.mouse.position`
+    * mouseDown: Tie this to `services.mouse.down`
+    * minimumDragDistance: The distance in pixels that the mouse has to move before we consider that a drag has begun. It defaults to 5 pixels.
+* Input/output:
+    * shape: The shape the player is interacting with, or `null` if there is no interaction.
+    * state: "none", "hover", "pressed", "click", "startDrag", "drag", or "endDrag". When the mouse is away from the shape, it starts at "none". As the player brings the mouse over a shape, it goes into "hover". When the user presses the mouse down, the state becomes "pressed". If the player simply lets up the mouse button, then state becomes "click" for one frame, and then "none". If the player starts a drag, the state becomes "startDrag" for a single frame. Then it stays at "drag" as long as the mouse is down. When the user let's up the button, it goes to "endDrag" for one frame and then "none".
+
+When you are dealing with several shapes at once, you can use the `meta` attribute of shapes to distinguish them from one another. The meta attribute can be any JavaScript object, including numbers, arrays, and strings.
+
+# When 
 
 ### Sequences
 
