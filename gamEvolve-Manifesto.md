@@ -1,8 +1,8 @@
-GamEvolve is very different from most other game engines, and so it is worth explaining the goal and design in more detail in order to understand how to contribute to it. 
+RedWire is very different from most other game engines, and so it is worth explaining the goal and design in more detail in order to understand how to contribute to it. 
 
 ## Barriers to Reusability and Modularity
 
-The vision of gamEvolve is to be able to mix and match different games together, with the least conflicts possible. 
+The vision of RedWire is to be able to mix and match different games together, with the least conflicts possible. 
 
 This goal appears easy to reach, and yet, as Rich Hickey explains well in [Simple Made Easy](http://www.infoq.com/presentations/Simple-Made-Easy), there are a few basic and recurring problems with the way that software (games included) are built. These problems are not related to testing, or documentation, or project management, or anything related to the _process_ of building software. Instead, the problems derive from the weak _abstractions_ offered by our programming languages, libraries, and environments. Rather, these abstractions make it difficult to reason about programs, even those that we wrote ourselves.
  
@@ -16,7 +16,7 @@ _Time_ is another tricky issue to be wrestled with in our programming environmen
 
 ## A New Approach
 
-The approach of gamEvolve is not to abandon the imperative language and libraries that many programmers are familiar with, but to sandbox them within a system that provides a sane notion of state and time.
+The approach of RedWire is not to abandon the imperative language and libraries that many programmers are familiar with, but to sandbox them within a system that provides a sane notion of state and time.
 
 ### State
 
@@ -70,4 +70,4 @@ There could also be a "Draw Goomba" action that displays the enemy at its positi
 
 ![service_graphics](images/diagrams/service_graphics.png)
 
-One wonderful result of this design is that gamEvolve can record all user input, allowing the programmer to check what would have happened if the game was written differently. Another benefit is that the system can track which action is drawing a given shape on the screen.
+One wonderful result of this design is that RedWire can record all user input, allowing the programmer to check what would have happened if the game was written differently. Another benefit is that the system can track which action is drawing a given shape on the screen.

@@ -59,7 +59,7 @@ In order to check for mouse interaction with shapes, we can use the `detectMouse
 
 ### Model
 
-Let's image that we want the circle to grow larger as we hold down the mouse button. In order to do this, we need to current state (the radius) and update it on each frame. In gamEvolve, all state is stored in the Model, which is found in `model.json`.
+Let's image that we want the circle to grow larger as we hold down the mouse button. In order to do this, we need to current state (the radius) and update it on each frame. In RedWire, all state is stored in the Model, which is found in `model.json`.
 
 Load up `model.json`, which is currently an empty JSON object `{}`. Add an attribute `size`. 
 
@@ -572,11 +572,11 @@ Finally, you can use HTML buttons as well. For example, the following button wil
 <button data-on-click="data.done">Done</button>
 ```
 
-GamEvolve uses the excellent library [Rivets.JS](http://www.rivetsjs.com/) for the HTML templating. For more information, check out the [their documentation](http://www.rivetsjs.com/docs/). 
+RedWire uses the excellent library [Rivets.JS](http://www.rivetsjs.com/) for the HTML templating. For more information, check out the [their documentation](http://www.rivetsjs.com/docs/). 
 
 ## Extending 
 
-GamEvolve can be extended by writing your own actions and tools. If need be, you can also write your own input and output services. 
+RedWire can be extended by writing your own actions and tools. If need be, you can also write your own input and output services. 
 
 ### Writing tools
 
@@ -857,5 +857,5 @@ To write your own services, check out the [Services Interface documentation](Ser
 
 ## More information
 
-For more information on input/output, including drawing, HTML, charts, mouse and keyboard, check out our [Services Interface](Services-Interface). For a more theoretical brief, look at our [Manifesto](gamEvolve-Manifesto).
+For more information on input/output, including drawing, HTML, charts, mouse and keyboard, check out our [Services Interface](Services-Interface). For a more theoretical brief, look at our [Manifesto](RedWire-Manifesto).
 

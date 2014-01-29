@@ -9,7 +9,7 @@ There are at least 2 parties involved in the process, the one who proposes chang
 To propose changes:
 
 1. Clone the repository (requires you to fork it first, if you do not have direct push access)
-  * `git clone https://github.com/CyberCRI/gamEvolve.git`
+  * `git clone https://github.com/CyberCRI/RedWire.git`
 2. Create a (local) feature branch 
   * `git checkout -b MY_BRANCH_NAME`
 3. Work on that feature and commit to it
@@ -28,16 +28,16 @@ To review changes:
 1. Switch to the remote branch
   * `git fetch origin`
   * `git checkout MY_BRANCH_NAME`
-2. Perform a code review (see the [code review guide](https://github.com/CyberCRI/gamEvolve/wiki/Code-review)). Any comments should be put into the pull request. Changes can be pushed to the feature branch. 
+2. Perform a code review (see the [code review guide](https://github.com/CyberCRI/RedWire/wiki/Code-review)). Any comments should be put into the pull request. Changes can be pushed to the feature branch. 
 3. Compile
 4. Test the feature.
-5. Run regression tests ( see the [regression tests guide](https://github.com/CyberCRI/gamEvolve/wiki/Regression-Tests))
+5. Run regression tests ( see the [regression tests guide](https://github.com/CyberCRI/RedWire/wiki/Regression-Tests))
 6. If all is well, accept the pull request and delete the remote branch. 
   - Depending on the changes, GitHub may be able to merge automatically. If not, you need to do it yourself:
       * `git checkout master`
       * `git merge MY_BRANCH_NAME`
       * `git push origin master`
-7. Deploy! (see the [deployment guide](https://github.com/CyberCRI/gamEvolve/wiki/Deployment))
+7. Deploy! (see the [deployment guide](https://github.com/CyberCRI/RedWire/wiki/Deployment))
 8. Drink 2 beers
 
 Some other common commands:

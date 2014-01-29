@@ -6,7 +6,7 @@ As part of the continuous deployment process, the master branch should be deploy
 In the meantime, the following steps will deploy onto GitHub:
 
 1. In a separate directory, checkout the `gh-pages` branch
-  * `git clone https://github.com/CyberCRI/gamEvolve.git DEPLOY_DIR`
+  * `git clone https://github.com/CyberCRI/RedWire.git DEPLOY_DIR`
   * `cd DEPLOY_DIR`
   * If this is the first deployment ever done (i.e. the `gh-pages` branch doesn't exist):
       * `git checkout --orphan gh-pages`

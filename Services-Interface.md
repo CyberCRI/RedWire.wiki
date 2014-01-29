@@ -1,6 +1,6 @@
-Services are the only way for code on the gamEvolve platform to read or write to the environment. Currently, we have created two input services (keyboard and mouse), and one output service (graphics using the canvas API), although many other services are possible, including sound and networking.
+Services are the only way for code on the RedWire platform to read or write to the environment. Currently, we have created two input services (keyboard and mouse), and one output service (graphics using the canvas API), although many other services are possible, including sound and networking.
 
-Following the gamEvolve philosophy, services communicate using a data-only interface. They can provide data to be read by game code, and can receive the modified data after the game code has had the chance to modify it. 
+Following the RedWire philosophy, services communicate using a data-only interface. They can provide data to be read by game code, and can receive the modified data after the game code has had the chance to modify it. 
 
 Furthermore, the only state that a service should contain regards its internal operation, and it should not share this state with the game. For example, the graphics service keeps track of the canvas layers and properties that have been set, so that it can avoid unnecessary rendering. But it does not provide this data to the game. Similarly, the keyboard and mouse services use the DOM event system to keep track of user input as internal state. 
 
@@ -109,7 +109,7 @@ Here is an example HTML template, using a form. To understand it, it is worth lo
 
 Notice that all values are bound to the `data` object. Rivets.JS allows other objects to be bound as well, but that is not supported in the current integration.
 
-Rivets.JS uses direct function calls to handle DOM events, which is not compatible with GamEvolve. Instead, the target of the event (such as `data-on-click="form.done"` in the above example) is treated as a boolean. It is set to true for the tick immediately following the event firing, and false the rest of the time.
+Rivets.JS uses direct function calls to handle DOM events, which is not compatible with RedWire. Instead, the target of the event (such as `data-on-click="form.done"` in the above example) is treated as a boolean. It is set to true for the tick immediately following the event firing, and false the rest of the time.
 
 The "updateHtmlTemplate" tool can be useful to gather form data from the player. The first time it is run, it displays the template using the values provided by the model. After that, all data sent by the HTML service are copied over to the model. It takes the following parameters:
 
