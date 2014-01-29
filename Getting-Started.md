@@ -4,18 +4,38 @@
 
 * [NPM](https://npmjs.org/)
 
-* Install the node modules by running `npm install` within the `platform` folder
+* Global installation of CoffeeScript:
+```
+ sudo npm install -g coffee-script
+```
 
-* Global installation of CoffeeScript : `sudo npm install -g coffee-script`
+### Getting the code
+
+The branch that currently contains the last, fully-working version is the dev branch. To get a local copy of the repository in a folder named _RedWireFolderName_, type:
+```
+ git clone -b dev https://github.com/CyberCRI/RedWire.git RedWireFolderName
+```
+
+### Downloading the dependencies
+
+To get the project dependencies go to the client folder *RedWireFolderName*/client and then type:
+```
+ npm install
+ bower install
+```
 
 ### Build
 
-CoffeeScript includes a simple build system called [Cake](http://coffeescript.org/#cake). It allows you to (from the `platform` folder) :
-* Compile the CoffeeScript files into JavaScript : `cake build`
-* Watch CoffeeScript files and compile them every time they are edited : `cake watch`
+To then compile the code as soon as it is edited, type in the same folder:
+```
+ grunt watch
+```
 
-If you can't run cake, make sure you have correctly setup your **global** (`-g`) installation of CoffeeScript.
+### Deployment
 
-### Run
+To deploy it locally go to the server folder _RedWireFolderName_/server and then type:
+```
+ dpd -e dev
+```
 
-At the time of writing, the application is client-side only. Which means all you have to do then is deploy your compiled version on a web server, and browse to `../platform/site/`
+To test RedWire, you just need to access *http://localhost:2403* from your browser.
