@@ -13,11 +13,11 @@ How to make sure, given a computation loop l(t0), and values a(t0), b(t0), c(t0)
   3. deduce speed from previous speed and new acceleration  
   4. deduce position from previous position and new speed  
 
-How would we proceed with an action-based architecture?
+How would we proceed with a modular architecture?
 
 ### Response
 
-The "action-based" architecture gives you a few different ways to compute:
+The "modular" architecture gives you a few different ways to compute:
 
 1. "Tools", or pure functions, that compute immediately.
 2. "Actions", which can compute in parallel using the current state, and together create a new state. An action does not have access to another's actions computation result until the next time step. Actions can call tools.
@@ -32,7 +32,7 @@ Which solution is better probably depends on the physics computations involved. 
 
 ##Grouping information (logic, graphic)
 Let's take the *"optics game"* example.  
-The problem with our current action-based architecture is that information about an optical device is scattered across the entire code.  
+The problem with our current modular architecture is that information about an optical device is scattered across the entire code.  
 There's code relative to devices, managing light transmission, in *drawLight*:  
 
     if(element.type == "wall")
@@ -55,14 +55,14 @@ Right now, the lack of a few key features is keeping us from decoupling the acti
 
 For example, we could layout all mouse interaction in one branch of the graph, drawing in another branch, and physics calculations on yet another. Or, we could group things together by "object", so that the graphics, mouse interaction, and perhaps even physics go together (the physics could be done by defining a new "tool" function that handles a particular type of piece, for example).
 
-However, the "action-based" approach is definitely not an object-oriented or component-based approach. And so there is not necessarily an easy way for an object to come pre-packaged with all the behaviors. On the other hand, we should gain much more flexibility, especially when modifying an existing system.
+However, the "modular" approach is definitely not an object-oriented or component-based approach. And so there is not necessarily an easy way for an object to come pre-packaged with all the behaviors. On the other hand, we should gain much more flexibility, especially when modifying an existing system.
 
-##Fusion Action-based + Component-based?
-Let's explore the possibility to merge the advantages of the Action-based architecture (ABA) with the Component-based architecture (CBA). How can we have:
+##Fusion Modular + Component-Based?
+Let's explore the possibility to merge the advantages of the Modular Architecture (MA) with the Component-based architecture (CBA). How can we have:
   - **the CBA grouping of methods and attributes** that enables to have all the code related to an object in 1 place without additional development of GUI
-  - **the ABA deterministic behavior** that makes it easier to debug
+  - **the MA deterministic behavior** that makes it easier to debug
 ?
   
 ### Response
 
-Again, the "action-based" approach is definitely not an object-oriented or component-based approach. The whole point it to decouple functions and the data that they operate on. For more information, please watch http://www.infoq.com/presentations/Simple-Made-Easy  
+Again, the "modular" approach is definitely not an object-oriented or component-based approach. The whole point it to decouple functions and the data that they operate on. For more information, please watch http://www.infoq.com/presentations/Simple-Made-Easy  

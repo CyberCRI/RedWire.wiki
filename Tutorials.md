@@ -16,13 +16,13 @@ So far, so good, but you only see a white screen because the game currently is n
 
 In a text editor, load up the file of the "main board", `platform/site/helloworld/mainBoard.json`. The main board describes the bricks of code that are run at each time step (each frame) in JSON format.
 
-Currently you see only a single brick, an action called `doInParallel`, which simply runs its children. We will now add a child brick which will draw a circle on the screen.
+Currently you see only a single brick, a processor called `doInParallel`, which simply runs its children. We will now add a child brick which will draw a circle on the screen.
 
 We will insert an element in the "children" array:
 
 ```javascript
 {
-  "action": "doInParallel",
+  "processor": "doInParallel",
   "children": [ 
     {
       "send": {
@@ -53,7 +53,7 @@ We can also detect whether the mouse is pressed or not. For example, the code be
     }
 ```
 
-In order to check for mouse interaction with shapes, we can use the `detectMouse` action, which we'll introduce later.
+In order to check for mouse interaction with shapes, we can use the `detectMouse` processor, which we'll introduce later.
 
 ### Memory
 
@@ -111,7 +111,7 @@ First, separate out the incrementation into its own send chip, like so:
 
 ```javascript
 {
-  "action": "doInParallel",
+  "processor": "doInParallel",
   "children": [ 
     {
       "send": {
@@ -127,11 +127,11 @@ First, separate out the incrementation into its own send chip, like so:
 }
 ```
 
-We now have two send chips instead of one, but the effect is exactly the same. Next, let's add an "if" action above it:
+We now have two send chips instead of one, but the effect is exactly the same. Next, let's add an "if" processor above it:
 
 ```javascript
 {
-  "action": "doInParallel",
+  "processor": "doInParallel",
   "children": [ 
     {
       "send": {
@@ -139,7 +139,7 @@ We now have two send chips instead of one, but the effect is exactly the same. N
       }
     },
     {
-      "action": "if",
+      "processor": "if",
       "params": {
         "in": {
           "value": "ios.mouse.down"
@@ -157,9 +157,9 @@ We now have two send chips instead of one, but the effect is exactly the same. N
 }
 ```
 
-What is all this "action" stuff? An `action` is another type of chip you can put in the main board, just like `send`. Actions have input parameters, which can be assigned constants, values from the memory or ios, or indeed any combination of those using JavaScript expressions. They also have output parameters that can be sent to the memory or ios such as graphics.
+What is all this "processor" stuff? An `processor` is another type of chip you can put in the main board, just like `send`. Actions have input parameters, which can be assigned constants, values from the memory or ios, or indeed any combination of those using JavaScript expressions. They also have output parameters that can be sent to the memory or ios such as graphics.
 
-In this case, our `if` action takes a single parameter called `value`, which it uses to check if its children should be executed or not. We can easily flip the behavior by changing it to `"value": "!ios.mouse.down"`.
+In this case, our `if` processor takes a single parameter called `value`, which it uses to check if its children should be executed or not. We can easily flip the behavior by changing it to `"value": "!ios.mouse.down"`.
 
 Let's say that once the the circle reaches a certain size, we'd like to make it shrink. We'll need to keep track of the direction that the shape is moving, so let's add that to the memory:
 
@@ -170,11 +170,11 @@ Let's say that once the the circle reaches a certain size, we'd like to make it 
 }
 ```
 
-Back in the main board, we'll change the expression we give to the `if`, and add a second child. Just like an "else" statement in many programming languages, the second child of an `if` action will be run if the value is false.
+Back in the main board, we'll change the expression we give to the `if`, and add a second child. Just like an "else" statement in many programming languages, the second child of an `if` processor will be run if the value is false.
 
 ```javascript
 {
-  "action": "doInParallel",
+  "processor": "doInParallel",
   "children": [ 
     {
       "send": {
@@ -182,7 +182,7 @@ Back in the main board, we'll change the expression we give to the `if`, and add
       }
     },
     {
-      "action": "if",
+      "processor": "if",
       "params": {
         "in": {
           "value": "memory.direction === 'grow'"
@@ -209,7 +209,7 @@ Back in the main board, we'll change the expression we give to the `if`, and add
 
 #### Mouse Interaction with Shapes
 
-In order to handle mouse interaction with shapes, we can use the `detectMouse` action. This action takes several parameters:
+In order to handle mouse interaction with shapes, we can use the `detectMouse` processor. This processor takes several parameters:
 
 * Input:
     * shapes: A list of shapes to handle mouse interaction. The ones coming first in the list have priority over those placed later.
@@ -224,13 +224,13 @@ When you are dealing with several shapes at once, you can use the `meta` attribu
 
 #### When 
 
-When you need to activate one of several actions depending on a single value, the `when` action is more pratical then a bunch of nested `if` actions. It is similar to `switch` statements in C-like languages.
+When you need to activate one of several actions depending on a single value, the `when` processor is more pratical then a bunch of nested `if` actions. It is similar to `switch` statements in C-like languages.
 
-To use it, we just need to label the children of the `when` action with the `name` attribute. In the following example, we'll take different action depending on the value of the state output by the `detectMouse` action we just presented:
+To use it, we just need to label the children of the `when` processor with the `name` attribute. In the following example, we'll take different processor depending on the value of the state output by the `detectMouse` processor we just presented:
 
 ```javascript
 {
-  "action": "when",
+  "processor": "when",
   "params": {
     "in": {
       "value": "memory.mouseDetection.state"
@@ -267,11 +267,11 @@ To use it, we just need to label the children of the `when` action with the `nam
 
 ### Sequences
 
-You can use also use actions to sequence things. This can more practical then using conditional chips like `if`. In the example below, we use a `doInSequence` action that activates it child chips one by one, switching each time one is done. The `doWhile` chip activates it's children as long as the given value is true, and then sends a signal up to its parent saying that it is done.
+You can use also use actions to sequence things. This can more practical then using conditional chips like `if`. In the example below, we use a `doInSequence` processor that activates it child chips one by one, switching each time one is done. The `doWhile` chip activates it's children as long as the given value is true, and then sends a signal up to its parent saying that it is done.
 
 ```javascript
 {
-  "action": "doInParallel",
+  "processor": "doInParallel",
   "children": [ 
     {
       "send": {
@@ -279,7 +279,7 @@ You can use also use actions to sequence things. This can more practical then us
       }
     },
     {
-      "action": "doInSequence",
+      "processor": "doInSequence",
       "params": {
         "in": {
           "activeChild": "memory.activeChild"
@@ -290,7 +290,7 @@ You can use also use actions to sequence things. This can more practical then us
       },
       "children": [
         { 
-          "action": "doWhile",
+          "processor": "doWhile",
           "params": {
             "in": {
               "value": "memory.size < 100"
@@ -305,7 +305,7 @@ You can use also use actions to sequence things. This can more practical then us
           ]
         },
         { 
-          "action": "doWhile",
+          "processor": "doWhile",
           "params": {
             "in": {
               "value": "memory.size > 10"
@@ -340,7 +340,7 @@ In addition to the standard JavaScript functions provided by the browser, we can
 
 ```javascript
 {
-  "action": "doInParallel",
+  "processor": "doInParallel",
   "children": [ 
     {
       "send": {
@@ -357,7 +357,7 @@ Another tool that is commonly used is `drawShapes`. This must be called in order
 
 ```javascript
 {
-  "action": "doInParallel",
+  "processor": "doInParallel",
   "children": [ 
     {
       "send": {
@@ -464,7 +464,7 @@ Assets are loaded automatically before the game starts. To show the HTML file, w
 
 ```javascript
 {
-  "action": "doInParallel",
+  "processor": "doInParallel",
   "children": [ 
     {
       "send": { 
@@ -495,7 +495,7 @@ Notice that we added a `span` with a special attribute `data-text`. This signifi
 
 ```javascript
 {
-  "action": "doInParallel",
+  "processor": "doInParallel",
   "children": [ 
     {
       "send": { 
@@ -537,14 +537,14 @@ And the memory:
 }
 ```
 
-With this setup, we can use an action called `doInParallel`. It synchronizes memory values with those provided by the template. 
+With this setup, we can use a processor called `doInParallel`. It synchronizes memory values with those provided by the template. 
 
 ```javascript
 {
-  "action": "doInParallel",
+  "processor": "doInParallel",
   "children": [ 
     {
-      "action": "updateHtmlTemplate",
+      "processor": "updateHtmlTemplate",
       "params": {
         "in": {
           "htmlIo": "ios.html",
@@ -619,7 +619,7 @@ From a tool, you can call other tools, using the variable `this.tools`. You can 
 
 There are two types of actions, those that have children and those who do not. Actions with children can control which of their children are active at a particulier time, whereas actions without children are simply executed once. Let's write one of each. 
 
-First, load up `site/helloworld/actions.js`. Notice that it is a JavaScript file rather than a JSON file as you have seen up to now. That is because it contains JavaScript functions. Add this following just after the last action in the list, `updateHtmlTemplate`:
+First, load up `site/helloworld/actions.js`. Notice that it is a JavaScript file rather than a JSON file as you have seen up to now. That is because it contains JavaScript functions. Add this following just after the last processor in the list, `updateHtmlTemplate`:
 
 ```javascript
   sayHi: {
@@ -630,17 +630,17 @@ First, load up `site/helloworld/actions.js`. Notice that it is a JavaScript file
 ```
 
 
-What we have done is create an action with no parameters which logs messages at every frame (the possible log levels are "ERROR", "WARN", "INFO" and "LOG"). You can see that the `update` function didn't take any arguments, but we can use `this` to access special properties such as `log`. 
+What we have done is create a processor with no parameters which logs messages at every frame (the possible log levels are "ERROR", "WARN", "INFO" and "LOG"). You can see that the `update` function didn't take any arguments, but we can use `this` to access special properties such as `log`. 
 
-In order to use this action, we need to put it in the main board. Let's do that by replacing `mainBoard.json` with the following:
+In order to use this processor, we need to put it in the main board. Let's do that by replacing `mainBoard.json` with the following:
 
 ```javascript
 {
-  "action": "sayHi"
+  "processor": "sayHi"
 }
 ```
 
-You should see "Hi there!" written out to the console. If you hit play, the message will be repeated continously. Now let's say we want it to say our name. In order to get this information, we'll get it sent to us from the memory. Change the action in `actions.js` to the following:
+You should see "Hi there!" written out to the console. If you hit play, the message will be repeated continously. Now let's say we want it to say our name. In order to get this information, we'll get it sent to us from the memory. Change the processor in `actions.js` to the following:
 
 ```javascript
   sayHi: {
@@ -653,9 +653,9 @@ You should see "Hi there!" written out to the console. If you hit play, the mess
   },
 ```
 
-We added something to the section `paramDefs`, an object that lists the parameters our action takes. For each, we can give an direction: either "in", "out", or "inout". Parameters labeled `in` are sent to the action, but any modifications the action makes to the parameter are ignored.   
+We added something to the section `paramDefs`, an object that lists the parameters our processor takes. For each, we can give an direction: either "in", "out", or "inout". Parameters labeled `in` are sent to the processor, but any modifications the processor makes to the parameter are ignored.   
 
-If you reload the browser at this point, you'll see an error message like `Error executing code: Error: Missing input parameter value for action: sayHi`. This is because we need to provide a value for the parameter. One way to do that is to give a default value. Change our action to the following:
+If you reload the browser at this point, you'll see an error message like `Error executing code: Error: Missing input parameter value for processor: sayHi`. This is because we need to provide a value for the parameter. One way to do that is to give a default value. Change our processor to the following:
 
 ```javascript
   sayHi: {
@@ -682,7 +682,7 @@ and now we'll change `mainBoard.json`:
 
 ```javascript
 {
-  "action": "sayHi",
+  "processor": "sayHi",
   "params": {
     "in": {
       "name": "memory.name"
@@ -695,7 +695,7 @@ If you reload the browser, you'll see "Hello Billy Bob". Of course, we didn't ha
 
 Now let's say we want to number these messages. If you are used to writing JavaScript, you would expect at this point to create a local variable that contains a counter. Because actions cannot contain their own state, we will need that counter stored in the memory, and passed to us via the memory. 
 
-Let's change out action definition in `actions.js`:
+Let's change out processor definition in `actions.js`:
 
 ```javascript
   sayHi: {
@@ -709,7 +709,7 @@ Let's change out action definition in `actions.js`:
   },
 ```
 
-The `counter` parameter is "inout", rather than just in, because we want the action to be able to modify it. This means that we need to wire both the `in` and `out` sections of action in the main board. But first we need to modify the memory:
+The `counter` parameter is "inout", rather than just in, because we want the processor to be able to modify it. This means that we need to wire both the `in` and `out` sections of processor in the main board. But first we need to modify the memory:
 
 ```javascript
 {
@@ -721,7 +721,7 @@ and the main board:
 
 ```javascript
 {
-  "action": "sayHi",
+  "processor": "sayHi",
   "params": {
     "in": {
       "counter": "memory.counter"
@@ -733,19 +733,19 @@ and the main board:
 }
 ```
 
-Since `counter` is an "inout" parameter, we wired it to the the counter in the `out` section of the action. The `params` argument provides the values of all the "out" and "inout" parameters provided to the action.
+Since `counter` is an "inout" parameter, we wired it to the the counter in the `out` section of the processor. The `params` argument provides the values of all the "out" and "inout" parameters provided to the processor.
 
 When you hit play, you should see the incrementing counter numbers both in the log messages and in the the memory itself.
 
-Let's say that we only want this action to execute every 5 frames. There are several ways to do it: 
+Let's say that we only want this processor to execute every 5 frames. There are several ways to do it: 
 
-* Modify the action to only output every 5 times.
-* Use an `if` action as a parent, and set it's condition to `memory.counter % 5 > 0`.
-* Write a custom action to act as a parent.
+* Modify the processor to only output every 5 times.
+* Use an `if` processor as a parent, and set it's condition to `memory.counter % 5 > 0`.
+* Write a custom processor to act as a parent.
 
-Of these, the second solution is both the quickest, most readable, and the most generic approach. However, in this tutorial we'll take the 3rd solution, writing a custom action, in order to illustrate how to do it.
+Of these, the second solution is both the quickest, most readable, and the most generic approach. However, in this tutorial we'll take the 3rd solution, writing a custom processor, in order to illustrate how to do it.
 
-First, let's modify `actions.js` so that our `sayHi` action takes a name. We'll also add a new action `doOnceInAWhile`: 
+First, let's modify `actions.js` so that our `sayHi` processor takes a name. We'll also add a new processor `doOnceInAWhile`: 
 
 ```javascript
   sayHi: {
@@ -771,17 +771,17 @@ First, let's modify `actions.js` so that our `sayHi` action takes a name. We'll 
   },
 ```
 
-Since `doOnceInAWhile` is an action with children, it has a different structure. Rather than an `update()` function, it has two other functions: `listActiveChildren()` is called first, to determine which actions will need to be run during this frame. The function should return an array of child names. By default, children are simply named by their place in the array, such as 0, 1, 2, etc. It is also possible to give them custom names by adding a `name` property in their JSON description.
+Since `doOnceInAWhile` is a processor with children, it has a different structure. Rather than an `update()` function, it has two other functions: `listActiveChildren()` is called first, to determine which actions will need to be run during this frame. The function should return an array of child names. By default, children are simply named by their place in the array, such as 0, 1, 2, etc. It is also possible to give them custom names by adding a `name` property in their JSON description.
 
 In any case, when `listActiveChildren()` is called, `this.children` contains the array of names for its children. So in our case, we want to return `this.children` when we want our child chips to be run (we don't care how many children we have), and an empty array (`[]`) when we don't want any of them to be run.
 
-The second function that our new action takes is `handleSignals()`. This function is called _after_ all children chips have been run. It can be used to modify the memory, and also to take into account any signals sent up by the child action. In this case, our action doesn't send any signals, so we'll just increment the counter.
+The second function that our new processor takes is `handleSignals()`. This function is called _after_ all children chips have been run. It can be used to modify the memory, and also to take into account any signals sent up by the child processor. In this case, our processor doesn't send any signals, so we'll just increment the counter.
 
 Now we'll modify the main board so that `sayHi` is a child of `doOnceInAWhile`:
 
 ```javascript
 {
-  "action": "doOnceInAWhile",
+  "processor": "doOnceInAWhile",
   "params": {
     "in": {
       "counter": "memory.counter"
@@ -792,7 +792,7 @@ Now we'll modify the main board so that `sayHi` is a child of `doOnceInAWhile`:
   },
   "children": [ 
     {
-      "action": "sayHi",
+      "processor": "sayHi",
       "params": {
         "in": {
           "name": "'Missy'"
@@ -803,11 +803,11 @@ Now we'll modify the main board so that `sayHi` is a child of `doOnceInAWhile`:
 }
 ```
 
-Here, we added a "out" parameter that updates memory.counter. Within this expression, `params` refers to the "out" parameter, as modified by the action `doOnceInAWhile`.
+Here, we added a "out" parameter that updates memory.counter. Within this expression, `params` refers to the "out" parameter, as modified by the processor `doOnceInAWhile`.
 
 When you reload the browser and run this code, you should see the memory updating continously, and the `Hello Missy` message being logged every 5 frames.
 
-Now let's imagine that `sayHi` wants to communicate that it has finished and should be called any more. To do this, we can have it send a _signal_ to its parent. Any value can be sent as a signal, but by default we use the signal `GE.signals.DONE` to indicate that an action has finished. Sending a signal is as easy as returning a value from the `update()` function. Let's modify `actions.js`:
+Now let's imagine that `sayHi` wants to communicate that it has finished and should be called any more. To do this, we can have it send a _signal_ to its parent. Any value can be sent as a signal, but by default we use the signal `GE.signals.DONE` to indicate that a processor has finished. Sending a signal is as easy as returning a value from the `update()` function. Let's modify `actions.js`:
 
 ```javascript
   sayHi: {

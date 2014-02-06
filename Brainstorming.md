@@ -85,10 +85,10 @@ Questions
   - As a tree?
 - Would require.js bindings on processors be useful for internal libraries?
 - Can a processor call one function (such as stop()) from within another (like update())?
-- How to handle foreach?
+- How to handle splitter?
   - One processor deal with multiple memories?
-  - A foreach processor that loops on the memory?
-  - Composable processors- a single processor is folded into a foreach processor?
+  - A splitter processor that loops on the memory?
+  - Composable processors- a single processor is folded into a splitter processor?
 - Should processor be able to create/remove other processors on the fly?
 - Should assets have a tree layout?
 - Should whitespace be significant in Booyah format?
