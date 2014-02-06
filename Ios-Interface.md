@@ -4,7 +4,7 @@ Following the RedWire philosophy, ios communicate using a data-only interface. T
 
 Furthermore, the only state that a io should contain regards its internal operation, and it should not share this state with the game. For example, the graphics io keeps track of the canvas layers and properties that have been set, so that it can avoid unnecessary rendering. But it does not provide this data to the game. Similarly, the keyboard and mouse ios use the DOM event system to keep track of user input as internal state. 
 
-The callback that creates the io can receive an "options" parameter that can be used to specify any static configuration for the io (for example, the graphics io has the order and names of layers set in the options).
+The callback that creates the io can receive an "options" pin that can be used to specify any static configuration for the io (for example, the graphics io has the order and names of layers set in the options).
 
 ## Existing ios
 
@@ -30,7 +30,7 @@ The graphics io is input and output, using the Canvas API. It can be configured 
 
 *   `layers`: An array of layer names. The order is important, as each layer is considered as on top of the layers preceding it in the list. If no list is given, the ios creates a single layer called "default".
 
-On the input side, this configuration is provided to the game code. On the output side, the graphics io looks at a single parameter `shapes`, a list of shapes to draw. Each shape is an object, which can contain the following parameters:
+On the input side, this configuration is provided to the game code. On the output side, the graphics io looks at a single pin `shapes`, a list of shapes to draw. Each shape is an object, which can contain the following pins:
 
 *   `layer` (optional): The name of the layer that the shape should be drawn on. If not is given, the "default" layer is used.
 *   `order (optional)`: A number. Within a layer, shapes with a higher order are placed on top of lower order ones. Defaults to 0.
@@ -111,7 +111,7 @@ Notice that all values are bound to the `data` object. Rivets.JS allows other ob
 
 Rivets.JS uses direct function calls to handle DOM events, which is not compatible with RedWire. Instead, the target of the event (such as `data-on-click="form.done"` in the above example) is treated as a boolean. It is set to true for the tick immediately following the event firing, and false the rest of the time.
 
-The "updateHtmlTemplate" transformer can be useful to gather form data from the player. The first time it is run, it displays the template using the values provided by the memory. After that, all data sent by the HTML io are copied over to the memory. It takes the following parameters:
+The "updateHtmlTemplate" transformer can be useful to gather form data from the player. The first time it is run, it displays the template using the values provided by the memory. After that, all data sent by the HTML io are copied over to the memory. It takes the following pins:
 
 *   `htmlIo` (inout): A link to the HTML io
 *   `memoryValues` (inout) : A link to the data used to fill the template
@@ -128,7 +128,7 @@ It doesn't require any configuration options. To use it, add a new key to the `i
 
 * `url`: String - Should be absolute 
 * `method`: String - `GET`, `POST`, `PUT` or `DELETE`. The default is `GET`. 
-* `data`: String - Will be added to URL as parameters for a GET request, or put into the request body otherwise.
+* `data`: String - Will be added to URL as pins for a GET request, or put into the request body otherwise.
 * `contentType`: String - Content type of the request body. The default is `application/x-www-form-urlencoded; charset=UTF-8`
 * `cache`: Boolean - If `false`, the io will attempt to bypass the browser's default caching behavior. The default is `true`.
 
@@ -144,7 +144,7 @@ The response is allowed to persist in `ios.http.responses` until it is removed b
 
 ## Creating a new io
 
-1.  Ios register with the application using the `registerIo()` function of `app.js`. The function takes two parameters, a name and a callback to create the io.
+1.  Ios register with the application using the `registerIo()` function of `app.js`. The function takes two pins, a name and a callback to create the io.
 
 2.  Ios are created when the game loads (or reloads) by calling the callback function and passing the options object to it. The callback must return an object with three items: 
 

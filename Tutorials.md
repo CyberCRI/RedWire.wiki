@@ -157,9 +157,9 @@ We now have two send chips instead of one, but the effect is exactly the same. N
 }
 ```
 
-What is all this "processor" stuff? An `processor` is another type of chip you can put in the main board, just like `send`. Processors have input parameters, which can be assigned constants, values from the memory or ios, or indeed any combination of those using JavaScript expressions. They also have output parameters that can be sent to the memory or ios such as graphics.
+What is all this "processor" stuff? An `processor` is another type of chip you can put in the main board, just like `send`. Processors have input pins, which can be assigned constants, values from the memory or ios, or indeed any combination of those using JavaScript expressions. They also have output pins that can be sent to the memory or ios such as graphics.
 
-In this case, our `if` processor takes a single parameter called `value`, which it uses to check if its children should be executed or not. We can easily flip the behavior by changing it to `"value": "!ios.mouse.down"`.
+In this case, our `if` processor takes a single pin called `value`, which it uses to check if its children should be executed or not. We can easily flip the behavior by changing it to `"value": "!ios.mouse.down"`.
 
 Let's say that once the the circle reaches a certain size, we'd like to make it shrink. We'll need to keep track of the direction that the shape is moving, so let's add that to the memory:
 
@@ -209,7 +209,7 @@ Back in the main board, we'll change the expression we give to the `if`, and add
 
 #### Mouse Interaction with Shapes
 
-In order to handle mouse interaction with shapes, we can use the `detectMouse` processor. This processor takes several parameters:
+In order to handle mouse interaction with shapes, we can use the `detectMouse` processor. This processor takes several pins:
 
 * Input:
     * shapes: A list of shapes to handle mouse interaction. The ones coming first in the list have priority over those placed later.
@@ -373,7 +373,7 @@ Another transformer that is commonly used is `drawShapes`. This must be called i
 }
 ```
 
-Transformers behave basically the same as standard functions, except they are "pure", meaning that are referentially transparent and cannot modify their parameters.
+Transformers behave basically the same as standard functions, except they are "pure", meaning that are referentially transparent and cannot modify their pins.
 
 ### Looping using foreach
 
@@ -397,11 +397,11 @@ Replace the contents of `mainBoard.json` with the following:
 }
 ``` 
 
-The `foreach` chip takes at least two parameters: `from` is the array or object that is should loop over, and `bindTo` is the variable (or "binding") that it should the current value into. Like processors, `foreach` chips can have children. What's new here is that these children are run repeatedly, once for each value of the list. Within the children, we can access the bindings via the `bindings` object, which in this case contains either 100, 200, or 300. Like the other chips, children of `foreach` nodes are run concurrently, and not necessarily in order.
+The `foreach` chip takes at least two pins: `from` is the array or object that is should loop over, and `bindTo` is the variable (or "binding") that it should the current value into. Like processors, `foreach` chips can have children. What's new here is that these children are run repeatedly, once for each value of the list. Within the children, we can access the bindings via the `bindings` object, which in this case contains either 100, 200, or 300. Like the other chips, children of `foreach` nodes are run concurrently, and not necessarily in order.
 
 When you reload the browser you should see 3 green squares drawn on the screen. By adding more values to `from`, you can draw more boxes.
 
-If you need to know the index of the array or object, you can do so by adding an `index` parameter to the `foreach` chip. In the case of arrays, the index will contain numeric values starting with 0, and with objects this will contain the string key.
+If you need to know the index of the array or object, you can do so by adding an `index` pin to the `foreach` chip. In the case of arrays, the index will contain numeric values starting with 0, and with objects this will contain the string key.
 
 ```javascript
 {
@@ -630,7 +630,7 @@ First, load up `site/helloworld/processors.js`. Notice that it is a JavaScript f
 ```
 
 
-What we have done is create a processor with no parameters which logs messages at every frame (the possible log levels are "ERROR", "WARN", "INFO" and "LOG"). You can see that the `update` function didn't take any arguments, but we can use `this` to access special properties such as `log`. 
+What we have done is create a processor with no pins which logs messages at every frame (the possible log levels are "ERROR", "WARN", "INFO" and "LOG"). You can see that the `update` function didn't take any arguments, but we can use `this` to access special properties such as `log`. 
 
 In order to use this processor, we need to put it in the main board. Let's do that by replacing `mainBoard.json` with the following:
 
@@ -653,9 +653,9 @@ You should see "Hi there!" written out to the console. If you hit play, the mess
   },
 ```
 
-We added something to the section `paramDefs`, an object that lists the parameters our processor takes. For each, we can give an direction: either "in", "out", or "inout". Parameters labeled `in` are sent to the processor, but any modifications the processor makes to the parameter are ignored.   
+We added something to the section `paramDefs`, an object that lists the pins our processor takes. For each, we can give an direction: either "in", "out", or "inout". Pins labeled `in` are sent to the processor, but any modifications the processor makes to the pin are ignored.   
 
-If you reload the browser at this point, you'll see an error message like `Error executing code: Error: Missing input parameter value for processor: sayHi`. This is because we need to provide a value for the parameter. One way to do that is to give a default value. Change our processor to the following:
+If you reload the browser at this point, you'll see an error message like `Error executing code: Error: Missing input pin value for processor: sayHi`. This is because we need to provide a value for the pin. One way to do that is to give a default value. Change our processor to the following:
 
 ```javascript
   sayHi: {
@@ -670,7 +670,7 @@ If you reload the browser at this point, you'll see an error message like `Error
 
 Notice the extra quotes around `Jonny Jon`. This is necessary to define it as a string, rather than a number, an array, or some other kind of value.
 
-We can also wire up the parameter to a value in the memory. First, let's change `memory.json` to the following:
+We can also wire up the pin to a value in the memory. First, let's change `memory.json` to the following:
 
 ```javascript
 {
@@ -691,7 +691,7 @@ and now we'll change `mainBoard.json`:
 }
 ```
 
-If you reload the browser, you'll see "Hello Billy Bob". Of course, we didn't have to wire up the parameter directly to the memory. Instead we could have used a constant value, or a function that modifies a value from the memory (such as putting it in uppercase). That's what makes this framework so flexible.
+If you reload the browser, you'll see "Hello Billy Bob". Of course, we didn't have to wire up the pin directly to the memory. Instead we could have used a constant value, or a function that modifies a value from the memory (such as putting it in uppercase). That's what makes this framework so flexible.
 
 Now let's say we want to number these messages. If you are used to writing JavaScript, you would expect at this point to create a local variable that contains a counter. Because processors cannot contain their own state, we will need that counter stored in the memory, and passed to us via the memory. 
 
@@ -709,7 +709,7 @@ Let's change out processor definition in `processors.js`:
   },
 ```
 
-The `counter` parameter is "inout", rather than just in, because we want the processor to be able to modify it. This means that we need to wire both the `in` and `out` sections of processor in the main board. But first we need to modify the memory:
+The `counter` pin is "inout", rather than just in, because we want the processor to be able to modify it. This means that we need to wire both the `in` and `out` sections of processor in the main board. But first we need to modify the memory:
 
 ```javascript
 {
@@ -733,7 +733,7 @@ and the main board:
 }
 ```
 
-Since `counter` is an "inout" parameter, we wired it to the the counter in the `out` section of the processor. The `params` argument provides the values of all the "out" and "inout" parameters provided to the processor.
+Since `counter` is an "inout" pin, we wired it to the the counter in the `out` section of the processor. The `params` argument provides the values of all the "out" and "inout" pins provided to the processor.
 
 When you hit play, you should see the incrementing counter numbers both in the log messages and in the the memory itself.
 
@@ -803,7 +803,7 @@ Now we'll modify the main board so that `sayHi` is a child of `doOnceInAWhile`:
 }
 ```
 
-Here, we added a "out" parameter that updates memory.counter. Within this expression, `params` refers to the "out" parameter, as modified by the processor `doOnceInAWhile`.
+Here, we added a "out" pin that updates memory.counter. Within this expression, `params` refers to the "out" pin, as modified by the processor `doOnceInAWhile`.
 
 When you reload the browser and run this code, you should see the memory updating continously, and the `Hello Missy` message being logged every 5 frames.
 
@@ -843,7 +843,7 @@ Now let's imagine that `sayHi` wants to communicate that it has finished and sho
   },
 ```
 
-You can see that for `sayHi` we have it return the DONE signal at each frame when `update()` is called. We also changed `doOnceInAWhile` to add an extra parameter called `continue`. In the `listActiveChildren()` function we check if the `continue` parameter is false, in which case we always deactivate the children. Finally, the `handleSignals()` function sets the `continue` parameter to false when the counter reaches a certain value. It also returns the DONE signal itself in this case.
+You can see that for `sayHi` we have it return the DONE signal at each frame when `update()` is called. We also changed `doOnceInAWhile` to add an extra pin called `continue`. In the `listActiveChildren()` function we check if the `continue` pin is false, in which case we always deactivate the children. Finally, the `handleSignals()` function sets the `continue` pin to false when the counter reaches a certain value. It also returns the DONE signal itself in this case.
 
 If you run this code, you'll see log messages every 5 frames, but only until the counter reaches 60, at which point it will stop.
 

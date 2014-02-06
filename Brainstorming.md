@@ -76,12 +76,12 @@ Questions
 - Need to "clean up" in a destroy chip?
   - This would be better done with associating resources (e.g. HTML elemnents) with owning processors
 - How to include this into a full app?
-- Classify in/out status of parameters?
-- Is there not the need to parameterize a processor tree by other processors (template method pattern)?
+- Classify in/out status of pins?
+- Is there not the need to pinize a processor tree by other processors (template method pattern)?
   - If no, good!
 - How should assets be accessed by processors and ios?
   - As a shared map?
-  - As parameters (eventually typed)?
+  - As pins (eventually typed)?
   - As a tree?
 - Would require.js bindings on processors be useful for internal libraries?
 - Can a processor call one function (such as stop()) from within another (like update())?
@@ -95,11 +95,11 @@ Questions
   - Pros: Looks pretty. Less verbose. Forces consistant indentation practices
   - Cons: Spaces vs. tabs. Editors may not show whitespace. No single line expressions. Confusing in some multi-line cases. 
 - How to set aritrary values in a processor?
-  - Setting the memory through a processor can be easily done for a single parameter, but is harder to do for several
+  - Setting the memory through a processor can be easily done for a single pin, but is harder to do for several
   - Sets of key, value pairs
     - Requires different algorithm to match
-  - Arbitrary (extra) parameters 
-    - Hard to match up the parameters
+  - Arbitrary (extra) pins 
+    - Hard to match up the pins
   - Have define calls in the memory be part of the main board.
   - Load/push/pop config sets
 - Indirection
@@ -143,7 +143,7 @@ Findings
   - XML has trouble with lists
   - Custom format requires custom parser
 - Default "parallel" behavoir is convienient
-- Injecting parameters based on names reduces variable scoping
+- Injecting pins based on names reduces variable scoping
 - Children can be named (labeled edge, JS object) or unnamed (unlabled edge, JS array)
   - Since an array is an object, always use the object form
 - All processors are stopped at start
@@ -165,7 +165,7 @@ Findings
   - Default handlers through signalEvent() that pushes an event into the end of a standard array, like locals.events
 - Timing
   - Need global "time" info that refers to the game time
-  - Need timeChanged() parameters
+  - Need timeChanged() pins
 - Data types
   - Enum data type is useful
   - Custom data types are also useful (and converters could be provided later)
@@ -176,7 +176,7 @@ Findings
   - Conversions can be specified in main board.
 - Directions can be specified for processors, so that they are not run when going back in time
   - Forward, backward
-- Parameters can be bound to several sources: constant, config (completely loaded before start), assets, memory, and expressions composed of these sources
+- Pins can be bound to several sources: constant, config (completely loaded before start), assets, memory, and expressions composed of these sources
 - Stop calls should be done in reverse order of node execution 
 
 

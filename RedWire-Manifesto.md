@@ -32,11 +32,11 @@ Next, all patches are tracked based on what code changed it. This allows the pro
 
 ### Code
 
-Following a best practice in game development, the code of the game loop is structured as a tree. Most nodes of this tree are _processors_, which have a single `update` function that is called every loop. Processors can only act on the environment via  their parameters. In the spirit of dependency injection, these parameters can be bound to different sources, such as state, constants, assets, and even expressions of functions. 
+Following a best practice in game development, the code of the game loop is structured as a tree. Most nodes of this tree are _processors_, which have a single `update` function that is called every loop. Processors can only act on the environment via  their pins. In the spirit of dependency injection, these pins can be bound to different sources, such as state, constants, assets, and even expressions of functions. 
 
 ![processor_params](images/diagrams/processor_params.png)
 
-When the processor modifies a parameter that is linked to the state, the change is sent as a patch to be applied for the next loop. No other processor in the tree sees the change until then. It is as if all processors are run in parallel.
+When the processor modifies a pin that is linked to the state, the change is sent as a patch to be applied for the next loop. No other processor in the tree sees the change until then. It is as if all processors are run in parallel.
 
 ![processor_state](images/diagrams/processor_state.png)
 
@@ -48,11 +48,11 @@ Before running the processors, processes are asked which of their children are a
 
 ![process_sequence](images/diagrams/process_sequence.png)
 
-Another type of node is _bind_, which can be used in two ways. First, they can be used to define symbols and provide parameter values for nodes beneath them in the tree. For example, the symbol `font` could be bound to `"Arial"` so that all child nodes will use this as a default value. 
+Another type of node is _bind_, which can be used in two ways. First, they can be used to define symbols and provide pin values for nodes beneath them in the tree. For example, the symbol `font` could be bound to `"Arial"` so that all child nodes will use this as a default value. 
 
 ![bind_var](images/diagrams/bind_var.png)
 
-A more advanced use is to apply the same child processors with multiple sets of parameter values. For example, the "Draw Goomba" processor could be run for each of the goombas in an array. Similar to LINQ expressions, bind nodes are written as queries. Continuing the previous example, the bind expression could be written to only select goombas that are on the screen at the time. 
+A more advanced use is to apply the same child processors with multiple sets of pin values. For example, the "Draw Goomba" processor could be run for each of the goombas in an array. Similar to LINQ expressions, bind nodes are written as queries. Continuing the previous example, the bind expression could be written to only select goombas that are on the screen at the time. 
 
 ![bind_from](images/diagrams/bind_from.png)
 
@@ -62,7 +62,7 @@ Since pure functions are a great way to write reusable code with no side effects
 
 Typical imperative systems handle output through a mix of function calls and state machines (like OpenGL or the HTML Canvas API), and input through events. To provide a simpler abstraction for I/O, gameEvolve takes a different route, and sandboxes I/O within _ios_. Processors can read the data that ios provide as input, and write to the ios output, similar to how state is treated. But since ios are not stateful, the input data is recalculated before each new game loop, and the output is handled (or "emptied") at the end of it.
 
-For example, perhaps there is a "Move Mario" processor reacts to button presses. By taking in the keyboard io as a parameter, it can check which keys are down and react appropriately. 
+For example, perhaps there is a "Move Mario" processor reacts to button presses. By taking in the keyboard io as a pin, it can check which keys are down and react appropriately. 
 
 ![io_keyboard](images/diagrams/io_keyboard.png)
 

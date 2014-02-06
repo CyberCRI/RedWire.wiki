@@ -256,14 +256,14 @@
         # allows processor to be changed later
         B.defineProcessor "ui.html.show", 
           doc: "Shows HTML in the given location"
-          parameterDefs:
+          pinDefs:
             html: 
               type: B.String
               required: true # or the fact there is no default value implies required (but this means the default value for each type is not used)
             location: 
               type: B.String 
               default: "body"
-              constant: true # means that changes to this parameter changes will be ignored
+              constant: true # means that changes to this pin changes will be ignored
           updateFilter: ["memory"]
           requires: ["jquery"]
           update: (params) -> $(params.location).html(params.html)
@@ -271,7 +271,7 @@
 
         B.defineProcessor "ui.html.jade", 
           doc: "Compiles a template using the Jade template engine"
-          parameterDefs:
+          pinDefs:
             template: 
               type: B.String
               constant: true
@@ -300,7 +300,7 @@
 
         B.defineProcessor "watch",
           doc: "Activate a branch based on a condition"
-          parameterDefs:
+          pinDefs:
             condition: 
               type: B.Any
           start: () -> 
@@ -353,7 +353,7 @@
 
         B.defineProcessor "sequence",
           doc: "Do one processor after the other"
-          parameterDefs:
+          pinDefs:
             loop: B.Bool(false)
             runningChild: B.String()
           start: () -> 
@@ -377,7 +377,7 @@
 
         B.defineProcessor "audio.playMusic",
           doc: "Plays a single music track"
-          parameterDefs:
+          pinDefs:
             music: B.String()
             fadeTime: 
               doc: "in milliseconds"
@@ -427,7 +427,7 @@
 
         B.defineProcessor "audio.playSound",
           doc: "Plays an MP3 clip once"
-          parameterDefs:
+          pinDefs:
             sounds: B.Queue(B.String())
           updateFilter: ["memory"]
           update: (params) ->
@@ -532,7 +532,7 @@
 
         B.defineProcessor "net.twitter.followers",
           doc: "Fetches a list of twitter followers"
-          parameterDefs:
+          pinDefs:
             username: B.String()
             followers: B.Array(B.String())
           requires: ["jquery"]

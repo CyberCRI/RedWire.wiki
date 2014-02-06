@@ -59,9 +59,9 @@
 * Controls
     * Solo/mute 
     * Add/remove
-    * Input and output parameters
-        * Change parameters
-        * Add/remove output parameters
+    * Input and output pins
+        * Change pins
+        * Add/remove output pins
     * Edit code 
 
 
