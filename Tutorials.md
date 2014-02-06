@@ -334,9 +334,9 @@ You'll also need to add the `activeChild` attribute to the memory, which `doInSe
 }
 ```
 
-### Tools
+### Transformers
 
-In addition to the standard JavaScript functions provided by the browser, we can also call our own functions, called Tools. For example, let's change our example to draw the circle a bit away from the mouse cursor:
+In addition to the standard JavaScript functions provided by the browser, we can also call our own functions, called Transformers. For example, let's change our example to draw the circle a bit away from the mouse cursor:
 
 ```javascript
 {
@@ -344,16 +344,16 @@ In addition to the standard JavaScript functions provided by the browser, we can
   "children": [ 
     {
       "send": {
-        "ios.graphics.shapes": "{ shape1: { type: 'circle', fillStyle: ios.mouse.down && 'green' || 'blue', position: tools.subtractVectors(ios.mouse.position, [100, 100]), radius: 100 } }"
+        "ios.graphics.shapes": "{ shape1: { type: 'circle', fillStyle: ios.mouse.down && 'green' || 'blue', position: transformers.subtractVectors(ios.mouse.position, [100, 100]), radius: 100 } }"
       }
     }
   ]
 }
 ```
 
-Here, we call `tools.subtractVectors(a, b)`, which takes returns the equivalent of `a - b`, but which must to be expressed in JavaScript as `[a[0] - b[0], a[1] - b[1]]`. 
+Here, we call `transformers.subtractVectors(a, b)`, which takes returns the equivalent of `a - b`, but which must to be expressed in JavaScript as `[a[0] - b[0], a[1] - b[1]]`. 
 
-Another tool that is commonly used is `drawShapes`. This must be called in order to draw several shapes from different chips.
+Another transformer that is commonly used is `drawShapes`. This must be called in order to draw several shapes from different chips.
 
 ```javascript
 {
@@ -361,23 +361,23 @@ Another tool that is commonly used is `drawShapes`. This must be called in order
   "children": [ 
     {
       "send": {
-        "ios.graphics.shapes": "tools.drawShape({ type: 'circle', fillStyle: 'blue', position: ios.mouse.position, radius: 100 })"
+        "ios.graphics.shapes": "transformers.drawShape({ type: 'circle', fillStyle: 'blue', position: ios.mouse.position, radius: 100 })"
       }
     },
     {
       "send": {
-        "ios.graphics.shapes": "tools.drawShape({ type: 'rectangle', strokeStyle: 'black', lineWidth: 5, position: [100, 100], size: [400, 300] })"
+        "ios.graphics.shapes": "transformers.drawShape({ type: 'rectangle', strokeStyle: 'black', lineWidth: 5, position: [100, 100], size: [400, 300] })"
       }
     }
   ]
 }
 ```
 
-Tools behave basically the same as standard functions, except they are "pure", meaning that are referentially transparent and cannot modify their parameters.
+Transformers behave basically the same as standard functions, except they are "pure", meaning that are referentially transparent and cannot modify their parameters.
 
 ### Looping using foreach
 
-Let's say you have a list of objects, and you want to perform the same operation, like generating and drawing a shape, for each one. We could use a tool that generates a this list of shapes, and pass that to `tools.drawShapes()`. Or, we could "loop" over the list with a `foreach` chip.
+Let's say you have a list of objects, and you want to perform the same operation, like generating and drawing a shape, for each one. We could use a transformer that generates a this list of shapes, and pass that to `transformers.drawShapes()`. Or, we could "loop" over the list with a `foreach` chip.
 
 Replace the contents of `mainBoard.json` with the following:
 
@@ -390,7 +390,7 @@ Replace the contents of `mainBoard.json` with the following:
   "children": [
     {
       "send": {
-        "ios.graphics.shapes": "tools.drawShape({ type: 'rectangle', position: [bindings.offset, 100], size: [50, 50], fillStyle: 'green' })" 
+        "ios.graphics.shapes": "transformers.drawShape({ type: 'rectangle', position: [bindings.offset, 100], size: [50, 50], fillStyle: 'green' })" 
       }
     }
   ]
@@ -413,7 +413,7 @@ If you need to know the index of the array or object, you can do so by adding an
   "children": [
     {
       "send": {
-        "ios.graphics.shapes": "tools.drawShape({ type: 'rectangle', position: [bindings.offset, bindings.offsetIndex * 100], size: [50, 50], fillStyle: 'green' })" 
+        "ios.graphics.shapes": "transformers.drawShape({ type: 'rectangle', position: [bindings.offset, bindings.offsetIndex * 100], size: [50, 50], fillStyle: 'green' })" 
       }
     }
   ]
@@ -440,7 +440,7 @@ And now reference those in `mainBoard.json`:
   "children": [
     {
       "send": {
-        "ios.graphics.shapes": "tools.drawShape({ type: 'rectangle', position: [bindings.offset, bindings.offsetIndex * 100], size: [50, 50], fillStyle: 'green' })" 
+        "ios.graphics.shapes": "transformers.drawShape({ type: 'rectangle', position: [bindings.offset, bindings.offsetIndex * 100], size: [50, 50], fillStyle: 'green' })" 
       }
     }
   ]
@@ -574,11 +574,11 @@ RedWire uses the excellent library [Rivets.JS](http://www.rivetsjs.com/) for the
 
 ## Extending 
 
-RedWire can be extended by writing your own processors and tools. If need be, you can also write your own input and output ios. 
+RedWire can be extended by writing your own processors and transformers. If need be, you can also write your own input and output ios. 
 
-### Writing tools
+### Writing transformers
 
-To write new tools, open up `site/helloworld/tools.js`. You'll see that tools are written as simple JavaScript functions. Let's create a new tool that returns the number pi to a given number of digits. Add a function to the end of `tools.js` that looks like this:
+To write new transformers, open up `site/helloworld/transformers.js`. You'll see that transformers are written as simple JavaScript functions. Let's create a new transformer that returns the number pi to a given number of digits. Add a function to the end of `transformers.js` that looks like this:
 
 ```javascript
   givePiDigits: function(digitCount) {
@@ -599,14 +599,14 @@ And finally we'll wire it up into the main board:
 ```javascript
 {
   "send": {
-    "memory.pi": "tools.givePiDigits(3)"
+    "memory.pi": "transformers.givePiDigits(3)"
   }
 }
 ```
 
-You can see that using a tool in the main board is as simple as calling it as a "normal" function, as part of the `tools` object. If you reload the browser you'll see `3.142` written to the memory.
+You can see that using a transformer in the main board is as simple as calling it as a "normal" function, as part of the `transformers` object. If you reload the browser you'll see `3.142` written to the memory.
 
-From a tool, you can call other tools, using the variable `this.tools`. You can also call the log function using `this.log`. For example:
+From a transformer, you can call other transformers, using the variable `this.transformers`. You can also call the log function using `this.log`. For example:
 
 ```javascript
   givePiDigits: function(digitCount) {

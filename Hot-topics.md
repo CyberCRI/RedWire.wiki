@@ -19,8 +19,8 @@ How would we proceed with a modular architecture?
 
 The "modular" architecture gives you a few different ways to compute:
 
-1. "Tools", or pure functions, that compute immediately.
-2. "Processors", which can compute in parallel using the current state, and together create a new state. An processor does not have access to another's processors computation result until the next time step. Processors can call tools.
+1. "Transformers", or pure functions, that compute immediately.
+2. "Processors", which can compute in parallel using the current state, and together create a new state. An processor does not have access to another's processors computation result until the next time step. Processors can call transformers.
 
 Now back to the physics-engine problem posed. I see two solutions: 
 
@@ -39,9 +39,9 @@ There's code relative to devices, managing light transmission, in *drawLight*:
     ...
     else if(element.type == "mirror")
 
-there's code relative to devices, managing drag and drop, in *clickListener* (even though it's redirected through tools):  
+there's code relative to devices, managing drag and drop, in *clickListener* (even though it's redirected through transformers):  
 
-    if(that.tools.isMovable(piecePressed, that.params.constants.unmovablePieces)) {
+    if(that.transformers.isMovable(piecePressed, that.params.constants.unmovablePieces)) {
 
 and there's of course code to display devices in *drawPiece*:  
 
@@ -53,7 +53,7 @@ How can we couple, or regroup, graphic and logic data?
 
 Right now, the lack of a few key features is keeping us from decoupling the processors from each other in a nice way. Once expressions (#11), when/switch processes (#120), and potentially supernodes (#100) are implemented, we should be able to layout games in more logical ways.
 
-For example, we could layout all mouse interaction in one branch of the graph, drawing in another branch, and physics calculations on yet another. Or, we could group things together by "object", so that the graphics, mouse interaction, and perhaps even physics go together (the physics could be done by defining a new "tool" function that handles a particular type of piece, for example).
+For example, we could layout all mouse interaction in one branch of the graph, drawing in another branch, and physics calculations on yet another. Or, we could group things together by "object", so that the graphics, mouse interaction, and perhaps even physics go together (the physics could be done by defining a new "transformer" function that handles a particular type of piece, for example).
 
 However, the "modular" approach is definitely not an object-oriented or component-based approach. And so there is not necessarily an easy way for an object to come pre-packaged with all the behaviors. On the other hand, we should gain much more flexibility, especially when modifying an existing system.
 

@@ -39,7 +39,7 @@
 
 ## Library 
 
-* **Separate into tools, processors, and processes**
+* **Separate into transformers, processors, and processes**
     * Drag and drop into tree
     * Add new item
     * Icons

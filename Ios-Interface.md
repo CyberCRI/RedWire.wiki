@@ -75,7 +75,7 @@ On the input side, this configuration is provided to the game code. On the outpu
         *   `position`: 2-element array
         *   `radius`: A number
 
-To draw shapes, use the `drawShape()` tool. This automatically adds the shape to the list of shapes that will be drawn at the end of the execution of the game code.
+To draw shapes, use the `drawShape()` transformer. This automatically adds the shape to the list of shapes that will be drawn at the end of the execution of the game code.
 
 ### HTML io
 
@@ -111,7 +111,7 @@ Notice that all values are bound to the `data` object. Rivets.JS allows other ob
 
 Rivets.JS uses direct function calls to handle DOM events, which is not compatible with RedWire. Instead, the target of the event (such as `data-on-click="form.done"` in the above example) is treated as a boolean. It is set to true for the tick immediately following the event firing, and false the rest of the time.
 
-The "updateHtmlTemplate" tool can be useful to gather form data from the player. The first time it is run, it displays the template using the values provided by the memory. After that, all data sent by the HTML io are copied over to the memory. It takes the following parameters:
+The "updateHtmlTemplate" transformer can be useful to gather form data from the player. The first time it is run, it displays the template using the values provided by the memory. After that, all data sent by the HTML io are copied over to the memory. It takes the following parameters:
 
 *   `htmlIo` (inout): A link to the HTML io
 *   `memoryValues` (inout) : A link to the data used to fill the template
