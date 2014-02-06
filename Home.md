@@ -6,7 +6,7 @@ Feel free to check these out:
 
 - [Getting Started](https://github.com/CyberCRI/RedWire/wiki/Getting-Started) Page
 - Our [Manifesto](https://github.com/CyberCRI/RedWire/wiki/RedWire-Manifesto)
-- [Services Interface](https://github.com/CyberCRI/RedWire/wiki/Services-Interface)
+- [Io Interface](https://github.com/CyberCRI/RedWire/wiki/Io-Interface)
 - Our [GIT Workflow](https://github.com/CyberCRI/RedWire/wiki/Our-Git-workflow)
 - [Compiling](https://github.com/CyberCRI/RedWire/wiki/Compiling)
 - [Documentation](https://github.com/CyberCRI/RedWire/wiki/Documentation)

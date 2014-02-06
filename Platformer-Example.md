@@ -1,4 +1,4 @@
-## Model
+## Memory
 
 ```coffeescript
   {
@@ -48,7 +48,7 @@
   - brick
   - ...
 
-## Tools (functions)
+## Transformers (functions)
 
 - generateSafePosition()
 - onScreen()
@@ -56,58 +56,58 @@
 - determineResultOfCollision()
 - overlaps()
 
-## Services
+## Ios
 
 - graphics
 - keyboard
 
-## Layout
+## Main board
 
-- process: Switch on model.gameState
+- process: Switch on memory.gameState
     - title: 
         - process: Do for some time 
-            - action: Show title screen
-        - set: model.level = constants.levels[0]
+            - processor: Show title screen
+        - set: memory.level = constants.levels[0]
     - win: 
         - process: Sequence
             - process: Do for some time 
-                - action: Show winning screen
-            - set: model.gameState = "title"
+                - processor: Show winning screen
+            - set: memory.gameState = "title"
     - lose: 
         - process: Sequence
             - process: Do for some time 
-                - action: Show winning screen
-            - set: model.gameState = "title"
+                - processor: Show winning screen
+            - set: memory.gameState = "title"
     - dead: 
         - process: Sequence
             - process: Do for some time 
-                - action: Show dying screen
-            - process: Switch on (model.level.hero.lives > 0)
+                - processor: Show dying screen
+            - process: Switch on (memory.level.hero.lives > 0)
                 - true:
                     - set: 
-                        - model.level.hero.lives--
-                        - model.gameState = "play"
-                        - model.level.hero.position = tools.generateSafePosition()
+                        - memory.level.hero.lives--
+                        - memory.gameState = "play"
+                        - memory.level.hero.position = transformers.generateSafePosition()
                 - false:
-                    - set: model.gameState = "title"
+                    - set: memory.gameState = "title"
     - play: 
-        - action: handle direction movement (keyboard)
-        - action: draw hero (graphics)
-        - action: draw background
-        - bind: from model.level.blocks.bricks where onScreen(brick.position, constants.sizes.brick) select brick 
-            - action: draw block (type = brick, position = brick.position)
-        - bind: from model.level.blocks.bricks where tools.overlaps(model.level.hero.position, constants.sizes.hero, brick, constants.sizes.brick]) select brick 
-            - action: handle block collision (model.level.hero, brick)
-        - bind: from model.level.enemies where tools.onScreen(enemy.position, constants.sizes[enemy.type)]) select enemy 
-            - action: draw enemy
-        - process: If tools.hasWon(model.level.hero, model.levels.size)
-            - set: model.gameState = "win"
-        - bind: from model.level.enemies where tools.overlaps(model.level.hero.position, constants.sizes.hero, enemy.position, constants.sizes[enemy.type)]) select enemy, index(enemy) as enemyIndex 
-            - process: Switch on tools.determineResultOfCollision(model.level.hero, model.enemy)
+        - processor: handle direction movement (keyboard)
+        - processor: draw hero (graphics)
+        - processor: draw background
+        - bind: from memory.level.blocks.bricks where onScreen(brick.position, constants.sizes.brick) select brick 
+            - processor: draw block (type = brick, position = brick.position)
+        - bind: from memory.level.blocks.bricks where transformers.overlaps(memory.level.hero.position, constants.sizes.hero, brick, constants.sizes.brick]) select brick 
+            - processor: handle block collision (memory.level.hero, brick)
+        - bind: from memory.level.enemies where transformers.onScreen(enemy.position, constants.sizes[enemy.type)]) select enemy 
+            - processor: draw enemy
+        - process: If transformers.hasWon(memory.level.hero, memory.levels.size)
+            - set: memory.gameState = "win"
+        - bind: from memory.level.enemies where transformers.overlaps(memory.level.hero.position, constants.sizes.hero, enemy.position, constants.sizes[enemy.type)]) select enemy, index(enemy) as enemyIndex 
+            - process: Switch on transformers.determineResultOfCollision(memory.level.hero, memory.enemy)
                 - "kill":
-                    - set: remove model.level.enemies[enemyIndex]
+                    - set: remove memory.level.enemies[enemyIndex]
                 - "die":
-                    - set: model.gameState = "dead"
-        - process: if !tools.onScreen(hero.position)
-            - set: model.gameState = "dead"
+                    - set: memory.gameState = "dead"
+        - process: if !transformers.onScreen(hero.position)
+            - set: memory.gameState = "dead"
 

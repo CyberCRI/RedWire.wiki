@@ -6,11 +6,11 @@
             - duplicate
               - showHtml template=config:loadingTemplate, parent="#body"
               - inParallel
-                - loadAssets assets=config:assets, percentDone=model:loadingPercent
-                - updateHtml template=config:loadingTemplate, percentDone=model:loadingPercent
+                - loadAssets assets=config:assets, percentDone=memory:loadingPercent
+                - updateHtml template=config:loadingTemplate, percentDone=memory:loadingPercent
     
             # Play game
-            - when condition=model:showing
+            - when condition=memory:showing
               "splash": runSplashScreen
               "select": runLevelSelection
               "level": runLevel
@@ -33,12 +33,12 @@
 
 
 
-        # Controllers/actions/doers/tasks
+        # Controllers/processors/doers/tasks
 
-        actionTree = 
+        processorTree = 
           once # or "untilDone"
             loadAssets
-          makeBalls where parentModel is $balls
+          makeBalls where parentMemory is $balls
 
           foreach($balls, simulateBall ball) 
           foreach($balls, killBall ball) 
@@ -53,14 +53,14 @@
           ui.canvas.draw where stream=$canvasStream, canvas="canvas" # TODO: how to handle referencing the dom?
           ui.sound.play where stream=$soundStream, volume=0.7
 
-          input.updateKeyboard model=$keyboard
-          input.updateMouse model=$mouse
+          input.updateKeyboard memory=$keyboard
+          input.updateMouse memory=$mouse
 
         bye
 
-        # Models 
+        # Memories 
 
-        modelTree =
+        memoryTree =
           keyboard : input.Keyboard
           mouse : input.Mouse
           balls : base.Group type=Ball
@@ -84,7 +84,7 @@
 
 
 
-##3. movieActions.booyah
+##3. movieProcessors.booyah
 
         root = 
           sequence:
@@ -96,11 +96,11 @@
                 # Show loading screen
                 - ui.html.show html=config:loadingScreen
         
-                - error.restart (times=1, model:host=config:fallbackHost):
+                - error.restart (times=1, memory:host=config:fallbackHost):
                   - loadGame
         
                 # Show game
-                - watch model:status.paused:
+                - watch memory:status.paused:
                   true:
                     ui.html.show html=asset:pauseScreen
                   false:
@@ -114,20 +114,20 @@
         
               onError:                 ui.html.show html=config:errorScreen
         
-        # This is composed action  
+        # This is composed processor  
         loadGame =     
           # Format loading screen
           - ui.html.show 
           (
             html = assets:loadingScreen
-            output = models:loadingScreen
+            output = memories:loadingScreen
             locals = 
-              loadingPercent = model:status.loading
+              loadingPercent = memory:status.loading
           )
         
           # Load assets
           - error.restart (times=3)
-            - loadAssets toLoad="*", loadingPercent=model:status.loading, host=model:host
+            - loadAssets toLoad="*", loadingPercent=memory:status.loading, host=memory:host
 
 
 
@@ -137,7 +137,7 @@
         # single player version
 
 
-        # model
+        # memory
 
         levelComplete: 
           { type: "Boolean", value: false }
@@ -150,7 +150,7 @@
         sprites: []
 
 
-        # action tree
+        # processor tree
 
         root = 
           inSequence (loop: true) 
@@ -161,42 +161,42 @@
           }
 
         playLevel = 
-          while(condition: not modelRef("levelComplete"))
+          while(condition: not memoryRef("levelComplete"))
           {
             inSequence
             {
               # TODO: detectClicks
-              bind(piece: eachof(modelRef("pieces")))
+              bind(piece: eachof(memoryRef("pieces")))
                 canvas.monitorCanvasButton(canvas: "#canvas", status: piece.buttonStatus)
 
-              bind(piece: eachof(modelRef("pieces")))
+              bind(piece: eachof(memoryRef("pieces")))
                 watch(condition: piece.buttonStatus)
                 {
                   pressed: 
-                    setModel(selectedPiece: referenceTo(piece))
+                    setMemory(selectedPiece: referenceTo(piece))
                 }
 
                 # on drag/drop piece
                 # on select piece
 
-              computeLightPath(path: modelRef("lightPath"), pieces: modelRef("pieces"), boardSize: configRef("boardSize"))
+              computeLightPath(path: memoryRef("lightPath"), pieces: memoryRef("pieces"), boardSize: configRef("boardSize"))
 
               # detect win
-              watch(condition: isPieceHit(modelRef("targetPiece").get()))
+              watch(condition: isPieceHit(memoryRef("targetPiece").get()))
               {
-                true: setModel(levelComplete: true)
+                true: setMemory(levelComplete: true)
               }
 
               # draw
-              setModel(sprites: [])
+              setMemory(sprites: [])
               call(function: clearCanvas, arguments: [config("canvasName")])
 
-              bind(piece: eachof(modelRef("pieces")))
-                drawPiece({ piece: piece, sprite: insert(modelRef("sprites")) })
-              drawLight(pieces: modelRef("pieces"), sprites: modelRef("sprites"))
-              drawControls(controls: modelRef("controls"), sprites: modelRef("sprites"))
+              bind(piece: eachof(memoryRef("pieces")))
+                drawPiece({ piece: piece, sprite: insert(memoryRef("sprites")) })
+              drawLight(pieces: memoryRef("pieces"), sprites: memoryRef("sprites"))
+              drawControls(controls: memoryRef("controls"), sprites: memoryRef("sprites"))
 
-              drawSprites(sprites: modelRef("sprites"), canvas: config("canvasName"))
+              drawSprites(sprites: memoryRef("sprites"), canvas: config("canvasName"))
             }
           }
 
@@ -208,11 +208,11 @@
           levelComplete: true
 
 
-        # actions
+        # processors
 
-        modelRef = (name) ->
-          get() -> return model.get(name)
-          set(value) -> model.set(name, value)
+        memoryRef = (name) ->
+          get() -> return memory.get(name)
+          set(value) -> memory.set(name, value)
 
         insertInto = (array) ->
           get() -> return null
@@ -228,9 +228,9 @@
 
         # these "declare*" functions can be called more than once, both to augment and modify current behavior
 
-        B.setRootAction "movieActions.booyah"
+        B.setRootProcessor "movieProcessors.booyah"
 
-        B.declareModels
+        B.declareMemories
           status: new B.Object
             loading: new B.Number(0)
             paused: new B.Bool(false)
@@ -253,25 +253,25 @@
           creditsScreen: "credits.html"
 
 
-        # allows action to be changed later
-        B.defineAction "ui.html.show", 
+        # allows processor to be changed later
+        B.defineProcessor "ui.html.show", 
           doc: "Shows HTML in the given location"
-          parameterDefs:
+          pinDefs:
             html: 
               type: B.String
               required: true # or the fact there is no default value implies required (but this means the default value for each type is not used)
             location: 
               type: B.String 
               default: "body"
-              constant: true # means that changes to this parameter changes will be ignored
-          updateFilter: ["model"]
+              constant: true # means that changes to this pin changes will be ignored
+          updateFilter: ["memory"]
           requires: ["jquery"]
           update: (params) -> $(params.location).html(params.html)
 
 
-        B.defineAction "ui.html.jade", 
+        B.defineProcessor "ui.html.jade", 
           doc: "Compiles a template using the Jade template engine"
-          parameterDefs:
+          pinDefs:
             template: 
               type: B.String
               constant: true
@@ -280,7 +280,7 @@
           requires: ["jade"]
           start: (params) -> 
             locals.compiledTemplate = jade.compile(params.template)
-          updateFilter: ["model"]
+          updateFilter: ["memory"]
           update: (params) -> 
             params.output = temp.compiledTemplate(params.locals)
           unitTests: 
@@ -298,15 +298,15 @@
                   output: "<h1>Hello Jesse</h1>"
 
 
-        B.defineAction "watch",
+        B.defineProcessor "watch",
           doc: "Activate a branch based on a condition"
-          parameterDefs:
+          pinDefs:
             condition: 
               type: B.Any
           start: () -> 
             # stop all children at start
             for name of childActivation then childActivation[name] = false
-          updateFilter: ["model"]
+          updateFilter: ["memory"]
           update: (params) -> 
             childActivation[oldValue("condition")] = false
 
@@ -314,18 +314,18 @@
               childActivation[params.condition] = true
               return B.logInfo "Activated named child"
             else if "otherwise" of childActivation
-              childActivation[params.condition].state = B.ActionState.RUNNING
+              childActivation[params.condition].state = B.ProcessorState.RUNNING
               return B.logInfo "Activated the OTHERWISE case"
             else 
               return B.logWarning "value of condition '#{params.condition}' not found"
           invariant: 
-            "only one action is running": (childActivation) -> 
+            "only one processor is running": (childActivation) -> 
               count = 0
               for name, child of childActivation 
-                if child.name.state == B.ActionState.RUNNING then count++
+                if child.name.state == B.ProcessorState.RUNNING then count++
               return count <= 1
           unitTests:
-            "the right action is activated":
+            "the right processor is activated":
               input:
                 params:
                   condition: "yes"
@@ -336,7 +336,7 @@
                 childActivation: 
                   "yes": true
                   "no": false
-            "the otherwise action is activated":
+            "the otherwise processor is activated":
               input:
                 params:
                   condition: "maybe"
@@ -351,9 +351,9 @@
                   "otherwise": true
 
 
-        B.defineAction "sequence",
-          doc: "Do one action after the other"
-          parameterDefs:
+        B.defineProcessor "sequence",
+          doc: "Do one processor after the other"
+          pinDefs:
             loop: B.Bool(false)
             runningChild: B.String()
           start: () -> 
@@ -369,15 +369,15 @@
               if params.loop
                 index = index % keys.length
               else
-                if index >= keys.length then return B.Action.DONE
+                if index >= keys.length then return B.Processor.DONE
               params.runningChild = keys[index]
 
             childActivation[params.runningChild] = true
 
 
-        B.defineAction "audio.playMusic",
+        B.defineProcessor "audio.playMusic",
           doc: "Plays a single music track"
-          parameterDefs:
+          pinDefs:
             music: B.String()
             fadeTime: 
               doc: "in milliseconds"
@@ -425,11 +425,11 @@
               locals.audio.play()
 
 
-        B.defineAction "audio.playSound",
+        B.defineProcessor "audio.playSound",
           doc: "Plays an MP3 clip once"
-          parameterDefs:
+          pinDefs:
             sounds: B.Queue(B.String())
-          updateFilter: ["model"]
+          updateFilter: ["memory"]
           update: (params) ->
             for sound in params.sounds:
               assets.get(sound).play()
@@ -437,7 +437,7 @@
             sounds.empty() 
 
 
-        B.defineAction "html.handleButton",
+        B.defineProcessor "html.handleButton",
           doc: "" # TODO
           ports:
             selector: B.String()
@@ -468,20 +468,20 @@
                 when "mouseout" then locals.status = "enabled"
 
 
-        B.defineService "canvas",
+        B.defineIo "canvas",
           doc: "Detects all changes made to canvases"
           requires: ["jquery"]
           start: -> 
           stop: ->
           beforeLoop: ->
-            locals.actionToPixels = {}
-            locals.pixelToActions = {}
+            locals.processorToPixels = {}
+            locals.pixelToProcessors = {}
           afterLoop: ->
-          beforeAction: (action) -> 
+          beforeProcessor: (processor) -> 
             for canvas in $("canvas")
               # store canvas
               locals.imageData[canvas.id] = canvas.getImageData(canvas.width, canvas.height)
-          afterAction: (action) ->
+          afterProcessor: (processor) ->
             for canvas in $("canvas")
               oldImage = locals.imageData[canvas.id] 
               if locals.mode == "restore"
@@ -491,12 +491,12 @@
                 newImage = canvas.getImageData(canvas.width, canvas.height)
                 for i in [0..oldImage.data.length]
                   if oldImage.data[i] != newImage.data[i]
-                    locals.actionToPixels[action.id].push(i)
-                    locals.pixelToActions[i].push(action.id)
+                    locals.processorToPixels[processor.id].push(i)
+                    locals.pixelToProcessors[i].push(processor.id)
           drawGui: -> # TODO
 
 
-        B.defineService "audio",
+        B.defineIo "audio",
           doc: "Detects all changes made to JS audio objects"
           start: -> 
           stop: ->
@@ -505,34 +505,34 @@
               status: "loaded"
               progress: 0
               duration: 0
-              actions: {}
+              processors: {}
             audio.addEventListener("ended", (event) -> locals.audioClips[audio.id].status = "ended")
             audio.addEventListener "playing", (event) -> 
               if locals.mode == "restore"
                 audio.play()
               else if locals.mode == "compare"
                 locals.audioClips[audio.id].status = "playing"
-                locals.audioClips[audio.id].actions[audio.id] =
+                locals.audioClips[audio.id].processors[audio.id] =
                   change: "played"
-                locals.actionToAudios[locals.currentAction].push audio.id
+                locals.processorToAudios[locals.currentProcessor].push audio.id
             audio.addEventListener "paused", (event) -> 
               locals.audioClips[audio.id].status = "paused"
-              locals.audioClips[audio.id].actions[audio.id] =
+              locals.audioClips[audio.id].processors[audio.id] =
                 change: "paused"
-                locals.actionToAudios[locals.currentAction].push audio.id
+                locals.processorToAudios[locals.currentProcessor].push audio.id
             # ... for progress as well
           beforeLoop: ->
             locals.audioClips = {}
-            locals.audioToActions = {}
+            locals.audioToProcessors = {}
           afterLoop: ->
-          beforeAction: (action) -> locals.currentAction = action
-          afterAction: (action) ->
+          beforeProcessor: (processor) -> locals.currentProcessor = processor
+          afterProcessor: (processor) ->
           drawGui: -> # TODO
 
 
-        B.defineAction "net.twitter.followers",
+        B.defineProcessor "net.twitter.followers",
           doc: "Fetches a list of twitter followers"
-          parameterDefs:
+          pinDefs:
             username: B.String()
             followers: B.Array(B.String())
           requires: ["jquery"]
@@ -555,7 +555,7 @@
             error: (err) -> locals.error = err
 
 
-        B.defineAction "loadAssets",
+        B.defineProcessor "loadAssets",
           doc: "Loads all assets"
           directions: ["forward"]
           ports:
@@ -571,10 +571,10 @@
             if not locals.downloader.isDone() then return 
 
             for assetName, assetPath of assets then assets.set(assetName, locals.downloader.get(assetPath))
-            return B.Action.DONE
+            return B.Processor.DONE
 
 
-        B.defineAction "error.switch",
+        B.defineProcessor "error.switch",
           doc: "Runs the try branch. If an error is found, runs the onError branch"
           start: ->
             children["try"].activated = true
@@ -582,8 +582,8 @@
             if children["try"].error then children["onError"].activated = true
 
 
-        B.defineAction "error.restart",
-          doc: "Restarts the child action, up to a certain number of times"
+        B.defineProcessor "error.restart",
+          doc: "Restarts the child processor, up to a certain number of times"
           params:
             max: B.Int({ allowNull: true })
             timesRestarted: B.Int()
@@ -599,58 +599,58 @@
           stop: ->
 
 
-        B.defineAction "error.stop",
+        B.defineProcessor "error.stop",
           doc: "Stops the error from bubbling further"
           start: ->
           update: -> 
             if not children[0].error then return # TODO: add to updateFilter?
 
-            return B.Action.DONE
+            return B.Processor.DONE
           stop: ->
 
 
 
-##6. opticsLayout.coffee
+##6. opticsMainBoard.coffee
         
-        action: "inSequence"
+        processor: "inSequence"
         params: 
           loop: true
         children: [
-            action: "showIntroScreen"
+            processor: "showIntroScreen"
             # ...
           ,
-            action: "while"
+            processor: "while"
             params:
-              condition: "not(model('levelComplete'))"
+              condition: "not(memory('levelComplete'))"
             children: [
                 bind: 
                   doc: "detect clicks"
                   from: 
-                    piece: "model('pieces')"
+                    piece: "memory('pieces')"
                   select: 
                     piece: "piece"
                 children: 
-                  action: "watch"
+                  processor: "watch"
                   params:
                     condition: "piece.buttonStatus"
                   children:
                     pressed: 
-                      setModel:
+                      setMemory:
                         selectedPiece: "linkTo(piece)"
               ,
-                action: "computeLightPath"
+                processor: "computeLightPath"
                 params:
-                  path: "model('lightPath')"
-                  pieces: "model('pieces')"
+                  path: "memory('lightPath')"
+                  pieces: "memory('pieces')"
                   boardSize: "config('boardSize')"
               ,
-                action: "watch"
+                processor: "watch"
                 params:
-                  condition: "isPieceHit(model('targetPiece').get())"
+                  condition: "isPieceHit(memory('targetPiece').get())"
                 children:
-                  true: setModel: levelComplete: true
+                  true: setMemory: levelComplete: true
               ,
-                setModel:
+                setMemory:
                   sprites: []
               ,
                 call:
@@ -659,35 +659,35 @@
               ,
                 bind:
                   from: 
-                    piece: "model('pieces')"
+                    piece: "memory('pieces')"
                   where: "piece.isActive"
                   select: 
                     piece: "piece"
                 children:
-                  action: "drawPiece"
-                  params: { sprite: insert(model("sprites")) }
+                  processor: "drawPiece"
+                  params: { sprite: insert(memory("sprites")) }
               ,
                 bind: 
-                  sprites: "model('sprites')"
+                  sprites: "memory('sprites')"
                 children: [
-                    action: "drawLight"
+                    processor: "drawLight"
                   ,
-                    action: "drawControls" 
-                    params: { "model('controls')" }
+                    processor: "drawControls" 
+                    params: { "memory('controls')" }
                   ,
-                    action: "drawSprites"
+                    processor: "drawSprites"
                     params: { canvas: "config('canvasName')" }
                 ]
             ]
           ,
-            action: "showEnding"
+            processor: "showEnding"
             # ...
         ]
 
-##7. movieActions.xml
+##7. movieProcessors.xml
 
           <object id="loadingScreenLocals">
-            <field loadingPercent="model:status.Loading"/>
+            <field loadingPercent="memory:status.Loading"/>
           </object> 
 
         <root>
@@ -696,18 +696,18 @@
             <ui_html_show location="body" html="asset:baseTemplate"/>
             <define location="main">
               <!-- Show loading screen -->
-              <ui_html_show html="model:loadingScreen"/>
+              <ui_html_show html="memory:loadingScreen"/>
               
               <parallel>
                 <!-- Format loading screen -->
-                <ui_html_jade template="asset:loadingScreen" output="model:loadingScreen" locals="@loadingScreenLocals"/>
+                <ui_html_jade template="asset:loadingScreen" output="memory:loadingScreen" locals="@loadingScreenLocals"/>
 
                 <!-- Load assets -->
-                <loadAssets toLoad="ALL" loadingPercent="model:status.loading">
+                <loadAssets toLoad="ALL" loadingPercent="memory:status.loading">
               </parallel>
 
               <!-- Show game -->
-              <if condition="model:status.paused">
+              <if condition="memory:status.paused">
                 <!-- Show pause screen -->
                 <ui_html_show html="asset:pauseScreen"/>
 

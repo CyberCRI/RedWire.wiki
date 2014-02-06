@@ -2,7 +2,7 @@ Multiplayer algorithms
 ======================
 
 - Kinds of multiplayer games:
-  - Simultaneous action
+  - Simultaneous processor
   - Live turn taking
   - Offline turn taking (e.g. scrabble over mail)
 - User experience
@@ -40,11 +40,11 @@ Questions
 - How to handle shared vs. private data? Ideas:
   - Game uses user ID in order to update own ID
   - User-specific info that is shared but also "owned"
-    - Types of model-sync: None, Shared, Owned
+    - Types of memory-sync: None, Shared, Owned
     - All users see all owned, but cannot change others
     - Owned data in map (user ID -> data)
     - Have reference to their owned data?
-    - Cannot have the shape of the model changes during execution!
+    - Cannot have the shape of the memory changes during execution!
     - ** Alternative is pre-segreated spaces rather than tagging data **
 - When does sync happen?
   - After each loop
