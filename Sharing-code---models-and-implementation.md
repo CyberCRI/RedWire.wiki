@@ -12,10 +12,10 @@ Should apply to **all** code and assets in a project.
 
 ## Implementation
 
-* Copy and paste model
+* Copy and paste memory
     * Easiest method to implement, at least on the backend
     * Future changes to the source code do not get copied over automatically
-* Package manager model
+* Package manager memory
     * Other code can be "imported" into project 
     * Projects have dependency chains, and susceptible to version conflicts
     * Future changes to the source code could be updated automatically, or require permission to do so (to avoid conflicts)
@@ -33,5 +33,5 @@ Should apply to **all** code and assets in a project.
 * Many kinds:
     * Actions -> tools
     * Tools -> tools
-    * Layout -> actions, tools, assets, model
+    * Main board -> actions, tools, assets, memory
 * Should be handled automatically as much as possible, or at least gracefully!

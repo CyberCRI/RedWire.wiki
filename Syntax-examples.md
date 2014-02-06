@@ -6,11 +6,11 @@
             - duplicate
               - showHtml template=config:loadingTemplate, parent="#body"
               - inParallel
-                - loadAssets assets=config:assets, percentDone=model:loadingPercent
-                - updateHtml template=config:loadingTemplate, percentDone=model:loadingPercent
+                - loadAssets assets=config:assets, percentDone=memory:loadingPercent
+                - updateHtml template=config:loadingTemplate, percentDone=memory:loadingPercent
     
             # Play game
-            - when condition=model:showing
+            - when condition=memory:showing
               "splash": runSplashScreen
               "select": runLevelSelection
               "level": runLevel
@@ -38,7 +38,7 @@
         actionTree = 
           once # or "untilDone"
             loadAssets
-          makeBalls where parentModel is $balls
+          makeBalls where parentMemory is $balls
 
           foreach($balls, simulateBall ball) 
           foreach($balls, killBall ball) 
@@ -53,14 +53,14 @@
           ui.canvas.draw where stream=$canvasStream, canvas="canvas" # TODO: how to handle referencing the dom?
           ui.sound.play where stream=$soundStream, volume=0.7
 
-          input.updateKeyboard model=$keyboard
-          input.updateMouse model=$mouse
+          input.updateKeyboard memory=$keyboard
+          input.updateMouse memory=$mouse
 
         bye
 
-        # Models 
+        # Memories 
 
-        modelTree =
+        memoryTree =
           keyboard : input.Keyboard
           mouse : input.Mouse
           balls : base.Group type=Ball
@@ -96,11 +96,11 @@
                 # Show loading screen
                 - ui.html.show html=config:loadingScreen
         
-                - error.restart (times=1, model:host=config:fallbackHost):
+                - error.restart (times=1, memory:host=config:fallbackHost):
                   - loadGame
         
                 # Show game
-                - watch model:status.paused:
+                - watch memory:status.paused:
                   true:
                     ui.html.show html=asset:pauseScreen
                   false:
@@ -120,14 +120,14 @@
           - ui.html.show 
           (
             html = assets:loadingScreen
-            output = models:loadingScreen
+            output = memories:loadingScreen
             locals = 
-              loadingPercent = model:status.loading
+              loadingPercent = memory:status.loading
           )
         
           # Load assets
           - error.restart (times=3)
-            - loadAssets toLoad="*", loadingPercent=model:status.loading, host=model:host
+            - loadAssets toLoad="*", loadingPercent=memory:status.loading, host=memory:host
 
 
 
@@ -137,7 +137,7 @@
         # single player version
 
 
-        # model
+        # memory
 
         levelComplete: 
           { type: "Boolean", value: false }
@@ -161,42 +161,42 @@
           }
 
         playLevel = 
-          while(condition: not modelRef("levelComplete"))
+          while(condition: not memoryRef("levelComplete"))
           {
             inSequence
             {
               # TODO: detectClicks
-              bind(piece: eachof(modelRef("pieces")))
+              bind(piece: eachof(memoryRef("pieces")))
                 canvas.monitorCanvasButton(canvas: "#canvas", status: piece.buttonStatus)
 
-              bind(piece: eachof(modelRef("pieces")))
+              bind(piece: eachof(memoryRef("pieces")))
                 watch(condition: piece.buttonStatus)
                 {
                   pressed: 
-                    setModel(selectedPiece: referenceTo(piece))
+                    setMemory(selectedPiece: referenceTo(piece))
                 }
 
                 # on drag/drop piece
                 # on select piece
 
-              computeLightPath(path: modelRef("lightPath"), pieces: modelRef("pieces"), boardSize: configRef("boardSize"))
+              computeLightPath(path: memoryRef("lightPath"), pieces: memoryRef("pieces"), boardSize: configRef("boardSize"))
 
               # detect win
-              watch(condition: isPieceHit(modelRef("targetPiece").get()))
+              watch(condition: isPieceHit(memoryRef("targetPiece").get()))
               {
-                true: setModel(levelComplete: true)
+                true: setMemory(levelComplete: true)
               }
 
               # draw
-              setModel(sprites: [])
+              setMemory(sprites: [])
               call(function: clearCanvas, arguments: [config("canvasName")])
 
-              bind(piece: eachof(modelRef("pieces")))
-                drawPiece({ piece: piece, sprite: insert(modelRef("sprites")) })
-              drawLight(pieces: modelRef("pieces"), sprites: modelRef("sprites"))
-              drawControls(controls: modelRef("controls"), sprites: modelRef("sprites"))
+              bind(piece: eachof(memoryRef("pieces")))
+                drawPiece({ piece: piece, sprite: insert(memoryRef("sprites")) })
+              drawLight(pieces: memoryRef("pieces"), sprites: memoryRef("sprites"))
+              drawControls(controls: memoryRef("controls"), sprites: memoryRef("sprites"))
 
-              drawSprites(sprites: modelRef("sprites"), canvas: config("canvasName"))
+              drawSprites(sprites: memoryRef("sprites"), canvas: config("canvasName"))
             }
           }
 
@@ -210,9 +210,9 @@
 
         # actions
 
-        modelRef = (name) ->
-          get() -> return model.get(name)
-          set(value) -> model.set(name, value)
+        memoryRef = (name) ->
+          get() -> return memory.get(name)
+          set(value) -> memory.set(name, value)
 
         insertInto = (array) ->
           get() -> return null
@@ -230,7 +230,7 @@
 
         B.setRootAction "movieActions.booyah"
 
-        B.declareModels
+        B.declareMemories
           status: new B.Object
             loading: new B.Number(0)
             paused: new B.Bool(false)
@@ -264,7 +264,7 @@
               type: B.String 
               default: "body"
               constant: true # means that changes to this parameter changes will be ignored
-          updateFilter: ["model"]
+          updateFilter: ["memory"]
           requires: ["jquery"]
           update: (params) -> $(params.location).html(params.html)
 
@@ -280,7 +280,7 @@
           requires: ["jade"]
           start: (params) -> 
             locals.compiledTemplate = jade.compile(params.template)
-          updateFilter: ["model"]
+          updateFilter: ["memory"]
           update: (params) -> 
             params.output = temp.compiledTemplate(params.locals)
           unitTests: 
@@ -306,7 +306,7 @@
           start: () -> 
             # stop all children at start
             for name of childActivation then childActivation[name] = false
-          updateFilter: ["model"]
+          updateFilter: ["memory"]
           update: (params) -> 
             childActivation[oldValue("condition")] = false
 
@@ -429,7 +429,7 @@
           doc: "Plays an MP3 clip once"
           parameterDefs:
             sounds: B.Queue(B.String())
-          updateFilter: ["model"]
+          updateFilter: ["memory"]
           update: (params) ->
             for sound in params.sounds:
               assets.get(sound).play()
@@ -468,7 +468,7 @@
                 when "mouseout" then locals.status = "enabled"
 
 
-        B.defineService "canvas",
+        B.defineIo "canvas",
           doc: "Detects all changes made to canvases"
           requires: ["jquery"]
           start: -> 
@@ -496,7 +496,7 @@
           drawGui: -> # TODO
 
 
-        B.defineService "audio",
+        B.defineIo "audio",
           doc: "Detects all changes made to JS audio objects"
           start: -> 
           stop: ->
@@ -610,7 +610,7 @@
 
 
 
-##6. opticsLayout.coffee
+##6. opticsMainBoard.coffee
         
         action: "inSequence"
         params: 
@@ -621,12 +621,12 @@
           ,
             action: "while"
             params:
-              condition: "not(model('levelComplete'))"
+              condition: "not(memory('levelComplete'))"
             children: [
                 bind: 
                   doc: "detect clicks"
                   from: 
-                    piece: "model('pieces')"
+                    piece: "memory('pieces')"
                   select: 
                     piece: "piece"
                 children: 
@@ -635,22 +635,22 @@
                     condition: "piece.buttonStatus"
                   children:
                     pressed: 
-                      setModel:
+                      setMemory:
                         selectedPiece: "linkTo(piece)"
               ,
                 action: "computeLightPath"
                 params:
-                  path: "model('lightPath')"
-                  pieces: "model('pieces')"
+                  path: "memory('lightPath')"
+                  pieces: "memory('pieces')"
                   boardSize: "config('boardSize')"
               ,
                 action: "watch"
                 params:
-                  condition: "isPieceHit(model('targetPiece').get())"
+                  condition: "isPieceHit(memory('targetPiece').get())"
                 children:
-                  true: setModel: levelComplete: true
+                  true: setMemory: levelComplete: true
               ,
-                setModel:
+                setMemory:
                   sprites: []
               ,
                 call:
@@ -659,21 +659,21 @@
               ,
                 bind:
                   from: 
-                    piece: "model('pieces')"
+                    piece: "memory('pieces')"
                   where: "piece.isActive"
                   select: 
                     piece: "piece"
                 children:
                   action: "drawPiece"
-                  params: { sprite: insert(model("sprites")) }
+                  params: { sprite: insert(memory("sprites")) }
               ,
                 bind: 
-                  sprites: "model('sprites')"
+                  sprites: "memory('sprites')"
                 children: [
                     action: "drawLight"
                   ,
                     action: "drawControls" 
-                    params: { "model('controls')" }
+                    params: { "memory('controls')" }
                   ,
                     action: "drawSprites"
                     params: { canvas: "config('canvasName')" }
@@ -687,7 +687,7 @@
 ##7. movieActions.xml
 
           <object id="loadingScreenLocals">
-            <field loadingPercent="model:status.Loading"/>
+            <field loadingPercent="memory:status.Loading"/>
           </object> 
 
         <root>
@@ -696,18 +696,18 @@
             <ui_html_show location="body" html="asset:baseTemplate"/>
             <define location="main">
               <!-- Show loading screen -->
-              <ui_html_show html="model:loadingScreen"/>
+              <ui_html_show html="memory:loadingScreen"/>
               
               <parallel>
                 <!-- Format loading screen -->
-                <ui_html_jade template="asset:loadingScreen" output="model:loadingScreen" locals="@loadingScreenLocals"/>
+                <ui_html_jade template="asset:loadingScreen" output="memory:loadingScreen" locals="@loadingScreenLocals"/>
 
                 <!-- Load assets -->
-                <loadAssets toLoad="ALL" loadingPercent="model:status.loading">
+                <loadAssets toLoad="ALL" loadingPercent="memory:status.loading">
               </parallel>
 
               <!-- Show game -->
-              <if condition="model:status.paused">
+              <if condition="memory:status.paused">
                 <!-- Show pause screen -->
                 <ui_html_show html="asset:pauseScreen"/>
 

@@ -60,14 +60,14 @@ Since pure functions are a great way to write reusable code with no side effects
 
 ### Input and Output
 
-Typical imperative systems handle output through a mix of function calls and state machines (like OpenGL or the HTML Canvas API), and input through events. To provide a simpler abstraction for I/O, gameEvolve takes a different route, and sandboxes I/O within _services_. Actions can read the data that services provide as input, and write to the services output, similar to how state is treated. But since services are not stateful, the input data is recalculated before each new game loop, and the output is handled (or "emptied") at the end of it.
+Typical imperative systems handle output through a mix of function calls and state machines (like OpenGL or the HTML Canvas API), and input through events. To provide a simpler abstraction for I/O, gameEvolve takes a different route, and sandboxes I/O within _ios_. Actions can read the data that ios provide as input, and write to the ios output, similar to how state is treated. But since ios are not stateful, the input data is recalculated before each new game loop, and the output is handled (or "emptied") at the end of it.
 
-For example, perhaps there is a "Move Mario" action reacts to button presses. By taking in the keyboard service as a parameter, it can check which keys are down and react appropriately. 
+For example, perhaps there is a "Move Mario" action reacts to button presses. By taking in the keyboard io as a parameter, it can check which keys are down and react appropriately. 
 
-![service_keyboard](images/diagrams/service_keyboard.png)
+![io_keyboard](images/diagrams/io_keyboard.png)
 
-There could also be a "Draw Goomba" action that displays the enemy at its position. It does so by adding a new image to the list of shapes sent to the graphics service.
+There could also be a "Draw Goomba" action that displays the enemy at its position. It does so by adding a new image to the list of shapes sent to the graphics io.
 
-![service_graphics](images/diagrams/service_graphics.png)
+![io_graphics](images/diagrams/io_graphics.png)
 
 One wonderful result of this design is that RedWire can record all user input, allowing the programmer to check what would have happened if the game was written differently. Another benefit is that the system can track which action is drawing a given shape on the screen.

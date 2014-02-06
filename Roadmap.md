@@ -20,11 +20,11 @@
 ## 2nd step: Implement moving squares game
 
 - New features needed:
-    - Link to external data service (http://datahub.io/)
+    - Link to external data io (http://datahub.io/)
     - Play-only mode 
 
 - Open questions (grey areas)
-    - What's the best way to record user events and send to data service? 
+    - What's the best way to record user events and send to data io? 
 
 
 ## 3rd step: Write basic GUI and test it with users (programmers, scientists, students, etc.) 

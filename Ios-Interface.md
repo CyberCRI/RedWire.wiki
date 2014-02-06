@@ -1,36 +1,36 @@
-Services are the only way for code on the RedWire platform to read or write to the environment. Currently, we have created two input services (keyboard and mouse), and one output service (graphics using the canvas API), although many other services are possible, including sound and networking.
+Ios are the only way for code on the RedWire platform to read or write to the environment. Currently, we have created two input ios (keyboard and mouse), and one output io (graphics using the canvas API), although many other ios are possible, including sound and networking.
 
-Following the RedWire philosophy, services communicate using a data-only interface. They can provide data to be read by game code, and can receive the modified data after the game code has had the chance to modify it. 
+Following the RedWire philosophy, ios communicate using a data-only interface. They can provide data to be read by game code, and can receive the modified data after the game code has had the chance to modify it. 
 
-Furthermore, the only state that a service should contain regards its internal operation, and it should not share this state with the game. For example, the graphics service keeps track of the canvas layers and properties that have been set, so that it can avoid unnecessary rendering. But it does not provide this data to the game. Similarly, the keyboard and mouse services use the DOM event system to keep track of user input as internal state. 
+Furthermore, the only state that a io should contain regards its internal operation, and it should not share this state with the game. For example, the graphics io keeps track of the canvas layers and properties that have been set, so that it can avoid unnecessary rendering. But it does not provide this data to the game. Similarly, the keyboard and mouse ios use the DOM event system to keep track of user input as internal state. 
 
-The callback that creates the service can receive an "options" parameter that can be used to specify any static configuration for the service (for example, the graphics service has the order and names of layers set in the options).
+The callback that creates the io can receive an "options" parameter that can be used to specify any static configuration for the io (for example, the graphics io has the order and names of layers set in the options).
 
-## Existing services
+## Existing ios
 
-### Keyboard service
+### Keyboard io
 
-The keyboard service is input-only. It provides the a single value:
+The keyboard io is input-only. It provides the a single value:
 
 *   `keysDown`: An object containing as keys all the keyboard keys considered pressed for this game loop. To find out which keycode to check for, check out [this keycode table].
 
-### Mouse service
+### Mouse io
 
-The mouse service performs input and output. It provides the following:
+The mouse io performs input and output. It provides the following:
 
 *   `down`: A Boolean value if the left-mouse button is currently down or not. There is no right-mouse button detection at this time. 
 
 *   `position`: An object with `x` and `y` properties, describing the current position of the mouse cursor, relative to the upper-left corner of the game canvas.
 
-### Graphics service
+### Graphics io
 
-The graphics service is input and output, using the Canvas API. It can be configured with two options:
+The graphics io is input and output, using the Canvas API. It can be configured with two options:
 
 *   `size`: A 2-element array giving the width and height of the canvas in pixels. It defaults to 960x540.
 
-*   `layers`: An array of layer names. The order is important, as each layer is considered as on top of the layers preceding it in the list. If no list is given, the services creates a single layer called "default".
+*   `layers`: An array of layer names. The order is important, as each layer is considered as on top of the layers preceding it in the list. If no list is given, the ios creates a single layer called "default".
 
-On the input side, this configuration is provided to the game code. On the output side, the graphics service looks at a single parameter `shapes`, a list of shapes to draw. Each shape is an object, which can contain the following parameters:
+On the input side, this configuration is provided to the game code. On the output side, the graphics io looks at a single parameter `shapes`, a list of shapes to draw. Each shape is an object, which can contain the following parameters:
 
 *   `layer` (optional): The name of the layer that the shape should be drawn on. If not is given, the "default" layer is used.
 *   `order (optional)`: A number. Within a layer, shapes with a higher order are placed on top of lower order ones. Defaults to 0.
@@ -77,15 +77,15 @@ On the input side, this configuration is provided to the game code. On the outpu
 
 To draw shapes, use the `drawShape()` tool. This automatically adds the shape to the list of shapes that will be drawn at the end of the execution of the game code.
 
-### HTML service
+### HTML io
 
-The HTML service is used to display HTML and gather input from the user. It does this via the powerful two-way template bindings provided by [Rivets.JS]. It can be configured with two options:
+The HTML io is used to display HTML and gather input from the user. It does this via the powerful two-way template bindings provided by [Rivets.JS]. It can be configured with two options:
 
 *   `size`: A 2-element array giving the width and height of the canvas in pixels. It defaults to 960x540.
 
 By default the HTML is placed over the canvas layers using absolute positioning, so that it is always visible.
 
-The HTML service interface has `out` and `in` objects. The first can be manipulated by game code to tell the service what HTML templates to display, and what data to use for them. The second provides the values entered by the user, useful in the case that the user can manipulate them (using form elements, for example). 
+The HTML io interface has `out` and `in` objects. The first can be manipulated by game code to tell the io what HTML templates to display, and what data to use for them. The second provides the values entered by the user, useful in the case that the user can manipulate them (using form elements, for example). 
 
 Both `out` and `in` are in the format `{ templateName: { asset: "", values: { name: value, ... }, ... }, ...}`
 
@@ -111,28 +111,28 @@ Notice that all values are bound to the `data` object. Rivets.JS allows other ob
 
 Rivets.JS uses direct function calls to handle DOM events, which is not compatible with RedWire. Instead, the target of the event (such as `data-on-click="form.done"` in the above example) is treated as a boolean. It is set to true for the tick immediately following the event firing, and false the rest of the time.
 
-The "updateHtmlTemplate" tool can be useful to gather form data from the player. The first time it is run, it displays the template using the values provided by the model. After that, all data sent by the HTML service are copied over to the model. It takes the following parameters:
+The "updateHtmlTemplate" tool can be useful to gather form data from the player. The first time it is run, it displays the template using the values provided by the memory. After that, all data sent by the HTML io are copied over to the memory. It takes the following parameters:
 
-*   `htmlService` (inout): A link to the HTML service
-*   `modelValues` (inout) : A link to the data used to fill the template
+*   `htmlIo` (inout): A link to the HTML io
+*   `memoryValues` (inout) : A link to the data used to fill the template
 *   `assetName` (in): The name of the asset containing the template
 *   `templateName` (in): A unique name for the template. 
 
 To format your HTML templates, consider loading a new CSS file, which applies styles to the `#gameContant` div and it's children. 
 
-### HTTP Service
+### HTTP Io
 
-The HTTP service sends and receives HTTP requests in an asynchronous manner. Behind the scenes, it uses JQuery's AJAX methods.
+The HTTP io sends and receives HTTP requests in an asynchronous manner. Behind the scenes, it uses JQuery's AJAX methods.
 
-It doesn't require any configuration options. To use it, add a new key to the `services.http.requests` object. The value should be an object with the following options:
+It doesn't require any configuration options. To use it, add a new key to the `ios.http.requests` object. The value should be an object with the following options:
 
 * `url`: String - Should be absolute 
 * `method`: String - `GET`, `POST`, `PUT` or `DELETE`. The default is `GET`. 
 * `data`: String - Will be added to URL as parameters for a GET request, or put into the request body otherwise.
 * `contentType`: String - Content type of the request body. The default is `application/x-www-form-urlencoded; charset=UTF-8`
-* `cache`: Boolean - If `false`, the service will attempt to bypass the browser's default caching behavior. The default is `true`.
+* `cache`: Boolean - If `false`, the io will attempt to bypass the browser's default caching behavior. The default is `true`.
 
-Once the response comes back, the HTTP service will add a key in the `services.http.responses` object with the following object:
+Once the response comes back, the HTTP io will add a key in the `ios.http.responses` object with the following object:
 
 * `status`: String - The HTTP response code.
 * If the request succeeded, then:
@@ -140,26 +140,26 @@ Once the response comes back, the HTTP service will add a key in the `services.h
 * Otherwise:
     * `error`: The error returned by the server. 
 
-The response is allowed to persist in `services.http.responses` until it is removed by game code.
+The response is allowed to persist in `ios.http.responses` until it is removed by game code.
 
-## Creating a new service
+## Creating a new io
 
-1.  Services register with the application using the `registerService()` function of `app.js`. The function takes two parameters, a name and a callback to create the service.
+1.  Ios register with the application using the `registerIo()` function of `app.js`. The function takes two parameters, a name and a callback to create the io.
 
-2.  Services are created when the game loads (or reloads) by calling the callback function and passing the options object to it. The callback must return an object with three items: 
+2.  Ios are created when the game loads (or reloads) by calling the callback function and passing the options object to it. The callback must return an object with three items: 
 
-    a.  `provideData(config, assets)` - Takes no arguments and returns the data to be given to the game code. For example, the keyboard service provides a list of keys that are down.
+    a.  `provideData(config, assets)` - Takes no arguments and returns the data to be given to the game code. For example, the keyboard io provides a list of keys that are down.
 
-    b.  `establishData(data, config, assets)`: Takes the data as manipulated by the game code. For example, the graphics service reads the list of shapes to be rendered on the screen.
+    b.  `establishData(data, config, assets)`: Takes the data as manipulated by the game code. For example, the graphics io reads the list of shapes to be rendered on the screen.
 
-    c.  `destroy()`: Called when the service should be cleanly stopped (before a reload, for example). All event listeners should be canceled, for example, or DOM elements removed. 
+    c.  `destroy()`: Called when the io should be cleanly stopped (before a reload, for example). All event listeners should be canceled, for example, or DOM elements removed. 
 
 3.  The game loop runs (often many times):
-    1.  `provideData()` is called on each service
+    1.  `provideData()` is called on each io
     2.  The game code is run
-    3.  `establishData(data)` is called on each service
+    3.  `establishData(data)` is called on each io
 
-4. In case of reload, the services are stopped by calling `destroy()` on each one. 
+4. In case of reload, the ios are stopped by calling `destroy()` on each one. 
 
 
 [this keycode table]: http://www.cambiaresearch.com/articles/15/javascript-char-codes-key-codes 
