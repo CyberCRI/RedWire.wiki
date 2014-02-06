@@ -23,7 +23,7 @@
     * Modify/add/remove as a tree
 * After window
     * Show changes
-* Hover to see what actions did or can change the state
+* Hover to see what processors did or can change the state
 
 
 ## Assets
@@ -39,7 +39,7 @@
 
 ## Library 
 
-* **Separate into tools, actions, and processes**
+* **Separate into tools, processors, and processes**
     * Drag and drop into tree
     * Add new item
     * Icons
@@ -53,7 +53,7 @@
     * Type
     * Activation
     * Error
-    * Process/action
+    * Process/processor
     * Highlight when selected elsewhere
     * Log messages
 * Controls
@@ -74,7 +74,7 @@
 * HTTP
     * Ongoing requests and responses
 * Graphics
-    * Trace which actions drew what
+    * Trace which processors drew what
     * Control layers
         * Add/remove
         * Hide 

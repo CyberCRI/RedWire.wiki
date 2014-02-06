@@ -66,22 +66,22 @@
 - process: Switch on memory.gameState
     - title: 
         - process: Do for some time 
-            - action: Show title screen
+            - processor: Show title screen
         - set: memory.level = constants.levels[0]
     - win: 
         - process: Sequence
             - process: Do for some time 
-                - action: Show winning screen
+                - processor: Show winning screen
             - set: memory.gameState = "title"
     - lose: 
         - process: Sequence
             - process: Do for some time 
-                - action: Show winning screen
+                - processor: Show winning screen
             - set: memory.gameState = "title"
     - dead: 
         - process: Sequence
             - process: Do for some time 
-                - action: Show dying screen
+                - processor: Show dying screen
             - process: Switch on (memory.level.hero.lives > 0)
                 - true:
                     - set: 
@@ -91,15 +91,15 @@
                 - false:
                     - set: memory.gameState = "title"
     - play: 
-        - action: handle direction movement (keyboard)
-        - action: draw hero (graphics)
-        - action: draw background
+        - processor: handle direction movement (keyboard)
+        - processor: draw hero (graphics)
+        - processor: draw background
         - bind: from memory.level.blocks.bricks where onScreen(brick.position, constants.sizes.brick) select brick 
-            - action: draw block (type = brick, position = brick.position)
+            - processor: draw block (type = brick, position = brick.position)
         - bind: from memory.level.blocks.bricks where tools.overlaps(memory.level.hero.position, constants.sizes.hero, brick, constants.sizes.brick]) select brick 
-            - action: handle block collision (memory.level.hero, brick)
+            - processor: handle block collision (memory.level.hero, brick)
         - bind: from memory.level.enemies where tools.onScreen(enemy.position, constants.sizes[enemy.type)]) select enemy 
-            - action: draw enemy
+            - processor: draw enemy
         - process: If tools.hasWon(memory.level.hero, memory.levels.size)
             - set: memory.gameState = "win"
         - bind: from memory.level.enemies where tools.overlaps(memory.level.hero.position, constants.sizes.hero, enemy.position, constants.sizes[enemy.type)]) select enemy, index(enemy) as enemyIndex 

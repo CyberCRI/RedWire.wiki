@@ -31,7 +31,7 @@ Should apply to **all** code and assets in a project.
 ## Dependencies
 
 * Many kinds:
-    * Actions -> tools
+    * Processors -> tools
     * Tools -> tools
-    * Main board -> actions, tools, assets, memory
+    * Main board -> processors, tools, assets, memory
 * Should be handled automatically as much as possible, or at least gracefully!

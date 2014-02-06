@@ -20,13 +20,13 @@ How would we proceed with a modular architecture?
 The "modular" architecture gives you a few different ways to compute:
 
 1. "Tools", or pure functions, that compute immediately.
-2. "Actions", which can compute in parallel using the current state, and together create a new state. An action does not have access to another's actions computation result until the next time step. Actions can call tools.
+2. "Processors", which can compute in parallel using the current state, and together create a new state. An processor does not have access to another's processors computation result until the next time step. Processors can call tools.
 
 Now back to the physics-engine problem posed. I see two solutions: 
 
-1) Have a "simulate object" action that only takes the past time step into account, and computes the new position (and velocity, etc.) in the new time step. If this simulate object action is run in parallel for each object, the new time step will integrate all the changes.
+1) Have a "simulate object" processor that only takes the past time step into account, and computes the new position (and velocity, etc.) in the new time step. If this simulate object processor is run in parallel for each object, the new time step will integrate all the changes.
 
-2) Have one big "simulate everything" function that just calculates the new attributes of every object in the system. It can use any mutable state it wants, since it will be forgotten at the end of the computation. Have this function called by an action in order to update the state at each time step. 
+2) Have one big "simulate everything" function that just calculates the new attributes of every object in the system. It can use any mutable state it wants, since it will be forgotten at the end of the computation. Have this function called by a processor in order to update the state at each time step. 
 
 Which solution is better probably depends on the physics computations involved. If you are using an existing library, for example, the 2nd solution will probably be easier to get working.
 
@@ -51,7 +51,7 @@ How can we couple, or regroup, graphic and logic data?
 
 ### Response
 
-Right now, the lack of a few key features is keeping us from decoupling the actions from each other in a nice way. Once expressions (#11), when/switch processes (#120), and potentially supernodes (#100) are implemented, we should be able to layout games in more logical ways.
+Right now, the lack of a few key features is keeping us from decoupling the processors from each other in a nice way. Once expressions (#11), when/switch processes (#120), and potentially supernodes (#100) are implemented, we should be able to layout games in more logical ways.
 
 For example, we could layout all mouse interaction in one branch of the graph, drawing in another branch, and physics calculations on yet another. Or, we could group things together by "object", so that the graphics, mouse interaction, and perhaps even physics go together (the physics could be done by defining a new "tool" function that handles a particular type of piece, for example).
 

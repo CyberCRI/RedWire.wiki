@@ -103,7 +103,7 @@ These messages tell you in what way the memory is being changed. When you pause 
 
 Since you can use almost any JavaScript code, you can make the circle grow larger by changing `radius: memory.size` to `radius: 2 * memory.size` or indeed change `memory.size + 1` to `memory.size * 1.1`.
 
-### Actions
+### Processors
 
 Of course, now our circle is growing larger all the time, although we want it only to do so when the mouse button is pressed. We could do so similar to the way that we handled the circle color, but now let's try a different approach.
 
@@ -157,7 +157,7 @@ We now have two send chips instead of one, but the effect is exactly the same. N
 }
 ```
 
-What is all this "processor" stuff? An `processor` is another type of chip you can put in the main board, just like `send`. Actions have input parameters, which can be assigned constants, values from the memory or ios, or indeed any combination of those using JavaScript expressions. They also have output parameters that can be sent to the memory or ios such as graphics.
+What is all this "processor" stuff? An `processor` is another type of chip you can put in the main board, just like `send`. Processors have input parameters, which can be assigned constants, values from the memory or ios, or indeed any combination of those using JavaScript expressions. They also have output parameters that can be sent to the memory or ios such as graphics.
 
 In this case, our `if` processor takes a single parameter called `value`, which it uses to check if its children should be executed or not. We can easily flip the behavior by changing it to `"value": "!ios.mouse.down"`.
 
@@ -224,7 +224,7 @@ When you are dealing with several shapes at once, you can use the `meta` attribu
 
 #### When 
 
-When you need to activate one of several actions depending on a single value, the `when` processor is more pratical then a bunch of nested `if` actions. It is similar to `switch` statements in C-like languages.
+When you need to activate one of several processors depending on a single value, the `when` processor is more pratical then a bunch of nested `if` processors. It is similar to `switch` statements in C-like languages.
 
 To use it, we just need to label the children of the `when` processor with the `name` attribute. In the following example, we'll take different processor depending on the value of the state output by the `detectMouse` processor we just presented:
 
@@ -267,7 +267,7 @@ To use it, we just need to label the children of the `when` processor with the `
 
 ### Sequences
 
-You can use also use actions to sequence things. This can more practical then using conditional chips like `if`. In the example below, we use a `doInSequence` processor that activates it child chips one by one, switching each time one is done. The `doWhile` chip activates it's children as long as the given value is true, and then sends a signal up to its parent saying that it is done.
+You can use also use processors to sequence things. This can more practical then using conditional chips like `if`. In the example below, we use a `doInSequence` processor that activates it child chips one by one, switching each time one is done. The `doWhile` chip activates it's children as long as the given value is true, and then sends a signal up to its parent saying that it is done.
 
 ```javascript
 {
@@ -397,7 +397,7 @@ Replace the contents of `mainBoard.json` with the following:
 }
 ``` 
 
-The `foreach` chip takes at least two parameters: `from` is the array or object that is should loop over, and `bindTo` is the variable (or "binding") that it should the current value into. Like actions, `foreach` chips can have children. What's new here is that these children are run repeatedly, once for each value of the list. Within the children, we can access the bindings via the `bindings` object, which in this case contains either 100, 200, or 300. Like the other chips, children of `foreach` nodes are run concurrently, and not necessarily in order.
+The `foreach` chip takes at least two parameters: `from` is the array or object that is should loop over, and `bindTo` is the variable (or "binding") that it should the current value into. Like processors, `foreach` chips can have children. What's new here is that these children are run repeatedly, once for each value of the list. Within the children, we can access the bindings via the `bindings` object, which in this case contains either 100, 200, or 300. Like the other chips, children of `foreach` nodes are run concurrently, and not necessarily in order.
 
 When you reload the browser you should see 3 green squares drawn on the screen. By adding more values to `from`, you can draw more boxes.
 
@@ -574,7 +574,7 @@ RedWire uses the excellent library [Rivets.JS](http://www.rivetsjs.com/) for the
 
 ## Extending 
 
-RedWire can be extended by writing your own actions and tools. If need be, you can also write your own input and output ios. 
+RedWire can be extended by writing your own processors and tools. If need be, you can also write your own input and output ios. 
 
 ### Writing tools
 
@@ -615,11 +615,11 @@ From a tool, you can call other tools, using the variable `this.tools`. You can 
   },
 ```
 
-### Writing actions
+### Writing processors
 
-There are two types of actions, those that have children and those who do not. Actions with children can control which of their children are active at a particulier time, whereas actions without children are simply executed once. Let's write one of each. 
+There are two types of processors, those that have children and those who do not. Processors with children can control which of their children are active at a particulier time, whereas processors without children are simply executed once. Let's write one of each. 
 
-First, load up `site/helloworld/actions.js`. Notice that it is a JavaScript file rather than a JSON file as you have seen up to now. That is because it contains JavaScript functions. Add this following just after the last processor in the list, `updateHtmlTemplate`:
+First, load up `site/helloworld/processors.js`. Notice that it is a JavaScript file rather than a JSON file as you have seen up to now. That is because it contains JavaScript functions. Add this following just after the last processor in the list, `updateHtmlTemplate`:
 
 ```javascript
   sayHi: {
@@ -640,7 +640,7 @@ In order to use this processor, we need to put it in the main board. Let's do th
 }
 ```
 
-You should see "Hi there!" written out to the console. If you hit play, the message will be repeated continously. Now let's say we want it to say our name. In order to get this information, we'll get it sent to us from the memory. Change the processor in `actions.js` to the following:
+You should see "Hi there!" written out to the console. If you hit play, the message will be repeated continously. Now let's say we want it to say our name. In order to get this information, we'll get it sent to us from the memory. Change the processor in `processors.js` to the following:
 
 ```javascript
   sayHi: {
@@ -693,9 +693,9 @@ and now we'll change `mainBoard.json`:
 
 If you reload the browser, you'll see "Hello Billy Bob". Of course, we didn't have to wire up the parameter directly to the memory. Instead we could have used a constant value, or a function that modifies a value from the memory (such as putting it in uppercase). That's what makes this framework so flexible.
 
-Now let's say we want to number these messages. If you are used to writing JavaScript, you would expect at this point to create a local variable that contains a counter. Because actions cannot contain their own state, we will need that counter stored in the memory, and passed to us via the memory. 
+Now let's say we want to number these messages. If you are used to writing JavaScript, you would expect at this point to create a local variable that contains a counter. Because processors cannot contain their own state, we will need that counter stored in the memory, and passed to us via the memory. 
 
-Let's change out processor definition in `actions.js`:
+Let's change out processor definition in `processors.js`:
 
 ```javascript
   sayHi: {
@@ -745,7 +745,7 @@ Let's say that we only want this processor to execute every 5 frames. There are 
 
 Of these, the second solution is both the quickest, most readable, and the most generic approach. However, in this tutorial we'll take the 3rd solution, writing a custom processor, in order to illustrate how to do it.
 
-First, let's modify `actions.js` so that our `sayHi` processor takes a name. We'll also add a new processor `doOnceInAWhile`: 
+First, let's modify `processors.js` so that our `sayHi` processor takes a name. We'll also add a new processor `doOnceInAWhile`: 
 
 ```javascript
   sayHi: {
@@ -771,7 +771,7 @@ First, let's modify `actions.js` so that our `sayHi` processor takes a name. We'
   },
 ```
 
-Since `doOnceInAWhile` is a processor with children, it has a different structure. Rather than an `update()` function, it has two other functions: `listActiveChildren()` is called first, to determine which actions will need to be run during this frame. The function should return an array of child names. By default, children are simply named by their place in the array, such as 0, 1, 2, etc. It is also possible to give them custom names by adding a `name` property in their JSON description.
+Since `doOnceInAWhile` is a processor with children, it has a different structure. Rather than an `update()` function, it has two other functions: `listActiveChildren()` is called first, to determine which processors will need to be run during this frame. The function should return an array of child names. By default, children are simply named by their place in the array, such as 0, 1, 2, etc. It is also possible to give them custom names by adding a `name` property in their JSON description.
 
 In any case, when `listActiveChildren()` is called, `this.children` contains the array of names for its children. So in our case, we want to return `this.children` when we want our child chips to be run (we don't care how many children we have), and an empty array (`[]`) when we don't want any of them to be run.
 
@@ -807,7 +807,7 @@ Here, we added a "out" parameter that updates memory.counter. Within this expres
 
 When you reload the browser and run this code, you should see the memory updating continously, and the `Hello Missy` message being logged every 5 frames.
 
-Now let's imagine that `sayHi` wants to communicate that it has finished and should be called any more. To do this, we can have it send a _signal_ to its parent. Any value can be sent as a signal, but by default we use the signal `GE.signals.DONE` to indicate that a processor has finished. Sending a signal is as easy as returning a value from the `update()` function. Let's modify `actions.js`:
+Now let's imagine that `sayHi` wants to communicate that it has finished and should be called any more. To do this, we can have it send a _signal_ to its parent. Any value can be sent as a signal, but by default we use the signal `GE.signals.DONE` to indicate that a processor has finished. Sending a signal is as easy as returning a value from the `update()` function. Let's modify `processors.js`:
 
 ```javascript
   sayHi: {

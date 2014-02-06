@@ -2,7 +2,7 @@ Multiplayer algorithms
 ======================
 
 - Kinds of multiplayer games:
-  - Simultaneous action
+  - Simultaneous processor
   - Live turn taking
   - Offline turn taking (e.g. scrabble over mail)
 - User experience

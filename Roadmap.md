@@ -1,10 +1,10 @@
-## 1st step: Allow action reuse (focus on drag n' drop example):
+## 1st step: Allow processor reuse (focus on drag n' drop example):
 
 - Current milestone: 
     - Functions (#118)
     - Expressions as JS functions (#11)
     - All JS is sandboxed (#41)
-    - Actions - Have user write the body of the action function. This text will be wrapped in a function call that sends the parameters so they are immediately available. (#107)
+    - Processors - Have user write the body of the processor function. This text will be wrapped in a function call that sends the parameters so they are immediately available. (#107)
     - Functions for checking if a shapes overlaps a point (#100)
     - Processes have named branches instead of simple array (#119)
     - Control structures for conditions (#120) 
