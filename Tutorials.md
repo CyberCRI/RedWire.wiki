@@ -25,7 +25,7 @@ We will insert an element in the "children" array:
   "processor": "doInParallel",
   "children": [ 
     {
-      "send": {
+      "emmitter": {
         "ios.graphics.shapes": "[{ type: 'circle', fillStyle: 'blue', position: [150, 200], radius: 100 }]"
       }
     }
@@ -33,7 +33,7 @@ We will insert an element in the "children" array:
 }
 ```
 
-Save the file and reload the browser, you should see a blue circle on the screen. The "send" brick tells the engine to write values somewhere. The destination is on the left, in this case the graphics io that draws using the canvas. On the right is the value to draw, which is a shape described once again in JSON, and put into a string. 
+Save the file and reload the browser, you should see a blue circle on the screen. The "emmitter" brick tells the engine to write values somewhere. The destination is on the left, in this case the graphics io that draws using the canvas. On the right is the value to draw, which is a shape described once again in JSON, and put into a string. 
 
 At this point you can play around with the code within the browser. On the bottom pane, click "Main board". You will see the code you just wrote repeated there in an editor. Every time you change the code, the engine will take the changes into account. Try changing the color of the circle to red, for example, or adjust the radius.
 
@@ -47,7 +47,7 @@ We can also detect whether the mouse is pressed or not. For example, the code be
 
 ```javascript
     {
-      "send": {
+      "emmitter": {
         "ios.graphics.shapes": "{ shape1: { type: 'circle', fillStyle: ios.mouse.down && 'green' || 'blue', position: ios.mouse.position, radius: 100 } }"
       }
     }
@@ -71,7 +71,7 @@ Now we can change our game code to use this radius. In `mainBoard.json`, change 
 
 ```javascript
     {
-      "send": {
+      "emmitter": {
         "ios.graphics.shapes": "{ shape1: { type: 'circle', fillStyle: 'blue', position: ios.mouse.position, radius: memory.radius } }"
       }
     }
@@ -79,11 +79,11 @@ Now we can change our game code to use this radius. In `mainBoard.json`, change 
 
 When you test it, the circle will have shrunk. At this point, you can already play around with the size by modifying the state in the "Memory" window on the left pane. Note that you do have to pause the game in order to modify it.
 
-Next, let's have the shape grow larger when the mouse is down. Just like we can send data to the screen using the `send` chip, we can also update the memory in the same way. Add a second attribute to the send chip that increments the memory at each step:
+Next, let's have the shape grow larger when the mouse is down. Just like we can send data to the screen using the `emmitter` chip, we can also update the memory in the same way. Add a second attribute to the emmitter chip that increments the memory at each step:
 
 ```javascript
     {
-      "send": {
+      "emmitter": {
         "ios.graphics.shapes": "{ shape1: { type: 'circle', fillStyle: ios.mouse.down && 'green' || 'blue', position: ios.mouse.position, radius: memory.size } }",
         "memory.size": "memory.size + 1"
       }
@@ -107,19 +107,19 @@ Since you can use almost any JavaScript code, you can make the circle grow large
 
 Of course, now our circle is growing larger all the time, although we want it only to do so when the mouse button is pressed. We could do so similar to the way that we handled the circle color, but now let's try a different approach.
 
-First, separate out the incrementation into its own send chip, like so: 
+First, separate out the incrementation into its own emmitter chip, like so: 
 
 ```javascript
 {
   "processor": "doInParallel",
   "children": [ 
     {
-      "send": {
+      "emmitter": {
         "ios.graphics.shapes": "{ shape1: { type: 'circle', fillStyle: ios.mouse.down && 'green' || 'blue', position: ios.mouse.position, radius: memory.size } }"
       }
     },
     {
-      "send": {
+      "emmitter": {
         "memory.size": "memory.size + 1"
       }
     }
@@ -127,14 +127,14 @@ First, separate out the incrementation into its own send chip, like so:
 }
 ```
 
-We now have two send chips instead of one, but the effect is exactly the same. Next, let's add an "if" processor above it:
+We now have two emmitter chips instead of one, but the effect is exactly the same. Next, let's add an "if" processor above it:
 
 ```javascript
 {
   "processor": "doInParallel",
   "children": [ 
     {
-      "send": {
+      "emmitter": {
         "ios.graphics.shapes": "{ shape1: { type: 'circle', fillStyle: ios.mouse.down && 'green' || 'blue', position: ios.mouse.position, radius: memory.size } }"
       }
     },
@@ -147,7 +147,7 @@ We now have two send chips instead of one, but the effect is exactly the same. N
       },
       "children": [
         {
-          "send": {
+          "emmitter": {
             "memory.size": "memory.size + 1"
           }
         }
@@ -157,7 +157,7 @@ We now have two send chips instead of one, but the effect is exactly the same. N
 }
 ```
 
-What is all this "processor" stuff? An `processor` is another type of chip you can put in the main board, just like `send`. Processors have input pins, which can be assigned constants, values from the memory or ios, or indeed any combination of those using JavaScript expressions. They also have output pins that can be sent to the memory or ios such as graphics.
+What is all this "processor" stuff? An `processor` is another type of chip you can put in the main board, just like `emmitter`. Processors have input pins, which can be assigned constants, values from the memory or ios, or indeed any combination of those using JavaScript expressions. They also have output pins that can be sent to the memory or ios such as graphics.
 
 In this case, our `if` processor takes a single pin called `value`, which it uses to check if its children should be executed or not. We can easily flip the behavior by changing it to `"value": "!ios.mouse.down"`.
 
@@ -177,7 +177,7 @@ Back in the main board, we'll change the expression we give to the `if`, and add
   "processor": "doInParallel",
   "children": [ 
     {
-      "send": {
+      "emmitter": {
         "ios.graphics.shapes": "{ shape1: { type: 'circle', fillStyle: ios.mouse.down && 'green' || 'blue', position: ios.mouse.position, radius: memory.size } }"
       }
     },
@@ -190,13 +190,13 @@ Back in the main board, we'll change the expression we give to the `if`, and add
       },
       "children": [
         {
-          "send": {
+          "emmitter": {
             "memory.size": "memory.size + 1",
             "memory.direction": "memory.size > 100 ? 'shrink' : 'grow'"
           }
         },
         {
-          "send": {
+          "emmitter": {
             "memory.size": "memory.size - 1",
             "memory.direction": "memory.size < 10 ? 'grow' : 'shrink'"
           }
@@ -239,25 +239,25 @@ To use it, we just need to label the children of the `when` processor with the `
   "children": [
     {
       "name": "hover",
-      "send": {
+      "emmitter": {
         "ios.mouse.cursor": "'pointer'"
       }  
     },
     {
       "name": "startDrag",
-      "send": {
+      "emmitter": {
         "memory.dragging": "true"
       }
     },
     {
       "name": "drag",
-      "send": {
+      "emmitter": {
         "ios.mouse.cursor": "'move'"
       }
     },
     {
       "name": "endDrag",
-      "send": {
+      "emmitter": {
         "memory.dragging": "false"
       }
     }
@@ -274,7 +274,7 @@ You can use also use processors to sequence things. This can more practical then
   "processor": "doInParallel",
   "children": [ 
     {
-      "send": {
+      "emmitter": {
         "ios.graphics.shapes": "{ shape1: { type: 'circle', fillStyle: ios.mouse.down && 'green' || 'blue', position: ios.mouse.position, radius: memory.size } }"
       }
     },
@@ -298,7 +298,7 @@ You can use also use processors to sequence things. This can more practical then
           },
           "children": [
             {
-              "send": {
+              "emmitter": {
                 "memory.size": "memory.size + 1"
               }
             }
@@ -313,7 +313,7 @@ You can use also use processors to sequence things. This can more practical then
           },
           "children": [
             {
-              "send": {
+              "emmitter": {
                 "memory.size": "memory.size - 1"
               }
             }
@@ -343,7 +343,7 @@ In addition to the standard JavaScript functions provided by the browser, we can
   "processor": "doInParallel",
   "children": [ 
     {
-      "send": {
+      "emmitter": {
         "ios.graphics.shapes": "{ shape1: { type: 'circle', fillStyle: ios.mouse.down && 'green' || 'blue', position: transformers.subtractVectors(ios.mouse.position, [100, 100]), radius: 100 } }"
       }
     }
@@ -360,12 +360,12 @@ Another transformer that is commonly used is `drawShapes`. This must be called i
   "processor": "doInParallel",
   "children": [ 
     {
-      "send": {
+      "emmitter": {
         "ios.graphics.shapes": "transformers.drawShape({ type: 'circle', fillStyle: 'blue', position: ios.mouse.position, radius: 100 })"
       }
     },
     {
-      "send": {
+      "emmitter": {
         "ios.graphics.shapes": "transformers.drawShape({ type: 'rectangle', strokeStyle: 'black', lineWidth: 5, position: [100, 100], size: [400, 300] })"
       }
     }
@@ -389,7 +389,7 @@ Replace the contents of `mainBoard.json` with the following:
   },
   "children": [
     {
-      "send": {
+      "emmitter": {
         "ios.graphics.shapes": "transformers.drawShape({ type: 'rectangle', position: [bindings.offset, 100], size: [50, 50], fillStyle: 'green' })" 
       }
     }
@@ -412,7 +412,7 @@ If you need to know the index of the array or object, you can do so by adding an
   },
   "children": [
     {
-      "send": {
+      "emmitter": {
         "ios.graphics.shapes": "transformers.drawShape({ type: 'rectangle', position: [bindings.offset, bindings.offsetIndex * 100], size: [50, 50], fillStyle: 'green' })" 
       }
     }
@@ -439,7 +439,7 @@ And now reference those in `mainBoard.json`:
   },
   "children": [
     {
-      "send": {
+      "emmitter": {
         "ios.graphics.shapes": "transformers.drawShape({ type: 'rectangle', position: [bindings.offset, bindings.offsetIndex * 100], size: [50, 50], fillStyle: 'green' })" 
       }
     }
@@ -467,8 +467,8 @@ Assets are loaded automatically before the game starts. To show the HTML file, w
   "processor": "doInParallel",
   "children": [ 
     {
-      "send": { 
-        "ios.html.send.controls": "{ asset: 'controls' }"
+      "emmitter": { 
+        "ios.html.emmitter.controls": "{ asset: 'controls' }"
       }
     }
   ]
@@ -498,8 +498,8 @@ Notice that we added a `span` with a special attribute `data-text`. This signifi
   "processor": "doInParallel",
   "children": [ 
     {
-      "send": { 
-        "ios.html.send.controls": "{ asset: 'controls', values: { name: 'Hector' } }"
+      "emmitter": { 
+        "ios.html.emmitter.controls": "{ asset: 'controls', values: { name: 'Hector' } }"
       }
     }
   ]
@@ -598,7 +598,7 @@ And finally we'll wire it up into the main board:
 
 ```javascript
 {
-  "send": {
+  "emmitter": {
     "memory.pi": "transformers.givePiDigits(3)"
   }
 }
