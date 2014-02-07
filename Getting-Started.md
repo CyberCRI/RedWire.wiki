@@ -1,5 +1,4 @@
 
-
 ## Prerequisites
 
 * [Node.js](http://nodejs.org/)
@@ -15,7 +14,7 @@
 
 The branch that currently contains the last, fully-working version is the dev branch. To get a local copy of the repository in a folder named _RedWireFolderName_, type:
 ```
- git clone -b dev https://github.com/CyberCRI/RedWire.git RedWireFolderName
+ git clone -b dev https://github.com/CyberCRI/RedWire.git *RedWireFolderName*
 ```
 
 ## Downloading the dependencies
@@ -59,3 +58,19 @@ tools/reset_db.coffee http://localhost:2403 *adminUserName* *adminPassword* game
 ## Test
 
 To test RedWire, you just need to access *http://localhost:2403* from your browser.
+
+
+
+## Frequently Encountered Errors
+
+### Authorizations
+
+Using ```sudo npm install```and ```sudo bower install``` instead of resp. ```npm install``` and ```bower install``` solve many issues.
+
+### Errors during ```bower install```
+
+- errors due to git tags in bower.json
+The messages like this one ```bower error Tag b2024c14dc6336bc232e1bb0b124b6be26f2bbee is not a valid semver range/version``` are linked to tags in the bower.json file. It can be solved by simply removing the tags in the bower.json file.
+
+- errors due to bower cache
+The errors resulting in the type of messages ```angular status code of git: 128``` can be solved by purging bower's cache, by typing (on mac) ```rm -rf ~/.bower```.
