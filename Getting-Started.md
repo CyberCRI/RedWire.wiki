@@ -1,4 +1,3 @@
-
 ## Prerequisites
 
 * [Node.js](http://nodejs.org/)
@@ -70,7 +69,9 @@ Using ```sudo npm install```and ```sudo bower install``` instead of resp. ```npm
 ### Errors during ```bower install```
 
 - errors due to git tags in bower.json
-The messages like this one ```bower error Tag b2024c14dc6336bc232e1bb0b124b6be26f2bbee is not a valid semver range/version``` are linked to tags in the bower.json file. It can be solved by simply removing the tags in the bower.json file.
+
+  The messages like this one ```bower error Tag b2024c14dc6336bc232e1bb0b124b6be26f2bbee is not a valid semver range/version``` are linked to tags in the bower.json file. It can be solved by simply removing the tags in the bower.json file.
 
 - errors due to bower cache
-The errors resulting in the type of messages ```angular status code of git: 128``` can be solved by purging bower's cache, by typing (on mac) ```rm -rf ~/.bower```.
+
+  The errors resulting in the type of messages ```angular status code of git: 128``` can be solved by purging bower's cache, by typing (on mac) ```rm -rf ~/.bower```.
