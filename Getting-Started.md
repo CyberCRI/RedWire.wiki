@@ -1,15 +1,14 @@
 
 
-
 ## Prerequisites
 
 * [Node.js](http://nodejs.org/)
 
 * [NPM](https://npmjs.org/)
 
-* Global installation of CoffeeScript:
+* Global installation of Deployd:
 ```
- sudo npm install -g coffee-script
+ sudo npm install -g deployd
 ```
 
 ## Getting the code
