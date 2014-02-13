@@ -50,7 +50,7 @@ http://localhost:2403/dashboard/users/data/
 
 ### 4 - type
 ```
-tools/reset_db.coffee http://localhost:2403 *adminUserName* *adminPassword* games
+tools/reset_db.coffee http://localhost:2403 *adminUserName* *adminPassword* games/*
 ```
 
 
