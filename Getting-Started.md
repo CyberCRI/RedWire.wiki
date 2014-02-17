@@ -11,9 +11,9 @@
 
 ## Getting the code
 
-The branch that currently contains the last, fully-working version is the dev branch. To get a local copy of the repository in a folder named _RedWireFolderName_, type:
+The branch that currently contains the last, fully-working version is the **master** branch. To get a local copy of the repository in a folder named _RedWireFolderName_, type:
 ```
- git clone -b dev https://github.com/CyberCRI/RedWire.git *RedWireFolderName*
+ git clone https://github.com/CyberCRI/RedWire.git *RedWireFolderName*
 ```
 
 ## Downloading the dependencies
