@@ -101,3 +101,7 @@ If it still fails, try removing the tags in the bower.json file, it _may_ solve 
 - errors due to bower cache
 
   The errors resulting in the type of messages ```angular status code of git: 128``` can be solved by purging bower's cache, by typing (on mac) ```rm -rf ~/.bower```.
+
+- errors ```bower ENOTEMPTY``` and ```bower EACCES```
+
+  This is due to bower's versions after 1.0.0. See https://github.com/bower/bower/issues/696.
