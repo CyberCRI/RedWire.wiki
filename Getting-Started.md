@@ -105,3 +105,17 @@ If it still fails, try removing the tags in the bower.json file, it _may_ solve 
 - errors ```bower ENOTEMPTY``` and ```bower EACCES```
 
   This is due to bower's versions after 1.0.0. See https://github.com/bower/bower/issues/696.
+  What worked once was the following:
+  - first, allow write access to folders in which there is a problem
+  - then, when this does not solve the problem because of an error ```bower ENOTEMPTY  ENOTEMPTY, rename path_to_some_bower_cache```, first delete this precise bower cache folder, then clean bower's cache, then bower install.
+
+```
+    sudo chmod -R a+w /Users/username/.cache/bower
+    sudo chmod -R a+w /var/folders/_h/
+    
+    rm -rf /var/folders/_h/.../T/username/bower
+
+    bower cache clean
+
+    bower install
+```
