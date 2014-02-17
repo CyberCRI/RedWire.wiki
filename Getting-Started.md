@@ -72,9 +72,9 @@ Using ```sudo npm install```and ```sudo bower install``` instead of resp. ```npm
 
 These warnings can be avoided by uninstalling and then globally re-installing these packages.
 ```
-    npm uninstall grunt-cli
+    npm uninstall -g grunt-cli
     npm install -g grunt-cli
-    npm uninstall phantom-jasmine
+    npm uninstall -g phantom-jasmine
     npm install -g phantom-jasmine
 ```
 
