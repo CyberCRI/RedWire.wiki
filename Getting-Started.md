@@ -71,16 +71,32 @@ Using ```sudo npm install```and ```sudo bower install``` instead of resp. ```npm
 - warnings ```npm WARN prefer global grunt-cli@0.1.12 should be installed with -g``` and ```npm WARN prefer global phantom-jasmine@0.3.0 should be installed with -g```
 
 These warnings can be avoided by uninstalling and then globally re-installing these packages.
-```npm uninstall grunt-cli```
-```npm install -g grunt-cli```
-```npm uninstall phantom-jasmine```
-```npm install -g phantom-jasmine```
+```
+    npm uninstall grunt-cli
+    npm install -g grunt-cli
+    npm uninstall phantom-jasmine
+    npm install -g phantom-jasmine
+```
 
 ### Errors during ```bower install```
 
 - errors due to git tags in bower.json
 
-  The messages like this one ```bower error Tag b2024c14dc6336bc232e1bb0b124b6be26f2bbee is not a valid semver range/version``` are linked to tags in the bower.json file. It can be solved by simply removing the tags in the bower.json file.
+  The messages like this one ```bower error Tag b2024c14dc6336bc232e1bb0b124b6be26f2bbee is not a valid semver range/version``` are linked to tags in the bower.json file.
+Check that your bower version is up-to-date (at least 1.x.x), try updating it. Check that it worked afterwards, because in some cases it may fail to update - see https://github.com/bower/bower/issues/892 .
+```
+    bower -v
+```
+If the version is < 1.0.0:
+```
+    npm update bower
+```
+If the version is still < 1.0.0:
+```
+    npm uninstall -g bower
+    npm install -g bower
+```
+If it still fails, try removing the tags in the bower.json file, it _may_ solve the problem.
 
 - errors due to bower cache
 
