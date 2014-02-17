@@ -38,6 +38,8 @@ To deploy it locally go to the server folder _RedWireFolderName_/server and then
  dpd -e dev
 ```
 
+On Mac OSX with MongoDB already installed via Homebrew, this may not work due to a bug in deployd. In that case, you can use the `server/runProduction.coffee` script instead, which will launch it on port 5000.
+
 ## DB initialization
 
 ### 1 - in your browser, go to 
