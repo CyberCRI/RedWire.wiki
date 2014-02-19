@@ -42,15 +42,26 @@ On Mac OSX with MongoDB already installed via Homebrew, this may not work due to
 
 ## DB initialization
 
-### 1 - in your browser, go to 
+### 1 - Key generation
+You first have to generate a dpd key. Go to the server folder _RedWireFolderName_/server and then type:
+```
+ dpd keygen
+ dpd showkey
+```
+Copy the generated key.
+
+### 2 - Pairing with the dashboard
+In your browser, go to 
 ```
 http://localhost:2403/dashboard/users/data/
 ```
-### 2 - create an admin user
+Paste the key when requested.
 
-### 3 - in your console, go to client folder
+### 3 - Admin user
+Create an admin user.
 
-### 4 - type
+### 4 - Game initialization
+In your console, go to client folder, then type
 ```
 tools/reset_db.coffee http://localhost:2403 *adminUserName* *adminPassword* games/*
 ```
