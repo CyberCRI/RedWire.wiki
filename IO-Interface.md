@@ -144,9 +144,9 @@ The response is allowed to persist in `IO buffers.http.responses` until it is re
 
 ## Creating a new IO buffer
 
-1.  IO buffers register with the application using the `registerIo()` function of `app.js`. The function takes two pins, a name and a callback to create the IO buffer.
+1.  IO buffers are recorded as attributes of the global object `GE.io`. You can see examples in `io.coffee`. An IO buffer is an object containing two attributes: `meta` and `factory`. Meta only serves the purpose of containing the `visual` parameter, which should be set to `true` for all IO buffers that show things on the screen.
 
-2.  IO buffers are created when the game loads (or reloads) by calling the callback function and passing the options object to it. The callback must return an object with three items: 
+2.  IO buffers are created when the game loads (or reloads) by calling the `factory` function and passing the options object to it. The callback must return an object with three items: 
 
     a.  `provideData(config, assets)` - Takes no arguments and returns the data to be given to the game code. For example, the keyboard IO buffer provides a list of keys that are down.
 
