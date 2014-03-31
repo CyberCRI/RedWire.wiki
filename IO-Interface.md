@@ -66,7 +66,8 @@ On the input side, this configuration is provided to the game code. On the outpu
     *   `text`: A string or a Javascript value that can be transformed to JSON. The following properties apply:
         *   `font` (optional): A CSS string
         *   `textAlign` (optional): "left", "right", or "center"
-    *   `path`: An array of points to draw in a line or polygon. The following properties apply (see [Line styles reference] for more details:
+    *   `path`: A polygon. The following properties apply (see [Line styles reference] for more details):
+        *   `points`: An array of points to draw in a line or polygon. 
         *   `lineWidth` (optional): A number
         *   `lineCap` (optional): "butt", "round", or "square"
         *   `lineJoint` (optional): "bevel", "round", or "miter"
