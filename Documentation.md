@@ -1,7 +1,4 @@
-Documentation
--------------
-
-# Hosted
+## Hosted
 
 The documentation is hosted at [http://redwire.io/docs/redWireCommon.html](http://redwire.io/docs/redWireCommon.html)
 
