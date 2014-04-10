@@ -18,9 +18,10 @@ The keyboard IO buffer is input-only. It provides the a single value:
 
 The mouse IO buffer performs input and output. It provides the following:
 
+*   `position`: An 2-element array `[x, y]`, describing the current position of the mouse cursor, relative to the upper-left corner of the game canvas.
 *   `down`: A Boolean value if the left-mouse button is currently down or not. There is no right-mouse button detection at this time. 
-
-*   `position`: An object with `x` and `y` properties, describing the current position of the mouse cursor, relative to the upper-left corner of the game canvas.
+*   `justDown`: A Boolean value if the left-mouse button was just pressed the last frame.
+*   `justUp`: A Boolean value if the left-mouse button was just released the last frame.
 
 ### Graphics IO buffer
 
