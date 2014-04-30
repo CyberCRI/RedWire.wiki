@@ -136,7 +136,37 @@ This circle is beautiful, of course. But let's use some professional artwork for
 
 ### Step 5: Images
 
+Let's use a background image. For example, grab the wallpapers from the awesome [A MAZE game festival](http://amaze-berlin.de/2014/do-you-wallpapers) and download them to your computer. Then you can drag them onto the grey box in the assets panel.
+
+By default the asset has the filename, but you can click on the name to edit it. In this case, let's change the name to "amaze".
+
+![assets](images/assets.png)
+
+Now create a new layer and call it "bg". Drag a new emitter onto the board to draw the image. You can call it something like "Draw the background" and send the following value to "io.canvas.shapes":
+
+```javascript
+transformers.drawShape({ 
+    type: "image", 
+    asset: "amaze”,
+    position: [0, 0],
+    scale: 1/2,
+    layer: "bg”
+})
+```
+
+You can see from the code that it draws an image, with the upper-left at [0, 0] and scaled to half size because the picture is about twice as large as the canvas size (which is 960x540). 
+
+If all goes well, you now see the image, but the circle has dissapeared. That's because the "bg" layer that you just created is in front of the "fg" layer used for the circle. You can drag on the layers to change the order.
+
+You can do a lot more stuff with the IO buffer, including handling the keyboard, changing the mouse cursor, displaying HTML and getting values back from forms, adding fonts, measuring time, and sending HTTP requests. For more information on the possibilites of IO, check out the [IO Buffer Interface](IO-Interface) wiki page.
+
+Let's put IO aside to talk about another kind of buffer: memory.
+
+
+## Step 6: Memory
+
+
 
 ## Where to go from here?
 
-For more information on input/output, including drawing, HTML, charts, mouse and keyboard, check out our [IO Buffer Interface](Ios-Interface). For a more theoretical brief, look at our [Manifesto](RedWire-Manifesto).
+For more information on input/output, including drawing, HTML, charts, mouse and keyboard, check out our [IO Buffer Interface](IO-Interface). For a more theoretical brief, look at our [Manifesto](RedWire-Manifesto).
