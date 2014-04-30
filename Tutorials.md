@@ -11,7 +11,7 @@ If you know some JavaScript that will help, but it's not absolutely necessary.
 
 First off, RedWire is tested on [Google Chrome](https://www.google.com/chrome) and [Mozilla Firefox](http://www.mozilla.org/firefox). It may work well in other browsers, but for best results we recommend you use one of these two browsers.
 
-In another browser window, goto http://redwire.io. You'll see a list of games diplayed there. Look for one called "Blank" by "micouz", and click the "remix" link. That will take you to a window where you can see the entire interface. 
+In another browser window, goto http://redwire.io. You'll see a list of games displayed there. Look for one called "Blank" by "micouz", and click the "remix" link. That will take you to a window where you can see the entire interface. 
 
 ![interface](images/interface.jpg)
 
@@ -156,9 +156,9 @@ transformers.drawShape({
 
 You can see from the code that it draws an image, with the upper-left at [0, 0] and scaled to half size because the picture is about twice as large as the canvas size (which is 960x540). 
 
-If all goes well, you now see the image, but the circle has dissapeared. That's because the "bg" layer that you just created is in front of the "fg" layer used for the circle. You can drag on the layers to change the order.
+If all goes well, you now see the image, but the circle has disparaged. That's because the "bg" layer that you just created is in front of the "fg" layer used for the circle. You can drag on the layers to change the order.
 
-You can do a lot more stuff with the IO buffer, including handling the keyboard, changing the mouse cursor, displaying HTML and getting values back from forms, adding fonts, measuring time, and sending HTTP requests. For more information on the possibilites of IO, check out the [IO Buffer Interface](IO-Interface) wiki page.
+You can do a lot more stuff with the IO buffer, including handling the keyboard, changing the mouse cursor, displaying HTML and getting values back from forms, adding fonts, measuring time, and sending HTTP requests. For more information on the possibilities of IO, check out the [IO Buffer Interface](IO-Interface) wiki page.
 
 Let's put IO aside to talk about another kind of buffer: memory.
 
