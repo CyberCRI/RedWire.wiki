@@ -219,25 +219,25 @@ The switch we'll use this time is "Do in Sequence". It activates one child at a 
 
 We're going to setup the board like in the diagram below. You can see that the "Increase radius" chip is at the bottom left, controlled by a "Do While" switch.  
 
-![sequence 1](sequence1.png)
+![sequence 1](images/sequence1.png)
 
 At first, we will set the "active child" pin to 0 in memory, so that the first part of the sequence (increasing the radius) is active, and the second part is off. 
 
-![sequence 2](sequence2.png)
+![sequence 2](images/sequence2.png)
 
 A "Do While" chip will run its child as long as the condition provided to it is true. In this case, we set the condition to be `size < 200`. Once the radius reaches this size, the "Do While" chip shuts off its child, and sends a `DONE` signal to its parent to inform it that it has completed.
 
-![sequence 3](sequence3.png)
+![sequence 3](images/sequence3.png)
 
 Now the second part of the sequence will run, decreasing the radius. This too is controlled by a "Do While" that checks for a minimum size. Once it is reached, it will also signal DONE, and the sequence will repeat.
 
 Getting this working is just a matter of a few drag and drops. First, create the memory pin "activeChild" and set to 0 (make sure you are on the first frame when you manipulate the memory!). Next, drop in the "Do in Sequence" switch and wire it to both read and write to `memory.activeChild`.  
 
-![edit sequence](editSequence.png)
+![edit sequence](images/editSequence.png)
 
 Finally, setup the two "Do While" chips with the conditions `memory.radius < 200` (for growing) and `memory.radius > 10` (for shrinking). The result should look something like this:
 
-![sequence board](sequenceBoard.png)
+![sequence board](images/sequenceBoard.png)
 
 Try it out, and you should see your circle increasing, then decreasing, and increasing again. 
 
