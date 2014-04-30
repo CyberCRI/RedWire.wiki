@@ -199,11 +199,21 @@ Now, drop a new emitter on the board, and call it "Increase the radius". Set the
 
 When you hit play, you should see your circle growing over time. 
 
+Once the circle gets too big, though, you can't see much anymore. Stop the game and drop a new emitter that decreases the radius (`memory.radius - 1`). If you try to run both at once RedWire will stop and show an error, something like:
+
+```
+FRAME 1:
+  ERROR: patchMemory  Memory patches conflict: [{"path":"/radius","patches":[{"replace":"/radius","value":99,"path":["0"]},{"replace":"/radius","value":101,"path":["1"]}]}]
+```
+
+This means that two chips were both writing to memory at the same time, and their changes conflicted. You can get around this problem by hitting the "Mute" button on one of the two chips. This temporarily deactivates the chip, which is also useful when you want to better understand what part of your program is causing a problem.
+
+But what if we wanted these chips to turn on and off by themselves?
+
 
 ## Step 7: Sequences
 
-Let's say we wanted to have the radius increase for a while, and then decrease when it gets to a certain size. We can 
-
+Let's say we wanted to have the radius increase for a while, and then decrease when it gets to a certain size.
 
 ## Where to go from here?
 
