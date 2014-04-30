@@ -165,6 +165,44 @@ Let's put IO aside to talk about another kind of buffer: memory.
 
 ## Step 6: Memory
 
+Let's say that we want to have a shape move on its own, instead of following the mouse. To do this, we need to remember what the current position of a shape is, and then modify this position at each frame. But by design, chips can't keep any state on their own. Instead, they use another kind of buffer, the memory buffer.
+
+Like the IO buffer, the memory buffer has input and output pins. But the buffer can take values from chips and remember them, so that the output pin will keep the same value until it is changed by writing to the input pin. 
+
+Let's imagine that we have a chip called "Move" that has two pins: speed and position. At each frame, it adds the speed to the position and outputs the new position. You could hook it up to memory, like in the diagram below. On the first frame, speed is 10 in memory, and the position is 50. Because of this, the chip will spit out 60 at the new position.
+
+![memory first frame](images/memory1.png)
+
+Because the chip is hooked up to the position pin in memory, 60 will be written in the position pin in memory. So at the next frame, the move chip will have 60 in the input pin, and so it will calculate 70. 
+
+![memory second frame](images/memory1.png)
+
+In our example, we want to have our circle grow over time. To do this, we'll add another chip in parallel to our draw chip. It will look something like this:
+
+![growing circle](images/growingCircle.png)
+
+To get this to work, we'll create a pin in memory called "radius". First, make sure that you are on the first frame. The easiest way to do this is to press the orange X button to erase any recording. Next, click on the box below "memory" and click "Append".
+
+![add memory](images/addMemory.png)
+
+Type in "radius" for the name, and give 100 for the value.
+
+![memory radius](images/memoryRadius.png)
+
+Now edit the "Draw circle" chip so that the radius is equal to `memory.radius`. You can play around with changing the radius in memory, and see how it draws something different on the screen. 
+
+Once again, once you start modifying the memory, make sure that you do it on the first frame if you want it to be saved with the game!
+
+Now, drop a new emitter on the board, and call it "Increase the radius". Set the calculated value to `memory.radius + 1`, and send the value to `memory.radius`:
+
+![increase radius](images/increaseRadius.png)
+
+When you hit play, you should see your circle growing over time. 
+
+
+## Step 7: Sequences
+
+Let's say we wanted to have the radius increase for a while, and then decrease when it gets to a certain size. We can 
 
 
 ## Where to go from here?
