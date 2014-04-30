@@ -2,7 +2,9 @@
 
 ![logo](images/logo.png)
 
-Welcome to RedWire, a new game engine dedicated to remixing and mashing up games. RedWire gives you the power to take games apart and put them together again in different ways. RedWire is pretty different than other game engines you may have used, so we made this tutorial to take you through how to use it.
+Welcome to RedWire, a new game engine dedicated to remixing and mashing up games. RedWire gives you the power to take games apart and put them together again in different ways. RedWire is pretty different than other game engines you may have used, so we made this tutorial to take you through how to use it. 
+
+If you know some JavaScript that will help, but it's not absolutely necessary.
 
 
 ## Step 1: Load RedWire
@@ -91,16 +93,50 @@ What's  powerful about the recording feature is that when you change the code, R
 
 Recording is great, but it does take RedWire longer to recalculate after each change. So press the orange "X" button to erase the recording when you're done.
 
+
 ## Step 4: React to the mouse button
 
+Let's say we want to have the circle change color when we press it. We can do this easily be editing the chip and setting the `fillStyle` to something like `fillStyle: io.mouse.down && "green" || "red”` or `fillStyle: io.mouse.down ? "green” : "red"`. This is JavaScript syntax for picking the color "green" when the mouse is down (the pin `io.mouse.down` is true when the mouse is down, and false when it is up). 
 
-### Writing ios
+But what if we want to do something more complicated, like drawing a circle when the mouse is down, but writing text when the mouse is up? This is a pain with a single emitter. But a _switch_ let's us do this easily.
 
-All input and output (such as graphics, sound, and network requests) go through "ios". These ios have a special role within the framework, because they operate before and after the game code runs on each frame. Ios must keep track of the state of the system and synchronize this state with the game code. Because of this, ios must be crafted in a particular way, and are packaged directly with the game engine rather than with a particular game.
+A switch is another type of chip, with input and output pins like the others. But a switch can have "children", and control which of those children are turned on at each frame. It makes this decision based on its input. So in our case, we can use a switch that turns on one chip when the mouse is down, and another when the mouse is up.
 
-To write your own ios, check out the [Ios Interface documentation](Ios-Interface) and the `src/ios.coffee` file in the repository.
+![switch](images/switch.png)
 
-## More information
+The easiest way to do this is to use the "If" switch, that you'll find in the Switches tab of the toolbox. You can drag it over to the board just like you did for the first emitter. 
 
-For more information on input/output, including drawing, HTML, charts, mouse and keyboard, check out our [Ios Interface](Ios-Interface). For a more theoretical brief, look at our [Manifesto](RedWire-Manifesto).
+Click edit and give the switch a name, like "If the mouse is down". Here, the switch already has a pin, called "value". In the box on the right, provide it the value `io.mouse.down`.
 
+![if dialog](images/ifDialog.png)
+
+Now drag the existing emitter and drop it on the if switch. This means that the emitter will only be turned on when the mouse is down. 
+
+Like an "if-else" expression in many programming languages, you can give it a second child that is turned on when the value is false. To do so, drag a new emitter from the toolbox onto the if switch.
+
+Call the new one "Draw text", send the value to `io.canvas.shapes`, and give it the following code:
+
+```javascript
+transformers.drawShape({ 
+    type: 'text', 
+    text: "Click somewhere!",
+    fillStyle: "red",
+    font: "40px Courier New",
+    position: io.mouse.position, 
+    layer: "fg"
+})
+```
+
+When you hit play, you should see the text except when you click, when it will change into a circle. 
+
+You can do a lot more with switches than what we show in this example. You can put more than 2 chips inside a switch, including other switches. Switches can also use their output pins as well as their input pins.
+
+This circle is beautiful, of course. But let's use some professional artwork for a change...
+
+
+### Step 5: Images
+
+
+## Where to go from here?
+
+For more information on input/output, including drawing, HTML, charts, mouse and keyboard, check out our [IO Buffer Interface](Ios-Interface). For a more theoretical brief, look at our [Manifesto](RedWire-Manifesto).
