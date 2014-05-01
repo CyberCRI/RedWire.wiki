@@ -345,9 +345,17 @@ When you hit play, you'll see that the background will change as the circles gro
 
 ## Step 10: Share!
 
+Save one last time, and then hit the "share" button on the upper-right: ![share](images/share.png). You'll leave editing mode, and come to a page where you can play the game. You can share this link to show people what you created. 
 
+You can also embed the finished game on another website within an iframe. Just change the end of the URL from "play" to "embed", like in this [JSFiddle](http://jsfiddle.net/kM4R5/).
 
 
 ## Where to go from here?
 
+The best way to learn about making games on RedWire is by editing ones that are already on. You can go on http://redwire.io and pick some games to edit, like Asteroids, Pong, or a SpaceShooter. 
+
 For more information on input/output, including drawing, HTML, charts, mouse and keyboard, check out our [IO Buffer Interface](IO-Interface). For a more theoretical brief, look at our [Manifesto](RedWire-Manifesto).
+
+Finally, you can find our blog on http://redwireio.tumblr.com or follow us [@RedWireIO](http://twitter.com/redwireio).
+ 
+Good luck and good remixing!
