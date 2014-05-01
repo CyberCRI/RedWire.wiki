@@ -40,8 +40,8 @@ An emitter doesn't have any pins to start out with. To create one, press the plu
 
 ```javascript
 transformers.drawShape({ 
-    type: 'circle', 
-    fillStyle: 'blue', 
+    type: "circle", 
+    fillStyle: "blue", 
     position: [150, 200], 
     radius: 100,
     layer: "fg"
@@ -75,8 +75,8 @@ All we need to do it edit the chip, and change that static position `[150, 200]`
 
 ```javascript
 transformers.drawShape({ 
-    type: 'circle', 
-    fillStyle: 'blue', 
+    type: "circle", 
+    fillStyle: "blue", 
     position: [150, 200], 
     radius: 100,
     layer: "fg"
@@ -89,7 +89,7 @@ You can keep the game playing as you edit the code, to change the color of the c
 
 You can go back and see what happened by pulling the scroll bar, or by using the buttons to the right of the scroll bar. There's even a play back button ![play back button](images/playBackButton.png) that plays it back for you.
 
-What's  powerful about the recording feature is that when you change the code, RedWire will _recalculate_ based on the the recorded input. To try this out, changed the color or the size of the circle being drawn. When you play back again, you will see that the new shape follows the same path that you took before. This feature saves you time when you need to see "what would have happened" given different code. 
+What's powerful about the recording feature is that when you change the code, RedWire will _recalculate_ based on the the recorded input. To try this out, changed the color or the size of the circle being drawn. When you play back again, you will see that the new shape follows the same path that you took before. This feature saves you time when you need to see "what would have happened" given different code. 
 
 Recording is great, but it does take RedWire longer to recalculate after each change. So press the orange "X" button to erase the recording when you're done.
 
@@ -118,7 +118,7 @@ Call the new one "Draw text", send the value to `io.canvas.shapes`, and give it 
 
 ```javascript
 transformers.drawShape({ 
-    type: 'text', 
+    type: "text", 
     text: "Click somewhere!",
     fillStyle: "red",
     font: "40px Courier New",
@@ -147,10 +147,10 @@ Now create a new layer and call it "bg". Drag a new emitter onto the board to dr
 ```javascript
 transformers.drawShape({ 
     type: "image", 
-    asset: "amaze”,
+    asset: "amaze",
     position: [0, 0],
     scale: 1/2,
-    layer: "bg”
+    layer: "bg"
 })
 ```
 
@@ -286,8 +286,8 @@ Now, move "Draw Circle" under the splitter. Edit "Draw Circle" to use `bindings.
 
 ```javascript
 transformers.drawShape({ 
-    type: 'circle', 
-    fillStyle: 'blue', 
+    type: "circle", 
+    fillStyle: "blue", 
     position: bindings.click, 
     radius: memory.radius,
     layer: "fg"
@@ -297,6 +297,55 @@ transformers.drawShape({
 Finally, you can remove the "If" switch that doesn't serve a purpose anymore, or reverse the condition so that it says "Click somewhere" only when the mouse is up. The board will look like this:
 
 ![sequence board](images/splitterBoard.png)
+
+Now we've taken a tour of most of the RedWire functionality. Only one building block remains: transformers.
+
+
+## Step 9: Transform and roll out! 
+
+_Transformers_ are basically JavaScript functions, but they have a special role within RedWire. They are constrained to be "pure", meaning that they cannot modify their arguments. This way, they can only return new information, not modify information they are passed. 
+
+Transformers can call other transformers, but can't access IO or memory buffers directly. Instead, you can call them from chips like emitters and switches. Generally, transformers are useful to avoid typing long blocks of code in an emitter, and to centralize code that you use multiple times. In fact, we've been using a transformer from the very beginning of this tutorial `transformers.drawShape()`. 
+
+Let's create our own transformer to see how it's done. In the toolbox, open the "Transformers" tab and hit the plus button at the bottom. Give the transformer the name "drawBg" (because we'll be calling it from JavaScript, it's more practical to use names without spaces). Copy the following code in the big box:
+
+```javascript
+return transformers.drawShape({ 
+    type: "image", 
+    asset: asset,
+    position: [0, 0],
+    scale: 0.5,
+    layer: "bg"
+});
+```
+
+This is pretty much the same code as we used to draw the background in the emitter, except for two differences: 
+
+1) We added a `return` to the beginning, since JavaScript functions don't do this automatically. 
+2) We don't just draw the "amaze" image every time. Instead, we want the transformer to take the name of the asset as an argument.
+
+Now add the argument by pressing the plus button under "Arguments", and give it the name "asset". It should look like so:
+
+![transformer](images/transformer.png)
+
+Press "Done". Now edit the "Draw background" emitter and replace the block of code with the short and sweet `transformers.drawBg("amaze")`. When you hit "Done" again, you should see exactly the same result. How boring is that?
+
+Allright, let's see why that's cool. Add the second wallpaper image as an asset, calling it "amazeNight". 
+
+![amaze night](images/amazeNightAssets.png)
+
+Then change the "Draw background" emitter so that is changes the background depending on the current radius. You can use this code: 
+
+```javascript
+memory.radius > 100 && transformers.drawBg("amaze") || transformers.drawBg("amazeNight")
+```
+
+When you hit play, you'll see that the background will change as the circles grow and shrink.
+
+
+## Step 10: Share!
+
+
 
 
 ## Where to go from here?
