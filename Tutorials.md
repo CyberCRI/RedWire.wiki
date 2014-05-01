@@ -1,859 +1,371 @@
 # Tutorials
 
-## Getting Started
+![logo](images/logo.png)
 
-_Warning:_ As the new visual interface is still under development, it is currently better to create new games for the engine in a text editor. Also, the games are written using JSON files and short JavaScript functions. We assume here that you already know how to write basic JavaScript and JSON.
+Welcome to RedWire, a new game engine dedicated to remixing and mashing up games. RedWire gives you the power to take games apart and put them together again in different ways. RedWire is pretty different than other game engines you may have used, so we made this tutorial to take you through how to use it. 
 
-Follow the instructions in [Getting Started](Getting-Started) in order to download the platform onto your machine. We suggest using Google Chrome to run the game engine, although Firefox is also supported. As described on the page, you can see the editor by browsing to [localhost:2403/](http://localhost:2403)
+If you know some JavaScript that will help, but it's not absolutely necessary.
 
-## Hello World
 
-First, switch to the "helloworld" project. You can do this in the editor by changing the end of URL from `?optics/` to `?helloworld/`. The interface should load up, and you will see "Game Updated" in the top section of the screen. If you look at the Log in the bottom section, you will see the same message repeated. 
+## Step 1: Load RedWire
 
-So far, so good, but you only see a white screen because the game currently is not doing anything at all!
+First off, RedWire is tested on [Google Chrome](https://www.google.com/chrome) and [Mozilla Firefox](http://www.mozilla.org/firefox). It may work fine in other browsers, but for best results we recommend you use one of these two.
 
-### Drawing 
+In another browser window, goto http://redwire.io. You'll see a list of games displayed there. Look for one called "Blank" by "micouz", and click the "remix" link. That will take you to a window where you can see the entire interface. 
 
-In a text editor, load up the file of the "main board", `platform/site/helloworld/mainBoard.json`. The main board describes the bricks of code that are run at each time step (each frame) in JSON format.
+![interface](images/blank.png)
 
-Currently you see only a single brick, a processor called `doInParallel`, which simply runs its children. We will now add a child brick which will draw a circle on the screen.
+Since this game is completely blank, it's a bit hard to see what each panel represents. In the picture below, they are all labeled.
 
-We will insert an element in the "children" array:
+![interface](images/interface.jpg)
 
-```javascript
-{
-  "processor": "doInParallel",
-  "children": [ 
-    {
-      "emmitter": {
-        "ios.graphics.shapes": "[{ type: 'circle', fillStyle: 'blue', position: [150, 200], radius: 100 }]"
-      }
-    }
-  ]
-}
-```
+At this point, you need to login. Hit the "Login" button in the upper-right, and then click "Register". Type in a username, email, and password and press "OK". 
 
-Save the file and reload the browser, you should see a blue circle on the screen. The "emmitter" brick tells the engine to write values somewhere. The destination is on the left, in this case the graphics io that draws using the canvas. On the right is the value to draw, which is a shape described once again in JSON, and put into a string. 
+Now the "Fork" button will become available. Press it and you will see that the top now says "Blank (version 1) by [username]".
 
-At this point you can play around with the code within the browser. On the bottom pane, click "Main board". You will see the code you just wrote repeated there in an editor. Every time you change the code, the engine will take the changes into account. Try changing the color of the circle to red, for example, or adjust the radius.
+While we're at it, let's make this game our by changing it's name. Click on the name "Blank" and type in something else, like "Super Circle Game", and click the checkbox. Now go ahead and save it by pressing the "Save" button on the upper-right. You'll see that we're now on version 2. 
 
-### Mouse
+So far, so good... now let's make the game actually _do_ something.
 
-Next, let's have the shape follow the mouse. To do so, simply change the position from the constant value `[150, 200]`to `ios.mouse.position`. In order to see the changes, you need to reload the browser, and then click play on the right. If you don't click play, the game code is only run once, and we want it to be run in a loop. 
 
-As you may have figured out, `ios.mouse.position` returns the current mouse position, an array. 
+## Step 2: Draw a circle
 
-We can also detect whether the mouse is pressed or not. For example, the code below changes the color to green when the mouse is down.
+In RedWire, every bit of functionality, every line of code, is contained within a _chip_. Like chips in electronics, each has _pins_ that can take values in and send them out. One of these chips is called the _IO buffer_. The _IO buffer_ lets the game interact with the outside world, including the player. For example, mouse movement, keyboard presses, graphics and sound all go through the IO buffer. 
+
+Let's do something very simple: draw a circle on the screen. In order to do this, we need to put in a chip that sends the circle to the _canvas_ pin on the IO buffer. We'll use an emitter chip to do this. You can think of it like in the diagram below:
+
+![emitter](images/emitter.png)
+
+You'll find the emitter in the "Basic" tab in the Toolbox panel in the upper-right. Click it and drag it over to the board, where you can drop it on top of the "Play the game" chip. Once it's there, you can click the edit button ![edit](images/editButton.png).
+
+This button will bring up a big dialog box where you can fill out what the emitter does. You can start by giving it a name on the top, like "Draw a circle". 
+
+An emitter doesn't have any pins to start out with. To create one, press the plus button. The big black box is the _source_, where you provide the value that the emitter will send out. The smaller box on the right is the _destination_, where the emitter's pin is wired up to. In the destination on right, put in `io.canvas.shapes`. In the source box, put in the following code:
 
 ```javascript
-    {
-      "emmitter": {
-        "ios.graphics.shapes": "{ shape1: { type: 'circle', fillStyle: ios.mouse.down && 'green' || 'blue', position: ios.mouse.position, radius: 100 } }"
-      }
-    }
-```
-
-In order to check for mouse interaction with shapes, we can use the `detectMouse` processor, which we'll introduce later.
-
-### Memory
-
-Let's image that we want the circle to grow larger as we hold down the mouse button. In order to do this, we need to current state (the radius) and update it on each frame. In RedWire, all state is stored in the Memory, which is found in `memory.json`.
-
-Load up `memory.json`, which is currently an empty JSON object `{}`. Add an attribute `size`. 
-
-```javascript
-{
-    "size": 10
-}
-```
-
-Now we can change our game code to use this radius. In `mainBoard.json`, change the radius to equal `memory.size`.
-
-```javascript
-    {
-      "emmitter": {
-        "ios.graphics.shapes": "{ shape1: { type: 'circle', fillStyle: 'blue', position: ios.mouse.position, radius: memory.radius } }"
-      }
-    }
-```
-
-When you test it, the circle will have shrunk. At this point, you can already play around with the size by modifying the state in the "Memory" window on the left pane. Note that you do have to pause the game in order to modify it.
-
-Next, let's have the shape grow larger when the mouse is down. Just like we can send data to the screen using the `emmitter` chip, we can also update the memory in the same way. Add a second attribute to the emmitter chip that increments the memory at each step:
-
-```javascript
-    {
-      "emmitter": {
-        "ios.graphics.shapes": "{ shape1: { type: 'circle', fillStyle: ios.mouse.down && 'green' || 'blue', position: ios.mouse.position, radius: memory.size } }",
-        "memory.size": "memory.size + 1"
-      }
-    }
-```
-
-In addition to the shape getting bigger, you'll also notice many more messages in the Log below, similar to:
-
-```
-LOG: 20:32:36 Memory patches are: [{"replace":"/size","value":11}].
-LOG: 20:32:36 Memory patches are: [{"replace":"/size","value":12}].
-LOG: 20:32:36 Memory patches are: [{"replace":"/size","value":13}].
-LOG: 20:32:36 Memory patches are: [{"replace":"/size","value":14}].
-```
-
-These messages tell you in what way the memory is being changed. When you pause the game, you'll see the memory on the left has grown larger, and indeed you can change it once again a smaller value if you want it to see it grow larger.
-
-Since you can use almost any JavaScript code, you can make the circle grow larger by changing `radius: memory.size` to `radius: 2 * memory.size` or indeed change `memory.size + 1` to `memory.size * 1.1`.
-
-### Processors
-
-Of course, now our circle is growing larger all the time, although we want it only to do so when the mouse button is pressed. We could do so similar to the way that we handled the circle color, but now let's try a different approach.
-
-First, separate out the incrementation into its own emmitter chip, like so: 
-
-```javascript
-{
-  "processor": "doInParallel",
-  "children": [ 
-    {
-      "emmitter": {
-        "ios.graphics.shapes": "{ shape1: { type: 'circle', fillStyle: ios.mouse.down && 'green' || 'blue', position: ios.mouse.position, radius: memory.size } }"
-      }
-    },
-    {
-      "emmitter": {
-        "memory.size": "memory.size + 1"
-      }
-    }
-  ]
-}
-```
-
-We now have two emmitter chips instead of one, but the effect is exactly the same. Next, let's add an "if" processor above it:
-
-```javascript
-{
-  "processor": "doInParallel",
-  "children": [ 
-    {
-      "emmitter": {
-        "ios.graphics.shapes": "{ shape1: { type: 'circle', fillStyle: ios.mouse.down && 'green' || 'blue', position: ios.mouse.position, radius: memory.size } }"
-      }
-    },
-    {
-      "processor": "if",
-      "params": {
-        "in": {
-          "value": "ios.mouse.down"
-        }
-      },
-      "children": [
-        {
-          "emmitter": {
-            "memory.size": "memory.size + 1"
-          }
-        }
-      ]
-    }
-  ]
-}
-```
-
-What is all this "processor" stuff? An `processor` is another type of chip you can put in the main board, just like `emmitter`. Processors have input pins, which can be assigned constants, values from the memory or ios, or indeed any combination of those using JavaScript expressions. They also have output pins that can be sent to the memory or ios such as graphics.
-
-In this case, our `if` processor takes a single pin called `value`, which it uses to check if its children should be executed or not. We can easily flip the behavior by changing it to `"value": "!ios.mouse.down"`.
-
-Let's say that once the the circle reaches a certain size, we'd like to make it shrink. We'll need to keep track of the direction that the shape is moving, so let's add that to the memory:
-
-```javascript
-{
-    "size": 10,
-    "direction": "grow"
-}
-```
-
-Back in the main board, we'll change the expression we give to the `if`, and add a second child. Just like an "else" statement in many programming languages, the second child of an `if` processor will be run if the value is false.
-
-```javascript
-{
-  "processor": "doInParallel",
-  "children": [ 
-    {
-      "emmitter": {
-        "ios.graphics.shapes": "{ shape1: { type: 'circle', fillStyle: ios.mouse.down && 'green' || 'blue', position: ios.mouse.position, radius: memory.size } }"
-      }
-    },
-    {
-      "processor": "if",
-      "params": {
-        "in": {
-          "value": "memory.direction === 'grow'"
-        }
-      },
-      "children": [
-        {
-          "emmitter": {
-            "memory.size": "memory.size + 1",
-            "memory.direction": "memory.size > 100 ? 'shrink' : 'grow'"
-          }
-        },
-        {
-          "emmitter": {
-            "memory.size": "memory.size - 1",
-            "memory.direction": "memory.size < 10 ? 'grow' : 'shrink'"
-          }
-        }
-      ]
-    }
-  ]
-}
-```
-
-#### Mouse Interaction with Shapes
-
-In order to handle mouse interaction with shapes, we can use the `detectMouse` processor. This processor takes several pins:
-
-* Input:
-    * shapes: A list of shapes to handle mouse interaction. The ones coming first in the list have priority over those placed later.
-    * mousePosition: Tie this to `ios.mouse.position`
-    * mouseDown: Tie this to `ios.mouse.down`
-    * minimumDragDistance: The distance in pixels that the mouse has to move before we consider that a drag has begun. It defaults to 5 pixels.
-* Input/output:
-    * shape: The shape the player is interacting with, or `null` if there is no interaction.
-    * state: "none", "hover", "pressed", "click", "startDrag", "drag", or "endDrag". When the mouse is away from the shape, it starts at "none". As the player brings the mouse over a shape, it goes into "hover". When the user presses the mouse down, the state becomes "pressed". If the player simply lets up the mouse button, then state becomes "click" for one frame, and then "none". If the player starts a drag, the state becomes "startDrag" for a single frame. Then it stays at "drag" as long as the mouse is down. When the user let's up the button, it goes to "endDrag" for one frame and then "none".
-
-When you are dealing with several shapes at once, you can use the `meta` attribute of shapes to distinguish them from one another. The meta attribute can be any JavaScript object, including numbers, arrays, and strings.
-
-#### When 
-
-When you need to activate one of several processors depending on a single value, the `when` processor is more pratical then a bunch of nested `if` processors. It is similar to `switch` statements in C-like languages.
-
-To use it, we just need to label the children of the `when` processor with the `name` attribute. In the following example, we'll take different processor depending on the value of the state output by the `detectMouse` processor we just presented:
-
-```javascript
-{
-  "processor": "when",
-  "params": {
-    "in": {
-      "value": "memory.mouseDetection.state"
-    }
-  },
-  "children": [
-    {
-      "name": "hover",
-      "emmitter": {
-        "ios.mouse.cursor": "'pointer'"
-      }  
-    },
-    {
-      "name": "startDrag",
-      "emmitter": {
-        "memory.dragging": "true"
-      }
-    },
-    {
-      "name": "drag",
-      "emmitter": {
-        "ios.mouse.cursor": "'move'"
-      }
-    },
-    {
-      "name": "endDrag",
-      "emmitter": {
-        "memory.dragging": "false"
-      }
-    }
-  ]
-}
-```
-
-### Sequences
-
-You can use also use processors to sequence things. This can more practical then using conditional chips like `if`. In the example below, we use a `doInSequence` processor that activates it child chips one by one, switching each time one is done. The `doWhile` chip activates it's children as long as the given value is true, and then sends a signal up to its parent saying that it is done.
-
-```javascript
-{
-  "processor": "doInParallel",
-  "children": [ 
-    {
-      "emmitter": {
-        "ios.graphics.shapes": "{ shape1: { type: 'circle', fillStyle: ios.mouse.down && 'green' || 'blue', position: ios.mouse.position, radius: memory.size } }"
-      }
-    },
-    {
-      "processor": "doInSequence",
-      "params": {
-        "in": {
-          "activeChild": "memory.activeChild"
-        },
-        "out": {
-          "memory.activeChild": "params.activeChild"
-        }
-      },
-      "children": [
-        { 
-          "processor": "doWhile",
-          "params": {
-            "in": {
-              "value": "memory.size < 100"
-            }
-          },
-          "children": [
-            {
-              "emmitter": {
-                "memory.size": "memory.size + 1"
-              }
-            }
-          ]
-        },
-        { 
-          "processor": "doWhile",
-          "params": {
-            "in": {
-              "value": "memory.size > 10"
-            }
-          },
-          "children": [
-            {
-              "emmitter": {
-                "memory.size": "memory.size - 1"
-              }
-            }
-          ]
-        }
-      ]
-    }
-  ]
-}
-```
-
-You'll also need to add the `activeChild` attribute to the memory, which `doInSequence` uses to keep track of which of its children is running at a given time. We'll initialize it to `0`, since it's the first child that is running:
-
-```javascript
-{
-    "size": 10,
-    "activeChild": 0
-}
-```
-
-### Transformers
-
-In addition to the standard JavaScript functions provided by the browser, we can also call our own functions, called Transformers. For example, let's change our example to draw the circle a bit away from the mouse cursor:
-
-```javascript
-{
-  "processor": "doInParallel",
-  "children": [ 
-    {
-      "emmitter": {
-        "ios.graphics.shapes": "{ shape1: { type: 'circle', fillStyle: ios.mouse.down && 'green' || 'blue', position: transformers.subtractVectors(ios.mouse.position, [100, 100]), radius: 100 } }"
-      }
-    }
-  ]
-}
-```
-
-Here, we call `transformers.subtractVectors(a, b)`, which takes returns the equivalent of `a - b`, but which must to be expressed in JavaScript as `[a[0] - b[0], a[1] - b[1]]`. 
-
-Another transformer that is commonly used is `drawShapes`. This must be called in order to draw several shapes from different chips.
-
-```javascript
-{
-  "processor": "doInParallel",
-  "children": [ 
-    {
-      "emmitter": {
-        "ios.graphics.shapes": "transformers.drawShape({ type: 'circle', fillStyle: 'blue', position: ios.mouse.position, radius: 100 })"
-      }
-    },
-    {
-      "emmitter": {
-        "ios.graphics.shapes": "transformers.drawShape({ type: 'rectangle', strokeStyle: 'black', lineWidth: 5, position: [100, 100], size: [400, 300] })"
-      }
-    }
-  ]
-}
-```
-
-Transformers behave basically the same as standard functions, except they are "pure", meaning that are referentially transparent and cannot modify their pins.
-
-### Looping using foreach
-
-Let's say you have a list of objects, and you want to perform the same operation, like generating and drawing a shape, for each one. We could use a transformer that generates a this list of shapes, and pass that to `transformers.drawShapes()`. Or, we could "loop" over the list with a `foreach` chip.
-
-Replace the contents of `mainBoard.json` with the following:
-
-```javascript
-{
-  "foreach": {
-    "from": [100, 200, 300],
-    "bindTo": "offset"
-  },
-  "children": [
-    {
-      "emmitter": {
-        "ios.graphics.shapes": "transformers.drawShape({ type: 'rectangle', position: [bindings.offset, 100], size: [50, 50], fillStyle: 'green' })" 
-      }
-    }
-  ]
-}
+transformers.drawShape({ 
+    type: "circle", 
+    fillStyle: "blue", 
+    position: [150, 200], 
+    radius: 100,
+    layer: "fg"
+})
 ``` 
 
-The `foreach` chip takes at least two pins: `from` is the array or object that is should loop over, and `bindTo` is the variable (or "binding") that it should the current value into. Like processors, `foreach` chips can have children. What's new here is that these children are run repeatedly, once for each value of the list. Within the children, we can access the bindings via the `bindings` object, which in this case contains either 100, 200, or 300. Like the other chips, children of `foreach` nodes are run concurrently, and not necessarily in order.
+The window should like the picture below:
 
-When you reload the browser you should see 3 green squares drawn on the screen. By adding more values to `from`, you can draw more boxes.
+![emitter dialog](images/emitterDialog.png)
 
-If you need to know the index of the array or object, you can do so by adding an `index` pin to the `foreach` chip. In the case of arrays, the index will contain numeric values starting with 0, and with objects this will contain the string key.
+When you hit OK, you'll see an error on the bottom, saying "Invalid layer for shape". That's because we haven't created a layer yet. Let's do that now. In the layers panel on the right, hit the plus button. Then click on "Layer name" and call it "fg". Press "Layer Type" and pick "canvas". 
 
-```javascript
-{
-  "foreach": {
-    "from": [100, 200, 300],
-    "bindTo": "offset",
-    "index": "offsetIndex"
-  },
-  "children": [
-    {
-      "emmitter": {
-        "ios.graphics.shapes": "transformers.drawShape({ type: 'rectangle', position: [bindings.offset, bindings.offsetIndex * 100], size: [50, 50], fillStyle: 'green' })" 
-      }
-    }
-  ]
-}
-```
+![layers](images/layers.png)
 
-You can also loop over values in the memory. Let's put those same values into `memory.json`:
+Once you hit the checkbox, you should see a blue circle drawn in the middle. 
 
-```javascript
-{
-  "offsets": [100, 200, 300]
-}
-```
+![blue circle](images/blueCircle.png)
 
-And now reference those in `mainBoard.json`:
+Let's go back and look at the code that we wrote there. What we wrote there says to draw a shape of type "circle", filled in with blue, at the position [150, 200] in X, Y coordinates, with a radius of 100 and the layer "fg". 
+
+You can play around with the different values for the position, radius and fill style (pretty much all [CSS colors](https://developer.mozilla.org/docs/CSS/color) should do), and when you should save again. Next, let's make this interactive!
+
+
+## Step 3: Follow the mouse
+
+We can't get very far with a circle that doesn't move. In in order to do that, we can wire up our "Draw circle" chip to use current mouse position that's provided by the "mouse" pin on the IO buffer, like in the diagram below: 
+
+![follow mouse](images/followMouse.png)
+
+All we need to do it edit the chip, and change that static position `[150, 200]` to `io.mouse.position`. In the end, your code should look like this:
 
 ```javascript
-{
-  "foreach": {
-    "from": "memory.offsets",
-    "bindTo": "offset",
-    "index": "offsetIndex"
-  },
-  "children": [
-    {
-      "emmitter": {
-        "ios.graphics.shapes": "transformers.drawShape({ type: 'rectangle', position: [bindings.offset, bindings.offsetIndex * 100], size: [50, 50], fillStyle: 'green' })" 
-      }
-    }
-  ]
-}
+transformers.drawShape({ 
+    type: "circle", 
+    fillStyle: "blue", 
+    position: [150, 200], 
+    radius: 100,
+    layer: "fg"
+})
 ```
 
-### HTML
+In order to see what this does, hit the blue "play" button in the upper left of the screen. As you move the mouse around the game screen, the circle should follow you. 
 
-The graphics io that we've shown before is practical for drawing shapes, but not for text and for forms. For that, you're better off using HTML and CSS. In the following example, we'll use a HTML file.
+You can keep the game playing as you edit the code, to change the color of the circle, for example. But an even more powerful approach is to record the game and then play it back again. To do this, stop the game and then hit the red "record" button that's right next to the play button. Now when you hit play again, RedWire is recording all the input that the player is giving. When you hit stop, the scroll bar will fill up with all the recorded frames. 
 
-If you open asset.json, you'll see two assets referenced. The first is an HTML file called `controls`, and the second is a CSS file.
+![recording](images/recording.png)
+
+You can go back and see what happened by pulling the scroll bar, or by using the buttons to the right of the scroll bar. There's even a play back button ![play back button](images/playBackButton.png) that plays it back for you.
+
+What's powerful about the recording feature is that when you change the code, RedWire will _recalculate_ based on the the recorded input. To try this out, changed the color or the size of the circle being drawn. When you play back again, you will see that the new shape follows the same path that you took before. This feature saves you time when you need to see "what would have happened" with your new code. 
+
+Recording is great, but it does take RedWire longer to recalculate after each change. So press the orange "X" button to erase the recording when you're done.
+
+
+## Step 4: React to the mouse button
+
+Let's say we want to have the circle change color when we press it. We can do this easily be editing the chip and setting the `fillStyle` to something like `fillStyle: io.mouse.down && "green" || "red”` or `fillStyle: io.mouse.down ? "green” : "red"`. This is JavaScript syntax for picking the color "green" when the mouse is down (the pin `io.mouse.down` is true when the mouse is down, and false when it is up). 
+
+But what if we want to do something more complicated, like drawing a circle when the mouse is down, but writing text when the mouse is up? This is a pain with a single emitter. But a _switch_ let's us do this easily.
+
+A switch is another type of chip, with input and output pins like the others. But a switch can have "children", and control which of those children are turned on at each frame. It makes this decision based on its input. So in our case, we can use a switch that turns on one chip when the mouse is down, and another when the mouse is up.
+
+![switch](images/switch.png)
+
+The easiest way to do this is to use the "If" switch, that you'll find in the Switches tab of the toolbox. You can drag it over to the board just like you did for the first emitter. 
+
+Click edit and give the switch a name, like "If the mouse is down". Here, the switch already has a pin, called "value". In the box on the right, provide it the value `io.mouse.down`.
+
+![if dialog](images/ifDialog.png)
+
+Now drag the existing emitter and drop it on the if switch. This means that the emitter will only be turned on when the mouse is down. 
+
+Like an "if-else" expression in many programming languages, you can give it a second child that is turned on when the value is false. To do so, drag a new emitter from the toolbox onto the if switch.
+
+Call the new one "Draw text", send the value to `io.canvas.shapes`, and give it the following code:
 
 ```javascript
-{
-    "controls": "assets/controls.html",
-    "controlsCss": "assets/controls.css"
-}
+transformers.drawShape({ 
+    type: "text", 
+    text: "Click somewhere!",
+    fillStyle: "red",
+    font: "40px Courier New",
+    position: io.mouse.position, 
+    layer: "fg"
+})
 ```
 
-Assets are loaded automatically before the game starts. To show the HTML file, we can send it to the HTML io. Switch back to mainBoard.json and add the following:
+When you hit play, you should see the text except when you click, when it will change into a circle. 
+
+You can do a lot more with switches than what we show in this example. You can put more than 2 chips inside a switch, including other switches. Switches can also use their output pins as well as their input pins.
+
+This circle is beautiful, of course. But let's use some professional artwork for a change...
+
+
+### Step 5: Images
+
+Why not a background image? Grab the wallpapers from the awesome [A MAZE game festival](http://amaze-berlin.de/2014/do-you-wallpapers) and download them to your computer. Then you can drag them onto the grey box in the assets panel.
+
+Each asset has a name. By default the name is equal to the filename used to import it, but you can click on the name to change it. In this case, let's change the name to "amaze".
+
+![assets](images/assets.png)
+
+Now create a new layer and call it "bg". Drag a new emitter onto the board to draw the image. You can call it something like "Draw the background" and send the following value to "io.canvas.shapes":
 
 ```javascript
-{
-  "processor": "doInParallel",
-  "children": [ 
-    {
-      "emmitter": { 
-        "ios.html.emmitter.controls": "{ asset: 'controls' }"
-      }
-    }
-  ]
-}
+transformers.drawShape({ 
+    type: "image", 
+    asset: "amaze",
+    position: [0, 0],
+    scale: 1/2,
+    layer: "bg"
+})
 ```
 
-This shows the HTML. The CSS does not need to be explicitly loaded. If you open up `helloworld/assets/controls.css`, you'll see that the styling is put under the #gameContent tag. This ensures that the style doesn't effect other parts of the game editor.
+You can see from the code that it draws an image, with the upper-left at [0, 0] and scaled to half size because the picture is about twice as large as the canvas size (which is 960x540). 
 
-```css
-#gameContent h1 {
-    position: absolute;
-    top: 25px;
-    left: 330px;
-}
+If all goes well, you now see the image, but the circle has disappeared. That's because the "bg" layer that you just created is in front of the "fg" layer used for the circle. You can drag on the layers to change the order.
+
+You can do a lot more stuff with the IO buffer, including handling the keyboard, changing the mouse cursor, displaying HTML and getting values back from forms, adding fonts, measuring time, and sending HTTP requests. For more information on the possibilities of IO, check out the [IO Buffer Interface](IO-Interface) wiki page.
+
+Let's put IO aside to talk about another kind of buffer: memory.
+
+
+## Step 6: Memory
+
+Let's say that we want to have a shape move on its own, instead of following the mouse. To do this, we need to remember what the current position of a shape is, and then modify this position at each frame. But by design, chips can't keep any state on their own. Instead, they use another kind of buffer, the memory buffer.
+
+Like the IO buffer, the memory buffer has input and output pins. But instead of generating output like the IO buffer does, the memory buffer only outputs the values that are currently in memory. You can give it values at the start, and it will keep these until they are overwritten by other chips. 
+
+Here's an example: Let's imagine that we have a chip called "Move" that has two pins: speed and position. At each frame, it adds the speed to the position and outputs the new position. You could hook it up to memory, like in the diagram below. On the first frame, speed is 10 in memory, and the position is 50. Because of this, the chip will spit out 60 at the new position.
+
+![memory first frame](images/memory1.png)
+
+Because the chip is hooked up to the position pin in memory, 60 will be written in the position pin in memory. So at the next frame, the move chip will have 60 in the input pin, and so it will calculate 70. 
+
+![memory second frame](images/memory2.png)
+
+In our game, we want to have our circle grow over time. To do this, we'll add another chip in parallel to our draw chip, that just increases the radius of the circle. The diagram would look something like this:
+
+![growing circle](images/growingCircle.png)
+
+As you can see, the "Draw Circle" chip now takes the radius of the circle from memory instead of having it hard-coded in. Changing the radius is done on another chip that modifies the radius value in memory. 
+
+To get this to work, we'll create a pin in memory called "radius". First, make sure that you are on the first frame. The easiest way to do this is to press the orange X button to erase any recording. Next, click on the box below "memory" and click "Append".
+
+![add memory](images/addMemory.png)
+
+Type in "radius" for the name, and give 100 for the value.
+
+![memory radius](images/memoryRadius.png)
+
+Now edit the "Draw circle" chip so that the radius is equal to `memory.radius`. You can play around with changing the radius in memory, and see how it draws something different on the screen. 
+
+Once again, once you start modifying the memory, make sure that you do it on the first frame if you want it to be saved with the game!
+
+Now, drop a new emitter on the board, and call it "Increase the radius". Set the calculated value to `memory.radius + 1`, and send the value to `memory.radius`:
+
+![increase radius](images/increaseRadius.png)
+
+When you hit play, you should see your circle growing over time. 
+
+Once the circle gets too big, though, you can't see much anymore. Stop the game and drop a new emitter that decreases the radius (`memory.radius - 1`). If you try to run both at once RedWire will stop and show an error, something like:
+
+```
+FRAME 1:
+  ERROR: patchMemory  Memory patches conflict: [{"path":"/radius","patches":[{"replace":"/radius","value":99,"path":["0"]},{"replace":"/radius","value":101,"path":["1"]}]}]
 ```
 
-Now let's make the HTML dynamic. First, we'll modify `assets/controls.html`:
+This means that two chips were both writing to memory at the same time, and their changes conflicted. You can get around this problem by hitting the "Mute" button on one of the two chips. This temporarily deactivates the chip, which is also useful when you want to better understand what part of your program is causing a problem.
 
-```html
-<h1>Hello <span data-text="data.name">World</span>!</h1>
-```
+But what if we wanted these chips to turn on and off by themselves?
 
-Notice that we added a `span` with a special attribute `data-text`. This signifies that the text in the tag should be replaced with whatever `data.name`is. We then modify the board like so:
+
+## Step 7: Sequences
+
+Let's say we wanted to have the radius increase for a while, and then decrease when it gets to a certain size. You can probably guess that we will use a switch to do it, just like we used the "If" switch to draw text or a circle earlier. 
+
+The switch we'll use this time is called "Do in Sequence". It activates one child at a time, one after the other. It uses an input/output pin to know which child is active at the current frame. 
+
+We're going to setup the board like in the diagram below. You can see that the "Increase radius" chip is at the bottom left, controlled by a "Do While" switch.  
+
+![sequence 1](images/sequence1.png)
+
+At first, we will set the "active child" pin to 0 in memory, so that the first part of the sequence (increasing the radius) is active, and the second part is off. 
+
+![sequence 2](images/sequence2.png)
+
+A "Do While" chip will run its child as long as the condition provided to it is true. In this case, we set the condition to be `size < 200`. Once the radius reaches this size, the "Do While" chip shuts off its child, and sends a `DONE` signal to its parent to inform it that it has completed.
+
+![sequence 3](images/sequence3.png)
+
+Now the second part of the sequence will run, decreasing the radius. This too is controlled by a "Do While" that checks for a minimum size. Once it is reached, it will also signal DONE, and the sequence will repeat.
+
+Getting this working is just a matter of a few drag and drops. First, create the memory pin "activeChild" and set to 0 (make sure you are on the first frame when you manipulate the memory!). Next, drop in the "Do in Sequence" switch and wire it to both read and write to `memory.activeChild`. 
+
+To do that, click on the drop-down box and change it from "custom" to "simple", and then type `memory.activeChild` in the source or destination boxes. In simple mode, the chip will both read and write to the same destination.
+
+![edit sequence](images/editSequence.png)
+
+Finally, setup the two "Do While" chips with the conditions `memory.radius < 200` (for growing) and `memory.radius > 10` (for shrinking). The result should look something like this:
+
+![sequence board](images/sequenceBoard.png)
+
+Try it out, and you should see your circle increasing, then decreasing, and increasing again. 
+
+The principle applies to any kind of sequence you can think of. For example, first showing a title screen before playing the game, moving from one level to another, etc.
+
+Now we know how to run one chip after another. But what about running the same chip multiple times in a frame?
+
+
+## Step 8: Splitting it up
+
+Let's say we want to draw a bunch of these animated circles. Every time we click, we want another circle to appear at that place. From what we've seen so far, we know that we could write a chip that uses a JavaScript loop to draw a bunch of shapes. But there's a better way: Splitters.
+
+_Spitters_ are chips that have children, a bit like switches. But instead of picking which of their children are active on a frame, they run all of their children multiple times, one for each piece of data in a collection. This is like a `for-each` loop in imperative programming languages, or a `map` operation in functional ones.
+
+First, let's record the clicks. Create a memory pin called `clicks` and make sure that it is an array (once again, make sure you're on the first frame to do this). 
+
+![sequence board](images/memoryClicks.png)
+
+Then, place an "If" switch that checks for the condition `io.mouse.justDown`. The difference between "down" and "justDown" is that "justDown" is only true on the first frame with the mouse button down (there's also "justUp" to find when the player releases the button).
+
+Underneath the "If", put an emitter that writes to `memory.clicks`. Since we don't want to overwrite the previous values written in the array, you can use the function `RW.appendToArray(array, value)` that returns a new array with the value added to it. In our case, the complete expression is thus `RW.appendToArray(memory.clicks, io.mouse.position)`.
+
+![sequence board](images/addClick.png)
+
+Now onto the splitter part. We want to set it up so that the splitter loops over all the clicks in the array `memory.clicks`, and calls our "Draw Circle" emitter for each one. If you diagram it, it looks like this:
+
+![sequence board](images/splitter1.png)
+
+Now we'll examine the execution step by step. Imagine that there are 3 positions in the `memory.clicks` array. The splitter will first run "Draw Circle" with the first position, and "Draw Circle" will generate a corresponding circle shape.
+
+![sequence board](images/splitter2.png)
+
+Then, the splitter will run "Draw Circle" with a second position, generating a second shape.
+
+![sequence board](images/splitter3.png)
+
+And finally the 3rd position and the 3rd shape.
+
+![sequence board](images/splitter4.png)
+
+We're already storing the click positions in memory, but now we need to setup the splitter. First, drag a splitter from the "Basic" tab of the toolbox over to the board. Edit it, and give it a name like "For each click position". Have it split the array `memory.clicks`, and bind each click value to `click`. Children of the splitter will have access to this binding.
+
+![sequence board](images/splitterDialog.png)
+
+Now, move "Draw Circle" under the splitter. Edit "Draw Circle" to use `bindings.click` instead of `io.mouse.position`. The code for "Draw Circle" now looks like:
 
 ```javascript
-{
-  "processor": "doInParallel",
-  "children": [ 
-    {
-      "emmitter": { 
-        "ios.html.emmitter.controls": "{ asset: 'controls', values: { name: 'Hector' } }"
-      }
-    }
-  ]
-}
+transformers.drawShape({ 
+    type: "circle", 
+    fillStyle: "blue", 
+    position: bindings.click, 
+    radius: memory.radius,
+    layer: "fg"
+})
 ```
 
-Under `values`, we put all the data that is sent to the HTML template. We can also get information back from the template using forms. Change the HTML to the following:
+Finally, you can remove the "If" switch that doesn't serve a purpose anymore, or reverse the condition so that it says "Click somewhere" only when the mouse is up. The board will look like this:
 
-```html
-<div>
-    <h1>Hello <span data-text="data.name">World</span>!</h1>
-    How do you feel today? 
-    <input data-value="data.feeling"></input>
-</div>
-```
+![sequence board](images/splitterBoard.png)
 
-Since we changed the HTML, let's update the CSS too:
+By now, we've taken a tour of most of the RedWire functionality. Only one building block remains: transformers.
 
-```css
-#gameContent div {
-    position: absolute;
-    top: 25px;
-    left: 30px;
-}
-```
 
-And the memory:
+## Step 9: Transform and roll out! 
+
+_Transformers_ are basically just JavaScript functions, but they have a special role within RedWire. They must be "pure", meaning that they cannot modify their arguments. Instead they can only return new information. Transformers can call other transformers, but can't access IO or memory buffers directly. Instead, you can call them from chips like emitters and switches.
+
+Generally, transformers are useful to avoid typing long blocks of code in an emitter, and to centralize code that you use multiple times. In fact, we've been using a transformer from the very beginning of this tutorial: `transformers.drawShape()`. 
+
+Let's create our own transformer to see how it's done. In the toolbox, open the "Transformers" tab and hit the plus button at the bottom. Give the transformer the name "drawBg" (because we'll be calling it from JavaScript, it's more practical to use names without spaces). Copy the following code in the big box:
 
 ```javascript
-{
-    "form": {
-        "name": "Hector",
-        "feeling": ""
-    }
-}
+return transformers.drawShape({ 
+    type: "image", 
+    asset: asset,
+    position: [0, 0],
+    scale: 0.5,
+    layer: "bg"
+});
 ```
 
-With this setup, we can use a processor called `doInParallel`. It synchronizes memory values with those provided by the template. 
+This is pretty much the same code as we used to draw the background in the emitter, except for two differences: 
+
+1. We added a `return` to the beginning, since JavaScript functions don't do this automatically. 
+2. We don't just draw the "amaze" image every time. Instead, we want the transformer to take the name of the asset as an argument.
+
+Now add the argument by pressing the plus button under "Arguments", and give it the name "asset". It should look like so:
+
+![transformer](images/transformer.png)
+
+Press "Done". Now edit the "Draw background" emitter and replace the block of code with the short and sweet `transformers.drawBg("amaze")`. When you hit "Done" again, you should see exactly the same result. How boring is that?
+
+Allright, let's see why that's cool. Add the second wallpaper image as an asset, calling it "amazeNight". 
+
+![amaze night](images/amazeNightAssets.png)
+
+Then change the "Draw background" emitter so that is changes the background depending on the current radius. You can use this code: 
 
 ```javascript
-{
-  "processor": "doInParallel",
-  "children": [ 
-    {
-      "processor": "updateHtmlTemplate",
-      "params": {
-        "in": {
-          "htmlIo": "ios.html",
-          "memoryValues": "memory.form",
-          "assetName": "'controls'",
-          "templateName": "'controls'"
-        },
-        "out": {
-          "ios.html": "params.htmlIo",
-          "memory.form": "params.memoryValues"
-        }
-      }
-    }
-  ]
-}
+memory.radius > 100 && transformers.drawBg("amaze") || transformers.drawBg("amazeNight")
 ```
 
-When you run this code and enter something into the text box, you'll see the memory update with the same value.
+When you hit play, you'll see that the background will change as the circles grow and shrink.
 
-Finally, you can use HTML buttons as well. For example, the following button will set the `done` value to `true` when the button is pressed:
 
-```html
-<button data-on-click="data.done">Done</button>
-```
+## Step 10: Share!
 
-RedWire uses the excellent library [Rivets.JS](http://www.rivetsjs.com/) for the HTML templating. For more information, check out the [their documentation](http://www.rivetsjs.com/docs/). 
+Save one last time, and then hit the "share" button on the upper-right: ![share](images/share.png). You'll leave editing mode, and come to a page where you can play the game. You can share this link to show people what you created. 
 
-## Extending 
+You can also embed the finished game on another website within an iframe. Just change the end of the URL from "play" to "embed", like in this [JSFiddle](http://jsfiddle.net/kM4R5/).
 
-RedWire can be extended by writing your own processors and transformers. If need be, you can also write your own input and output ios. 
 
-### Writing transformers
+## Where to go from here?
 
-To write new transformers, open up `site/helloworld/transformers.js`. You'll see that transformers are written as simple JavaScript functions. Let's create a new transformer that returns the number pi to a given number of digits. Add a function to the end of `transformers.js` that looks like this:
+The best way to learn about making games on RedWire is by editing games on the site. You can go on http://redwire.io and pick some games to edit, like Asteroids, Pong, or the SpaceShooter. 
 
-```javascript
-  givePiDigits: function(digitCount) {
-    return Math.PI.toFixed(digitCount);
-  },
-```
+For more information on input/output, including drawing, HTML, charts, mouse and keyboard, check out our [IO Buffer Interface](IO-Interface). For a more theoretical brief, look at our [Manifesto](RedWire-Manifesto).
 
-Next, we'll add a variable to the memory that we can modify:
-
-```javascript
-{
-  "pi": 0
-}
-```
-
-And finally we'll wire it up into the main board:
-
-```javascript
-{
-  "emmitter": {
-    "memory.pi": "transformers.givePiDigits(3)"
-  }
-}
-```
-
-You can see that using a transformer in the main board is as simple as calling it as a "normal" function, as part of the `transformers` object. If you reload the browser you'll see `3.142` written to the memory.
-
-From a transformer, you can call other transformers, using the variable `this.transformers`. You can also call the log function using `this.log`. For example:
-
-```javascript
-  givePiDigits: function(digitCount) {
-    this.log(GE.logLevels.INFO, "Looking for pi...");
-    return Math.PI.toFixed(digitCount);
-  },
-```
-
-### Writing processors
-
-There are two types of processors, those that have children and those who do not. Processors with children can control which of their children are active at a particulier time, whereas processors without children are simply executed once. Let's write one of each. 
-
-First, load up `site/helloworld/processors.js`. Notice that it is a JavaScript file rather than a JSON file as you have seen up to now. That is because it contains JavaScript functions. Add this following just after the last processor in the list, `updateHtmlTemplate`:
-
-```javascript
-  sayHi: {
-    paramDefs: { },
-    update: function() { 
-      this.log(GE.logLevels.INFO, "Hi there!");
-    }
-```
-
-
-What we have done is create a processor with no pins which logs messages at every frame (the possible log levels are "ERROR", "WARN", "INFO" and "LOG"). You can see that the `update` function didn't take any arguments, but we can use `this` to access special properties such as `log`. 
-
-In order to use this processor, we need to put it in the main board. Let's do that by replacing `mainBoard.json` with the following:
-
-```javascript
-{
-  "processor": "sayHi"
-}
-```
-
-You should see "Hi there!" written out to the console. If you hit play, the message will be repeated continously. Now let's say we want it to say our name. In order to get this information, we'll get it sent to us from the memory. Change the processor in `processors.js` to the following:
-
-```javascript
-  sayHi: {
-    paramDefs: {
-      "name": { direction: "in" }
-    },
-    update: function() { 
-      this.log(GE.logLevels.INFO, "Hi there", this.params.name);
-    }
-  },
-```
-
-We added something to the section `paramDefs`, an object that lists the pins our processor takes. For each, we can give an direction: either "in", "out", or "inout". Pins labeled `in` are sent to the processor, but any modifications the processor makes to the pin are ignored.   
-
-If you reload the browser at this point, you'll see an error message like `Error executing code: Error: Missing input pin value for processor: sayHi`. This is because we need to provide a value for the pin. One way to do that is to give a default value. Change our processor to the following:
-
-```javascript
-  sayHi: {
-    paramDefs: {
-      "name": { direction: "in", "default": "'Jonny Jon'" }
-    },
-    update: function() { 
-      this.log(GE.logLevels.INFO, "Hi there", this.params.name);
-    }
-  },
-```
-
-Notice the extra quotes around `Jonny Jon`. This is necessary to define it as a string, rather than a number, an array, or some other kind of value.
-
-We can also wire up the pin to a value in the memory. First, let's change `memory.json` to the following:
-
-```javascript
-{
-  "name": "Billy Bob"
-}
-```
-
-and now we'll change `mainBoard.json`:
-
-```javascript
-{
-  "processor": "sayHi",
-  "params": {
-    "in": {
-      "name": "memory.name"
-     }
-  }
-}
-```
-
-If you reload the browser, you'll see "Hello Billy Bob". Of course, we didn't have to wire up the pin directly to the memory. Instead we could have used a constant value, or a function that modifies a value from the memory (such as putting it in uppercase). That's what makes this framework so flexible.
-
-Now let's say we want to number these messages. If you are used to writing JavaScript, you would expect at this point to create a local variable that contains a counter. Because processors cannot contain their own state, we will need that counter stored in the memory, and passed to us via the memory. 
-
-Let's change out processor definition in `processors.js`:
-
-```javascript
-  sayHi: {
-    paramDefs: {
-      "counter": { direction: "inout" }
-    },
-    update: function() { 
-      this.log(GE.logLevels.INFO, "Hi there #", this.params.counter);
-      this.params.counter++;
-    }
-  },
-```
-
-The `counter` pin is "inout", rather than just in, because we want the processor to be able to modify it. This means that we need to wire both the `in` and `out` sections of processor in the main board. But first we need to modify the memory:
-
-```javascript
-{
-  "counter": 0
-}
-```
-
-and the main board:
-
-```javascript
-{
-  "processor": "sayHi",
-  "params": {
-    "in": {
-      "counter": "memory.counter"
-    },
-    "out": {
-      "memory.counter": "params.counter"
-    }
-  }
-}
-```
-
-Since `counter` is an "inout" pin, we wired it to the the counter in the `out` section of the processor. The `params` argument provides the values of all the "out" and "inout" pins provided to the processor.
-
-When you hit play, you should see the incrementing counter numbers both in the log messages and in the the memory itself.
-
-Let's say that we only want this processor to execute every 5 frames. There are several ways to do it: 
-
-* Modify the processor to only output every 5 times.
-* Use an `if` processor as a parent, and set it's condition to `memory.counter % 5 > 0`.
-* Write a custom processor to act as a parent.
-
-Of these, the second solution is both the quickest, most readable, and the most generic approach. However, in this tutorial we'll take the 3rd solution, writing a custom processor, in order to illustrate how to do it.
-
-First, let's modify `processors.js` so that our `sayHi` processor takes a name. We'll also add a new processor `doOnceInAWhile`: 
-
-```javascript
-  sayHi: {
-    paramDefs: {
-      "name": { direction: "in" }
-    },
-    update: function() { 
-      this.log(GE.logLevels.INFO, "Hi there", this.params.name);
-    }
-  },
-
-  doOnceInAWhile: {
-    paramDefs: {
-      "counter": { direction: "inout" }
-    },
-    listActiveChildren: function() { 
-      if(this.params.counter % 5 > 0) return [];
-      else return this.children;
-    },
-    handleSignals: function() { 
-      this.params.counter++;
-    }
-  },
-```
-
-Since `doOnceInAWhile` is a processor with children, it has a different structure. Rather than an `update()` function, it has two other functions: `listActiveChildren()` is called first, to determine which processors will need to be run during this frame. The function should return an array of child names. By default, children are simply named by their place in the array, such as 0, 1, 2, etc. It is also possible to give them custom names by adding a `name` property in their JSON description.
-
-In any case, when `listActiveChildren()` is called, `this.children` contains the array of names for its children. So in our case, we want to return `this.children` when we want our child chips to be run (we don't care how many children we have), and an empty array (`[]`) when we don't want any of them to be run.
-
-The second function that our new processor takes is `handleSignals()`. This function is called _after_ all children chips have been run. It can be used to modify the memory, and also to take into account any signals sent up by the child processor. In this case, our processor doesn't send any signals, so we'll just increment the counter.
-
-Now we'll modify the main board so that `sayHi` is a child of `doOnceInAWhile`:
-
-```javascript
-{
-  "processor": "doOnceInAWhile",
-  "params": {
-    "in": {
-      "counter": "memory.counter"
-    },
-    "out": {
-      "memory.counter": "params.counter"
-    }
-  },
-  "children": [ 
-    {
-      "processor": "sayHi",
-      "params": {
-        "in": {
-          "name": "'Missy'"
-        }
-      }
-    } 
-  ]
-}
-```
-
-Here, we added a "out" pin that updates memory.counter. Within this expression, `params` refers to the "out" pin, as modified by the processor `doOnceInAWhile`.
-
-When you reload the browser and run this code, you should see the memory updating continously, and the `Hello Missy` message being logged every 5 frames.
-
-Now let's imagine that `sayHi` wants to communicate that it has finished and should be called any more. To do this, we can have it send a _signal_ to its parent. Any value can be sent as a signal, but by default we use the signal `GE.signals.DONE` to indicate that a processor has finished. Sending a signal is as easy as returning a value from the `update()` function. Let's modify `processors.js`:
-
-```javascript
-  sayHi: {
-    paramDefs: {
-      "name": { direction: "in" }
-    },
-    update: function() { 
-      this.log(GE.logLevels.INFO, "Hi there", this.params.name);
-      return GE.signals.DONE;
-    }
-  },
-
-  doOnceInAWhile: {
-    paramDefs: {
-      "counter": { direction: "inout" },
-      "continue": { direction: "inout" }
-    },
-    listActiveChildren: function() { 
-      if(!this.params.continue) return [];
-      else if(this.params.counter % 5 > 0) return [];
-      else return this.children;
-    },
-    handleSignals: function() { 
-      if(this.params.counter < 60) {
-        this.params.counter++;
-      } 
-      else {
-        this.params.continue = false;
-        return GE.signals.DONE;
-      }
-
-    }
-  },
-```
-
-You can see that for `sayHi` we have it return the DONE signal at each frame when `update()` is called. We also changed `doOnceInAWhile` to add an extra pin called `continue`. In the `listActiveChildren()` function we check if the `continue` pin is false, in which case we always deactivate the children. Finally, the `handleSignals()` function sets the `continue` pin to false when the counter reaches a certain value. It also returns the DONE signal itself in this case.
-
-If you run this code, you'll see log messages every 5 frames, but only until the counter reaches 60, at which point it will stop.
-
-### Writing ios
-
-All input and output (such as graphics, sound, and network requests) go through "ios". These ios have a special role within the framework, because they operate before and after the game code runs on each frame. Ios must keep track of the state of the system and synchronize this state with the game code. Because of this, ios must be crafted in a particular way, and are packaged directly with the game engine rather than with a particular game.
-
-To write your own ios, check out the [Ios Interface documentation](Ios-Interface) and the `src/ios.coffee` file in the repository.
-
-## More information
-
-For more information on input/output, including drawing, HTML, charts, mouse and keyboard, check out our [Ios Interface](Ios-Interface). For a more theoretical brief, look at our [Manifesto](RedWire-Manifesto).
-
+Finally, you can find our blog on http://redwireio.tumblr.com or follow us [@RedWireIO](http://twitter.com/redwireio).
+ 
+Good luck and good remixing!
