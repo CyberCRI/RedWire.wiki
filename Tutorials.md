@@ -175,7 +175,7 @@ Let's imagine that we have a chip called "Move" that has two pins: speed and pos
 
 Because the chip is hooked up to the position pin in memory, 60 will be written in the position pin in memory. So at the next frame, the move chip will have 60 in the input pin, and so it will calculate 70. 
 
-![memory second frame](images/memory1.png)
+![memory second frame](images/memory2.png)
 
 In our example, we want to have our circle grow over time. To do this, we'll add another chip in parallel to our draw chip. It will look something like this:
 
