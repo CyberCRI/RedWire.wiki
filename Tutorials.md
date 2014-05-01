@@ -9,15 +9,19 @@ If you know some JavaScript that will help, but it's not absolutely necessary.
 
 ## Step 1: Load RedWire
 
-First off, RedWire is tested on [Google Chrome](https://www.google.com/chrome) and [Mozilla Firefox](http://www.mozilla.org/firefox). It may work well in other browsers, but for best results we recommend you use one of these two browsers.
+First off, RedWire is tested on [Google Chrome](https://www.google.com/chrome) and [Mozilla Firefox](http://www.mozilla.org/firefox). It may work fine in other browsers, but for best results we recommend you use one of these two.
 
 In another browser window, goto http://redwire.io. You'll see a list of games displayed there. Look for one called "Blank" by "micouz", and click the "remix" link. That will take you to a window where you can see the entire interface. 
+
+![interface](images/blank.png)
+
+Since this game is completely blank, it's a bit hard to see what each panel represents. In the picture below, they are all labeled.
 
 ![interface](images/interface.jpg)
 
 At this point, you need to login. Hit the "Login" button in the upper-right, and then click "Register". Type in a username, email, and password and press "OK". 
 
-Now the "Fork" button will become available. Press it and you will see that the top now says "Blank (version 1) by <username>".
+Now the "Fork" button will become available. Press it and you will see that the top now says "Blank (version 1) by [username]".
 
 While we're at it, let's make this game our by changing it's name. Click on the name "Blank" and type in something else, like "Super Circle Game", and click the checkbox. Now go ahead and save it by pressing the "Save" button on the upper-right. You'll see that we're now on version 2. 
 
@@ -48,7 +52,7 @@ transformers.drawShape({
 })
 ``` 
 
-The box should like the picture below:
+The window should like the picture below:
 
 ![emitter dialog](images/emitterDialog.png)
 
@@ -62,7 +66,7 @@ Once you hit the checkbox, you should see a blue circle drawn in the middle.
 
 Let's go back and look at the code that we wrote there. What we wrote there says to draw a shape of type "circle", filled in with blue, at the position [150, 200] in X, Y coordinates, with a radius of 100 and the layer "fg". 
 
-You can play around with the different values for the position, radius and fill style (pretty much any CSS colors should do), and when you should save again. Next, let's make this interactive!
+You can play around with the different values for the position, radius and fill style (pretty much all [CSS colors](https://developer.mozilla.org/docs/CSS/color) should do), and when you should save again. Next, let's make this interactive!
 
 
 ## Step 3: Follow the mouse
@@ -87,9 +91,11 @@ In order to see what this does, hit the blue "play" button in the upper left of 
 
 You can keep the game playing as you edit the code, to change the color of the circle, for example. But an even more powerful approach is to record the game and then play it back again. To do this, stop the game and then hit the red "record" button that's right next to the play button. Now when you hit play again, RedWire is recording all the input that the player is giving. When you hit stop, the scroll bar will fill up with all the recorded frames. 
 
+![recording](images/recording.png)
+
 You can go back and see what happened by pulling the scroll bar, or by using the buttons to the right of the scroll bar. There's even a play back button ![play back button](images/playBackButton.png) that plays it back for you.
 
-What's powerful about the recording feature is that when you change the code, RedWire will _recalculate_ based on the the recorded input. To try this out, changed the color or the size of the circle being drawn. When you play back again, you will see that the new shape follows the same path that you took before. This feature saves you time when you need to see "what would have happened" given different code. 
+What's powerful about the recording feature is that when you change the code, RedWire will _recalculate_ based on the the recorded input. To try this out, changed the color or the size of the circle being drawn. When you play back again, you will see that the new shape follows the same path that you took before. This feature saves you time when you need to see "what would have happened" with your new code. 
 
 Recording is great, but it does take RedWire longer to recalculate after each change. So press the orange "X" button to erase the recording when you're done.
 
@@ -136,9 +142,9 @@ This circle is beautiful, of course. But let's use some professional artwork for
 
 ### Step 5: Images
 
-Let's use a background image. For example, grab the wallpapers from the awesome [A MAZE game festival](http://amaze-berlin.de/2014/do-you-wallpapers) and download them to your computer. Then you can drag them onto the grey box in the assets panel.
+Why not a background image? Grab the wallpapers from the awesome [A MAZE game festival](http://amaze-berlin.de/2014/do-you-wallpapers) and download them to your computer. Then you can drag them onto the grey box in the assets panel.
 
-By default the asset has the filename, but you can click on the name to edit it. In this case, let's change the name to "amaze".
+Each asset has a name. By default the name is equal to the filename used to import it, but you can click on the name to change it. In this case, let's change the name to "amaze".
 
 ![assets](images/assets.png)
 
@@ -156,7 +162,7 @@ transformers.drawShape({
 
 You can see from the code that it draws an image, with the upper-left at [0, 0] and scaled to half size because the picture is about twice as large as the canvas size (which is 960x540). 
 
-If all goes well, you now see the image, but the circle has disparaged. That's because the "bg" layer that you just created is in front of the "fg" layer used for the circle. You can drag on the layers to change the order.
+If all goes well, you now see the image, but the circle has disappeared. That's because the "bg" layer that you just created is in front of the "fg" layer used for the circle. You can drag on the layers to change the order.
 
 You can do a lot more stuff with the IO buffer, including handling the keyboard, changing the mouse cursor, displaying HTML and getting values back from forms, adding fonts, measuring time, and sending HTTP requests. For more information on the possibilities of IO, check out the [IO Buffer Interface](IO-Interface) wiki page.
 
@@ -167,9 +173,9 @@ Let's put IO aside to talk about another kind of buffer: memory.
 
 Let's say that we want to have a shape move on its own, instead of following the mouse. To do this, we need to remember what the current position of a shape is, and then modify this position at each frame. But by design, chips can't keep any state on their own. Instead, they use another kind of buffer, the memory buffer.
 
-Like the IO buffer, the memory buffer has input and output pins. But the buffer can take values from chips and remember them, so that the output pin will keep the same value until it is changed by writing to the input pin. 
+Like the IO buffer, the memory buffer has input and output pins. But instead of generating output like the IO buffer does, the memory buffer only outputs the values that are currently in memory. You can give it values at the start, and it will keep these until they are overwritten by other chips. 
 
-Let's imagine that we have a chip called "Move" that has two pins: speed and position. At each frame, it adds the speed to the position and outputs the new position. You could hook it up to memory, like in the diagram below. On the first frame, speed is 10 in memory, and the position is 50. Because of this, the chip will spit out 60 at the new position.
+Here's an example: Let's imagine that we have a chip called "Move" that has two pins: speed and position. At each frame, it adds the speed to the position and outputs the new position. You could hook it up to memory, like in the diagram below. On the first frame, speed is 10 in memory, and the position is 50. Because of this, the chip will spit out 60 at the new position.
 
 ![memory first frame](images/memory1.png)
 
@@ -177,9 +183,11 @@ Because the chip is hooked up to the position pin in memory, 60 will be written 
 
 ![memory second frame](images/memory2.png)
 
-In our example, we want to have our circle grow over time. To do this, we'll add another chip in parallel to our draw chip. It will look something like this:
+In our game, we want to have our circle grow over time. To do this, we'll add another chip in parallel to our draw chip, that just increases the radius of the circle. The diagram would look something like this:
 
 ![growing circle](images/growingCircle.png)
+
+As you can see, the "Draw Circle" chip now takes the radius of the circle from memory instead of having it hard-coded in. Changing the radius is done on another chip that modifies the radius value in memory. 
 
 To get this to work, we'll create a pin in memory called "radius". First, make sure that you are on the first frame. The easiest way to do this is to press the orange X button to erase any recording. Next, click on the box below "memory" and click "Append".
 
@@ -215,7 +223,7 @@ But what if we wanted these chips to turn on and off by themselves?
 
 Let's say we wanted to have the radius increase for a while, and then decrease when it gets to a certain size. You can probably guess that we will use a switch to do it, just like we used the "If" switch to draw text or a circle earlier. 
 
-The switch we'll use this time is "Do in Sequence". It activates one child at a time, one after the other. It uses an input/output pin to know which child is active at the current frame. 
+The switch we'll use this time is called "Do in Sequence". It activates one child at a time, one after the other. It uses an input/output pin to know which child is active at the current frame. 
 
 We're going to setup the board like in the diagram below. You can see that the "Increase radius" chip is at the bottom left, controlled by a "Do While" switch.  
 
@@ -231,7 +239,9 @@ A "Do While" chip will run its child as long as the condition provided to it is 
 
 Now the second part of the sequence will run, decreasing the radius. This too is controlled by a "Do While" that checks for a minimum size. Once it is reached, it will also signal DONE, and the sequence will repeat.
 
-Getting this working is just a matter of a few drag and drops. First, create the memory pin "activeChild" and set to 0 (make sure you are on the first frame when you manipulate the memory!). Next, drop in the "Do in Sequence" switch and wire it to both read and write to `memory.activeChild`.  
+Getting this working is just a matter of a few drag and drops. First, create the memory pin "activeChild" and set to 0 (make sure you are on the first frame when you manipulate the memory!). Next, drop in the "Do in Sequence" switch and wire it to both read and write to `memory.activeChild`. 
+
+To do that, click on the drop-down box and change it from "custom" to "simple", and then type `memory.activeChild` in the source or destination boxes. In simple mode, the chip will both read and write to the same destination.
 
 ![edit sequence](images/editSequence.png)
 
@@ -298,14 +308,14 @@ Finally, you can remove the "If" switch that doesn't serve a purpose anymore, or
 
 ![sequence board](images/splitterBoard.png)
 
-Now we've taken a tour of most of the RedWire functionality. Only one building block remains: transformers.
+By now, we've taken a tour of most of the RedWire functionality. Only one building block remains: transformers.
 
 
 ## Step 9: Transform and roll out! 
 
-_Transformers_ are basically JavaScript functions, but they have a special role within RedWire. They are constrained to be "pure", meaning that they cannot modify their arguments. This way, they can only return new information, not modify information they are passed. 
+_Transformers_ are basically just JavaScript functions, but they have a special role within RedWire. They must be "pure", meaning that they cannot modify their arguments. Instead they can only return new information. Transformers can call other transformers, but can't access IO or memory buffers directly. Instead, you can call them from chips like emitters and switches.
 
-Transformers can call other transformers, but can't access IO or memory buffers directly. Instead, you can call them from chips like emitters and switches. Generally, transformers are useful to avoid typing long blocks of code in an emitter, and to centralize code that you use multiple times. In fact, we've been using a transformer from the very beginning of this tutorial `transformers.drawShape()`. 
+Generally, transformers are useful to avoid typing long blocks of code in an emitter, and to centralize code that you use multiple times. In fact, we've been using a transformer from the very beginning of this tutorial: `transformers.drawShape()`. 
 
 Let's create our own transformer to see how it's done. In the toolbox, open the "Transformers" tab and hit the plus button at the bottom. Give the transformer the name "drawBg" (because we'll be calling it from JavaScript, it's more practical to use names without spaces). Copy the following code in the big box:
 
@@ -321,8 +331,8 @@ return transformers.drawShape({
 
 This is pretty much the same code as we used to draw the background in the emitter, except for two differences: 
 
-1) We added a `return` to the beginning, since JavaScript functions don't do this automatically. 
-2) We don't just draw the "amaze" image every time. Instead, we want the transformer to take the name of the asset as an argument.
+1. We added a `return` to the beginning, since JavaScript functions don't do this automatically. 
+2. We don't just draw the "amaze" image every time. Instead, we want the transformer to take the name of the asset as an argument.
 
 Now add the argument by pressing the plus button under "Arguments", and give it the name "asset". It should look like so:
 
@@ -352,7 +362,7 @@ You can also embed the finished game on another website within an iframe. Just c
 
 ## Where to go from here?
 
-The best way to learn about making games on RedWire is by editing ones that are already on. You can go on http://redwire.io and pick some games to edit, like Asteroids, Pong, or a SpaceShooter. 
+The best way to learn about making games on RedWire is by editing games on the site. You can go on http://redwire.io and pick some games to edit, like Asteroids, Pong, or the SpaceShooter. 
 
 For more information on input/output, including drawing, HTML, charts, mouse and keyboard, check out our [IO Buffer Interface](IO-Interface). For a more theoretical brief, look at our [Manifesto](RedWire-Manifesto).
 
