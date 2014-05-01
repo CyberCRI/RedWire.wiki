@@ -248,7 +248,55 @@ Now we know how to run one chip after another. But what about running the same c
 
 ## Step 8: Splitting it up
 
+Let's say we want to draw a bunch of these animated circles. Every time we click, we want another circle to appear at that place. From what we've seen so far, we know that we could write a chip that uses a JavaScript loop to draw a bunch of shapes. But there's a better way: Splitters.
 
+_Spitters_ are chips that have children, a bit like switches. But instead of picking which of their children are active on a frame, they run all of their children multiple times, one for each piece of data in a collection. This is like a `for-each` loop in imperative programming languages, or a `map` operation in functional ones.
+
+First, let's record the clicks. Create a memory pin called `clicks` and make sure that it is an array (once again, make sure you're on the first frame to do this). 
+
+![sequence board](images/memoryClicks.png)
+
+Then, place an "If" switch that checks for the condition `io.mouse.justDown`. The difference between "down" and "justDown" is that "justDown" is only true on the first frame with the mouse button down (there's also "justUp" to find when the player releases the button).
+
+Underneath the "If", put an emitter that writes to `memory.clicks`. Since we don't want to overwrite the previous values written in the array, you can use the function `RW.appendToArray(array, value)` that returns a new array with the value added to it. In our case, the complete expression is thus `RW.appendToArray(memory.clicks, io.mouse.position)`.
+
+![sequence board](images/addClick.png)
+
+Now onto the splitter part. We want to set it up so that the splitter loops over all the clicks in the array `memory.clicks`, and calls our "Draw Circle" emitter for each one. If you diagram it, it looks like this:
+
+![sequence board](images/splitter1.png)
+
+Now we'll examine the execution step by step. Imagine that there are 3 positions in the `memory.clicks` array. The splitter will first run "Draw Circle" with the first position, and "Draw Circle" will generate a corresponding circle shape.
+
+![sequence board](images/splitter2.png)
+
+Then, the splitter will run "Draw Circle" with a second position, generating a second shape.
+
+![sequence board](images/splitter3.png)
+
+And finally the 3rd position and the 3rd shape.
+
+![sequence board](images/splitter4.png)
+
+We're already storing the click positions in memory, but now we need to setup the splitter. First, drag a splitter from the "Basic" tab of the toolbox over to the board. Edit it, and give it a name like "For each click position". Have it split the array `memory.clicks`, and bind each click value to `click`. Children of the splitter will have access to this binding.
+
+![sequence board](images/splitterDialog.png)
+
+Now, move "Draw Circle" under the splitter. Edit "Draw Circle" to use `bindings.click` instead of `io.mouse.position`. The code for "Draw Circle" now looks like:
+
+```javascript
+transformers.drawShape({ 
+    type: 'circle', 
+    fillStyle: 'blue', 
+    position: bindings.click, 
+    radius: memory.radius,
+    layer: "fg"
+})
+```
+
+Finally, you can remove the "If" switch that doesn't serve a purpose anymore, or reverse the condition so that it says "Click somewhere" only when the mouse is up. The board will look like this:
+
+![sequence board](images/splitterBoard.png)
 
 
 ## Where to go from here?
