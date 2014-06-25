@@ -1,9 +1,8 @@
-Welcome to the RedWire wiki!
+Welcome to the RedWire >iki!
 
 If you are designing games, start with the [Tutorials](wiki/Tutorials).
 
-Feel free to check these out:
-
+If you want to contribute to RedWire, check these out:
 - [Getting Started](https://github.com/CyberCRI/RedWire/wiki/Getting-Started) Page
 - Our [Manifesto](https://github.com/CyberCRI/RedWire/wiki/RedWire-Manifesto)
 - [Io Interface](https://github.com/CyberCRI/RedWire/wiki/Io-Interface)
@@ -13,4 +12,3 @@ Feel free to check these out:
 - [Code Review](https://github.com/CyberCRI/RedWire/wiki/Code-review)
 - [Regression Tests](https://github.com/CyberCRI/RedWire/wiki/Regression-Tests)
 - [Deployment](https://github.com/CyberCRI/RedWire/wiki/Deployment)
-- [Hot Topics](https://github.com/CyberCRI/RedWire/wiki/Hot-Topics)
