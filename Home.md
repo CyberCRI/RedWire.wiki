@@ -1,6 +1,6 @@
 Welcome to the RedWire >iki!
 
-If you are designing games, start with the [Tutorials](wiki/Tutorials).
+If you are designing games, start with the [Tutorials](wiki/Tutorials). And then see what other [Open Game Resources](wiki/Open-Game-Resources).
 
 If you want to contribute to RedWire, check these out:
 - [Getting Started](https://github.com/CyberCRI/RedWire/wiki/Getting-Started) Page
