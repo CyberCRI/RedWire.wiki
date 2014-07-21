@@ -78,12 +78,12 @@ We can't get very far with a circle that doesn't move. In in order to do that, w
 All we need to do it edit the chip, and change that static position `[150, 200]` to `io.mouse.position`. In the end, your code should look like this:
 
 ```javascript
-transformers.drawShape({ 
+[{ 
     type: "circle", 
     fillStyle: "blue", 
     position: [150, 200], 
     radius: 100
-})
+}]
 ```
 
 In order to see what this does, hit the blue "play" button in the upper left of the screen. As you move the mouse around the game screen, the circle should follow you. 
@@ -292,12 +292,12 @@ We're already storing the click positions in memory, but now we need to setup th
 Now, move "Draw Circle" under the splitter. Edit "Draw Circle" to use `bindings.click` instead of `io.mouse.position`. The code for "Draw Circle" now looks like:
 
 ```javascript
-transformers.drawShape({ 
+[{ 
     type: "circle", 
     fillStyle: "blue", 
     position: bindings.click, 
     radius: memory.radius
-})
+}]
 ```
 
 Finally, you can remove the "If" switch that doesn't serve a purpose anymore, or reverse the condition so that it says "Click somewhere" only when the mouse is up. The board will look like this:
