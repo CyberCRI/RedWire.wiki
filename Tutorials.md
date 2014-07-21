@@ -366,9 +366,7 @@ When you do this, you'll see that the board, memory, and layers panels will lose
 
 Let's create a new canvas layer, called "fg". Since this is a new circuit, the name won't conflict with the existing one.
 
-Creating the star shape itself requires a bit of geometry, but we'll steal an algorithm from off the internet - [thanks, Larry Spencer](http://www.fascinatedwithsoftware.com/blog/post/2012/11/03/How-to-Draw-a-Star-with-HTML5.aspx)!
-
-Create a transformer called "makeStarPoints" and give it 4 arguments (nPoints, innerRadius, outerRadius).  Then give it the following body: 
+Creating the star shape itself requires a bit of geometry, but we'll steal an algorithm from off the internet - [thanks, Larry Spencer](http://www.fascinatedwithsoftware.com/blog/post/2012/11/03/How-to-Draw-a-Star-with-HTML5.aspx)! Create a transformer called "makeStarPoints" and give it 3 arguments: nPoints, innerRadius, and outerRadius. Then give it the following body: 
 
 ```javascript
 var points = [];
