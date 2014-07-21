@@ -348,7 +348,103 @@ memory.radius > 100 && transformers.drawBg("amaze") || transformers.drawBg("amaz
 When you hit play, you'll see that the background will change as the circles grow and shrink.
 
 
-## Step 10: Share!
+## Step 10: Circuits
+
+You may have noticed that the top accordion in the toolbox panel mentions "circuits". Circuits are a way to package up game behavior in a block that's more easily reusable. A circuit has its own memory, and its own access to IO. A circuit can be embedded into another circuit just like any other chip, and it can have its own pins to communicate with the containing circuit.
+
+So far, our game only has the "main" circuit. Let's create a new one by pressing the plus button in the Circuits box. 
+
+![circuits box](images/circuitsBox.png)
+
+Now give this circuit a name, "star". For the time being, we'll leave the pins alone.
+
+![circuits name dialog](images/circuitsNameDialog.png)
+
+Hit the "done" button and you should see the circuit in the list. Now press the button with the extending arrows to switch to that circuit ![switch circuit button](images/changeCircuitButton.png)
+
+When you do this, you'll see that the board, memory, and layers panels will lose their contents. That's because this new circuit can store its own information here. Above the board, you'll also see "Circuit: star" written, to remind us that we are no longer looking at the main circuit. 
+
+Let's create a new canvas layer, called "fg". Since this is a new circuit, the name won't conflict with the existing one.
+
+Creating the star shape itself requires a bit of geometry, but we'll steal an algorithm from off the internet - [thanks, Larry Spencer](http://www.fascinatedwithsoftware.com/blog/post/2012/11/03/How-to-Draw-a-Star-with-HTML5.aspx)!
+
+Create a transformer called "makeStarPoints" and give it 4 arguments (nPoints, innerRadius, outerRadius).  Then give it the following body: 
+
+```javascript
+var points = [];
+for (var ixVertex = 0; ixVertex <= 2 * nPoints; ++ixVertex) {
+    var angle = ixVertex * Math.PI / nPoints - Math.PI / 2;
+    var radius = ixVertex % 2 == 0 ? outerRadius : innerRadius;
+    points.push([radius * Math.cos(angle), radius * Math.sin(angle)]);
+}
+return points;
+```
+
+The result should look like:
+
+![star transformer](images/starTransformer.png)
+
+To use it, drag a new emitter into the board, call it "Draw star", and send the following to `io.canvas.fg`:
+
+```javascript
+[{
+    type: "path",
+    points: transformers.makeStarPoints(5, 50, 100),
+    fillStyle: "green",
+    translation: [200, 200]
+}]
+```
+
+Once you click Done, you'll see... nothing. Because we haven't included the _star_ circuit into the _main_ circuit yet. To do that, click the "home" button at the top of the board to switch back to the main board. Then drag the star circuit into the board right at the top. You'll see a new layer created for the main board, also called "star". This layer contains all the visual output of the star circuit. We can move them around just like the other layers.
+
+Now switch back to the star circuit by clicking the gray button right next to the circuit chip in the board ![switch circuit instance button](images/changeCircuitInstanceButton.png). Let's give the star some animation.
+
+Add a new variable to memory- "frameCount", and give an initial value, like 100. Then modify the "Draw Star" chip to rotate the star by this number of degrees:
+
+```javascript
+[{
+    type: "path",
+    points: transformers.makeStarPoints(5, 50, 100),
+    fillStyle: "green",
+    translation: [200, 200],
+    rotation: memory.frameCount % 360
+}]
+```
+
+Next, add an emitter that simply increments the frame count in memory. When you hit play, you should see a rotating star.
+
+Let's imagine that we want two of these stars, but in different positions. To do that, we'll add a pin to the circuit itself that will specify the center. Expand the "Circuits" list in the toolbox and click the edit button. Now add an input pin called `position`. You can give it a default value if you wish.
+
+![star pins](images/starPins.png)
+
+Alter the "Draw star" emitter to use this circuit pin for its translation attribute:
+
+```javascript
+[{
+    type: "path",
+    points: transformers.makeStarPoints(5, 50, 100),
+    fillStyle: "green",
+    translation: circuit.position,
+    rotation: memory.frameCount % 360
+}]
+```
+
+Finally, we can go back to the main chip by pressing the "home" button. Drag and drop another circuit chip besides the first one. Click the edit button on each, and give a different value for the position pin, like `[200, 200]` for one and `[700, 400]` for the other. When you click play, you should see two different stars spinning at the same speed.
+
+What's great about circuits is that we can inspect them in the same way as the rest of the system, by recording a session and seeing how their memory changes.
+
+Once last thing- there's a quick way to move chips around between circuits. Just press the arrow button next to a chip on the board and select what circuit you want to move it to. It will show up as the last chip of the top chip.
+
+![move circuit button](images/moveCircuitButton.png)
+
+
+## Step 11: Mashup with Drag and Drop
+
+ On peut faire du DnD entre différents jeux, quand chacun est dans sa propre fenêtre. RedWire essaie de copier tout les dépendances (transformer, asset, ...).
+
+
+
+## Step 12: Share!
 
 Save one last time, and then hit the "share" button on the upper-right: ![share](images/share.png). You'll leave editing mode, and come to a page where you can play the game. You can share this link to show people what you created. 
 
