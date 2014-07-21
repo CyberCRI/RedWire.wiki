@@ -429,6 +429,8 @@ Alter the "Draw star" emitter to use this circuit pin for its translation attrib
 
 Finally, we can go back to the main chip by pressing the "home" button. Drag and drop another circuit chip besides the first one. Click the edit button on each, and give a different value for the position pin, like `[200, 200]` for one and `[700, 400]` for the other. When you click play, you should see two different stars spinning at the same speed.
 
+![balls and stars](images/ballsAndStars.png)
+
 What's great about circuits is that we can inspect them in the same way as the rest of the system, by recording a session and seeing how their memory changes.
 
 Once last thing- there's a quick way to move chips around between circuits. Just press the arrow button next to a chip on the board and select what circuit you want to move it to. It will show up as the last chip of the top chip.
@@ -438,8 +440,23 @@ Once last thing- there's a quick way to move chips around between circuits. Just
 
 ## Step 11: Mashup with Drag and Drop
 
- On peut faire du DnD entre différents jeux, quand chacun est dans sa propre fenêtre. RedWire essaie de copier tout les dépendances (transformer, asset, ...).
+One of the central goals of RedWire is to make it easy to remix and mashup games. We've shown how easy it is to fork any game on the site, but what about mixing parts of one game with another?
 
+In RedWire, this is done through drag and drop. Using the same browser, open up a new window for the game that you want to steal from. then simply drag the parts over. This works for everything that's in the toolbox, assets, and even chips within a board. Best of all, RedWire will find the dependencies for you, copying over chips, assets, and transformers, that might be needed. 
+
+Drag and drop is most powerful with circuits, because they contain their own memory and behavior. Let's take a quick example. 
+
+In a second browser window, load up the "Stupendous Space Shooter" game. The first chip in the main board is a circuit called "starfield". Take it and drag it over onto the board of your own game. It will copy over other data with it, such as an asset of the star. 
+
+![dnd board](images/dndBoard.png)
+
+When you hit play, you'll just see stars. That's because the layer of the new circuit is on the top. Move the layer just in front of the "bg" layer so we can our other shapes.
+
+![dnd layers](images/dndLayers.png)
+
+Congratulations, you just got yourself a brand star background.
+
+![dnd result](images/dndResult.png)
 
 
 ## Step 12: Share!
