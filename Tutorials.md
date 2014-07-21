@@ -40,31 +40,31 @@ You'll find the emitter in the "Basic" tab in the Toolbox panel in the upper-rig
 
 This button will bring up a big dialog box where you can fill out what the emitter does. You can start by giving it a name on the top, like "Draw a circle". 
 
-An emitter doesn't have any pins to start out with. To create one, press the plus button. The big black box is the _source_, where you provide the value that the emitter will send out. The smaller box on the right is the _destination_, where the emitter's pin is wired up to. In the destination on right, put in `io.canvas.shapes`. In the source box, put in the following code:
+An emitter doesn't have any pins to start out with. To create one, press the plus button. The big black box is the _source_, where you provide the value that the emitter will send out. The smaller box on the right is the _destination_, where the emitter's pin is wired up to. In the destination on the right, put in `io.canvas.fg`. In the source box, put in the following code:
 
 ```javascript
-transformers.drawShape({ 
+[{ 
     type: "circle", 
     fillStyle: "blue", 
     position: [150, 200], 
-    radius: 100,
-    layer: "fg"
-})
+    radius: 100
+}]
 ``` 
 
 The window should like the picture below:
 
 ![emitter dialog](images/emitterDialog.png)
 
-When you hit OK, you'll see an error on the bottom, saying "Invalid layer for shape". That's because we haven't created a layer yet. Let's do that now. In the layers panel on the right, hit the plus button. Then click on "Layer name" and call it "fg". Press "Layer Type" and pick "canvas". 
-
-![layers](images/layers.png)
-
-Once you hit the checkbox, you should see a blue circle drawn in the middle. 
+Once you OK, you should see a blue circle drawn in the middle. 
 
 ![blue circle](images/blueCircle.png)
 
-Let's go back and look at the code that we wrote there. What we wrote there says to draw a shape of type "circle", filled in with blue, at the position [150, 200] in X, Y coordinates, with a radius of 100 and the layer "fg". 
+Let's go over what we just did. The code we typed in describes a list of _shapes_ that we want to display. The shapes are written as JavaScript objects. Each shape has a type (e.g. circle, rectangle, path) and some other properties that describes how they appear (color, position, size, etc.). In this case, we asked to draw a shape of type "circle", filled in with blue, at the position [150, 200] in X, Y coordinates, with a radius of 100. 
+
+We set the destination of the pin to a layer called "fg". If you look at the layers panel on the bottom right, you'll see that this game has two layers by default: "bg" and "fg". By clicking the plus button beneath these two, you can add more layers. 
+
+![layers](images/layers.png)
+
 
 You can play around with the different values for the position, radius and fill style (pretty much all [CSS colors](https://developer.mozilla.org/docs/CSS/color) should do), and when you should save again. Next, let's make this interactive!
 
@@ -95,7 +95,7 @@ You can keep the game playing as you edit the code, to change the color of the c
 
 You can go back and see what happened by pulling the scroll bar, or by using the buttons to the right of the scroll bar. There's even a play back button ![play back button](images/playBackButton.png) that plays it back for you.
 
-What's powerful about the recording feature is that when you change the code, RedWire will _recalculate_ based on the the recorded input. To try this out, changed the color or the size of the circle being drawn. When you play back again, you will see that the new shape follows the same path that you took before. This feature saves you time when you need to see "what would have happened" with your new code. 
+What's powerful about the recording feature is that when you change the code, RedWire will _recalculate_ the recorded frames, starting with the current one, based on the the recorded input. To try this out, first move the frame back to the beginning. Then change the color or the size of the circle being drawn. When you play back again, you will see that the new shape follows the same path that you took before. This feature saves you time when you need to see "what would have happened" with your new code. 
 
 Recording is great, but it does take RedWire longer to recalculate after each change. So press the orange "X" button to erase the recording when you're done.
 
@@ -148,21 +148,20 @@ Each asset has a name. By default the name is equal to the filename used to impo
 
 ![assets](images/assets.png)
 
-Now create a new layer and call it "bg". Drag a new emitter onto the board to draw the image. You can call it something like "Draw the background" and send the following value to "io.canvas.shapes":
+Drag a new emitter onto the board to draw the image. You can call it something like "Draw the background" and send the following value to "io.canvas.bg" (the background layer):
 
 ```javascript
 transformers.drawShape({ 
     type: "image", 
     asset: "amaze",
     position: [0, 0],
-    scale: 1/2,
-    layer: "bg"
+    scale: 1/2
 })
 ```
 
 You can see from the code that it draws an image, with the upper-left at [0, 0] and scaled to half size because the picture is about twice as large as the canvas size (which is 960x540). 
 
-If all goes well, you now see the image, but the circle has disappeared. That's because the "bg" layer that you just created is in front of the "fg" layer used for the circle. You can drag on the layers to change the order.
+If all goes well, the image will set behind the circle . That's because the "bg" layer is in back of the "fg" layer used for the circle. You can drag the layers around in the layer panel to change the order.
 
 You can do a lot more stuff with the IO buffer, including handling the keyboard, changing the mouse cursor, displaying HTML and getting values back from forms, adding fonts, measuring time, and sending HTTP requests. For more information on the possibilities of IO, check out the [IO Buffer Interface](IO-Interface) wiki page.
 
@@ -223,7 +222,7 @@ But what if we wanted these chips to turn on and off by themselves?
 
 Let's say we wanted to have the radius increase for a while, and then decrease when it gets to a certain size. You can probably guess that we will use a switch to do it, just like we used the "If" switch to draw text or a circle earlier. 
 
-The switch we'll use this time is called "Do in Sequence". It activates one child at a time, one after the other. It uses an input/output pin to know which child is active at the current frame. 
+The switch we'll use this time is called "Do One at a Time". At each frame, only one child will be active. When that child reports having finished, the switch will activate the next child on the following frame. It uses an input/output pin to know which child is active at the current frame. 
 
 We're going to setup the board like in the diagram below. You can see that the "Increase radius" chip is at the bottom left, controlled by a "Do While" switch.  
 
@@ -239,7 +238,7 @@ A "Do While" chip will run its child as long as the condition provided to it is 
 
 Now the second part of the sequence will run, decreasing the radius. This too is controlled by a "Do While" that checks for a minimum size. Once it is reached, it will also signal DONE, and the sequence will repeat.
 
-Getting this working is just a matter of a few drag and drops. First, create the memory pin "activeChild" and set to 0 (make sure you are on the first frame when you manipulate the memory!). Next, drop in the "Do in Sequence" switch and wire it to both read and write to `memory.activeChild`. 
+Getting this working is just a matter of a few drag and drops. First, create the memory pin "activeChild" and set to 0 (make sure you are on the first frame when you manipulate the memory!). Next, drop in the "Do One at a Time" switch and wire it to both read and write to `memory.activeChild`. 
 
 To do that, click on the drop-down box and change it from "custom" to "simple", and then type `memory.activeChild` in the source or destination boxes. In simple mode, the chip will both read and write to the same destination.
 
@@ -299,8 +298,7 @@ transformers.drawShape({
     type: "circle", 
     fillStyle: "blue", 
     position: bindings.click, 
-    radius: memory.radius,
-    layer: "fg"
+    radius: memory.radius
 })
 ```
 
@@ -315,18 +313,17 @@ By now, we've taken a tour of most of the RedWire functionality. Only one buildi
 
 _Transformers_ are basically just JavaScript functions, but they have a special role within RedWire. They must be "pure", meaning that they cannot modify their arguments. Instead they can only return new information. Transformers can call other transformers, but can't access IO or memory buffers directly. Instead, you can call them from chips like emitters and switches.
 
-Generally, transformers are useful to avoid typing long blocks of code in an emitter, and to centralize code that you use multiple times. In fact, we've been using a transformer from the very beginning of this tutorial: `transformers.drawShape()`. 
+Generally, transformers are useful to avoid typing long blocks of code in an emitter, and to centralize code that you use multiple times.  
 
 Let's create our own transformer to see how it's done. In the toolbox, open the "Transformers" tab and hit the plus button at the bottom. Give the transformer the name "drawBg" (because we'll be calling it from JavaScript, it's more practical to use names without spaces). Copy the following code in the big box:
 
 ```javascript
-return transformers.drawShape({ 
+return [{ 
     type: "image", 
     asset: asset,
     position: [0, 0],
-    scale: 0.5,
-    layer: "bg"
-});
+    scale: 0.5
+}];
 ```
 
 This is pretty much the same code as we used to draw the background in the emitter, except for two differences: 
