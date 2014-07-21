@@ -82,8 +82,7 @@ transformers.drawShape({
     type: "circle", 
     fillStyle: "blue", 
     position: [150, 200], 
-    radius: 100,
-    layer: "fg"
+    radius: 100
 })
 ```
 
@@ -120,17 +119,16 @@ Now drag the existing emitter and drop it on the if switch. This means that the 
 
 Like an "if-else" expression in many programming languages, you can give it a second child that is turned on when the value is false. To do so, drag a new emitter from the toolbox onto the if switch.
 
-Call the new one "Draw text", send the value to `io.canvas.shapes`, and give it the following code:
+Call the new one "Draw text", send the value to `io.canvas.fg`, and give it the following code:
 
 ```javascript
-transformers.drawShape({ 
+[{ 
     type: "text", 
     text: "Click somewhere!",
     fillStyle: "red",
     font: "40px Courier New",
-    position: io.mouse.position, 
-    layer: "fg"
-})
+    position: io.mouse.position
+}]
 ```
 
 When you hit play, you should see the text except when you click, when it will change into a circle. 
@@ -151,12 +149,12 @@ Each asset has a name. By default the name is equal to the filename used to impo
 Drag a new emitter onto the board to draw the image. You can call it something like "Draw the background" and send the following value to "io.canvas.bg" (the background layer):
 
 ```javascript
-transformers.drawShape({ 
+[{ 
     type: "image", 
     asset: "amaze",
     position: [0, 0],
     scale: 1/2
-})
+}]
 ```
 
 You can see from the code that it draws an image, with the upper-left at [0, 0] and scaled to half size because the picture is about twice as large as the canvas size (which is 960x540). 
