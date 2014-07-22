@@ -81,7 +81,7 @@ All we need to do it edit the chip, and change that static position `[150, 200]`
 [{ 
     type: "circle", 
     fillStyle: "blue", 
-    position: [150, 200], 
+    position: io.mouse.position, 
     radius: 100
 }]
 ```
