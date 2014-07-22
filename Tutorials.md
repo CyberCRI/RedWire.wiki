@@ -101,7 +101,7 @@ Recording is great, but it does take RedWire longer to recalculate after each ch
 
 ## Step 4: React to the mouse button
 
-Let's say we want to have the circle change color when we press it. We can do this easily be editing the chip and setting the `fillStyle` to something like `fillStyle: io.mouse.down && "green" || "red”` or `fillStyle: io.mouse.down ? "green” : "red"`. This is JavaScript syntax for picking the color "green" when the mouse is down (the pin `io.mouse.down` is true when the mouse is down, and false when it is up). 
+Let's say we want to have the circle change color when we press it. We can do this easily be editing the chip and setting the `fillStyle` to something like `fillStyle: io.mouse.down && "green" || "red"` or `fillStyle: io.mouse.down ? "green" : "red"`. This is JavaScript syntax for picking the color "green" when the mouse is down (the pin `io.mouse.down` is true when the mouse is down, and false when it is up). 
 
 But what if we want to do something more complicated, like drawing a circle when the mouse is down, but writing text when the mouse is up? This is a pain with a single emitter. But a _switch_ let's us do this easily.
 
