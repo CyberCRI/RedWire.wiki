@@ -34,7 +34,7 @@ Processors are chips that can take multiple input and output pins to handle cert
 
 ## Transformers
 
-Transformers are functions that you can call in your chips. They must be "pure", meaning that they do not modify their arguments.
+Transformers are functions that you can call in your chips. They must be "pure", meaning that they do not modify their arguments. You can call them by writing `transformers.XXX()`, where XXX is the name of the transformer.
 
 - `pointIntersectsShape(point, shape)` returns true if the provided 2D position collides with the given shape
 - `shapesIntersect(left, right, assets)` returns true if the any of the objects in the left set intersect with the right set. The assets should be provided in case the shapes reference imagess.
@@ -43,3 +43,29 @@ Transformers are functions that you can call in your chips. They must be "pure",
 - `getAssetSize(asset)` returns the size of a given image asset.
 - `addVectors(a, b)` returns the addition of the 2D vectors
 - `makeSpriteShape(spriteSheet, frame, position)` returns an image shape that will display a frame from the provided spriteSheet asset, set to the given position.
+
+## Other
+
+### Underscore 
+
+RedWire uses the [Underscore](http://underscorejs.org/) library heavily, in order to write functional-style JavaScript. We suggest using it in your games as well! 
+
+### RedWire functions
+
+RedWire also provides some functions directly in JavaScript, rather than as transformers. Many of these are mean to complement functions in Underscore, using `_.isEqual()` rather than `==` to test for equality.
+
+- `RW.indexOf(collection, value)` finds the index of the value in a collection, Returns -1 if the value is not found.
+- `RW.contains(collection, value)` checks if the value is in the collection.
+- `RW.uniq(array)` returns only the unique values of the array.
+- `RW.cloneData(o)` returns a copy of the provided data. Only works for data types that are JSON-serializable (no custom objects like `Date`).
+- `RW.concatenate(array1, array2, ...)` returns a new array containing the values of all the given arrays.
+- `RW.appendToArray(array, value)` returns a new array with value appended to the original one.
+- `RW.removeFromArray(array, value)` returns a new array with all instances of the value removed from the array. 
+- `RW.removeIndexFromArray(array, index)` returns a new array with the value at index omitted.
+- `RW.toggleValueInArray(array, value)` if the value is in the array, returns an array without it, otherwise returns an array with it added at the end.
+- `RW.intersection(array1, array2, ...)` computes the list of values that are the intersection of all the arrays. Each value in the result is present in each of the arrays.
+- `RW.difference(array1, array2, ...)` similar to `_.without()`, but returns the values from array that are not present in the other arrays.
+- `RW.addUniqueToObject(obj, value)` returns a new object with the given value added at a unique key.
+- `RW.makeGuid()` returns a unique identifier as a string.
+
+These functions are further explained at http://redwire.io/docs/redWireCommon.html
