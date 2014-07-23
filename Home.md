@@ -1,4 +1,4 @@
-Welcome to the RedWire >iki!
+Welcome to the RedWire Wiki!
 
 If you are designing games, start with the [Tutorials](wiki/Tutorials). And then see what [Open Game Resources](wiki/Open-Game-Resources) you can use.
 
