@@ -1,6 +1,6 @@
-# Tutorials
-
 ![logo](images/logo.png)
+
+# Tutorials
 
 Welcome to RedWire, a new game engine dedicated to remixing and mashing up games. RedWire gives you the power to take games apart and put them together again in different ways. RedWire is pretty different than other game engines you may have used, so we made this tutorial to take you through how to use it. 
 
@@ -470,7 +470,7 @@ You can also embed the finished game on another website within an iframe. Just c
 
 The best way to learn about making games on RedWire is by editing games on the site. You can go on http://redwire.io and pick some games to edit, like Asteroids, Pong, or the SpaceShooter. 
 
-For more information on input/output, including drawing, HTML, charts, mouse and keyboard, check out our [IO Buffer Interface](IO-Interface). For a more theoretical brief, look at our [Manifesto](RedWire-Manifesto).
+For a description of the standard chips and functions that RedWire provides, check out [Standard Toolbox Reference](Reference). For more information on input/output, including drawing, HTML, charts, mouse and keyboard, check out our [IO Buffer Interface](IO-Interface). For a more theoretical brief, look at our [Manifesto](RedWire-Manifesto).
 
 Finally, you can find our blog on http://redwireio.tumblr.com or follow us [@RedWireIO](http://twitter.com/redwireio).
  
