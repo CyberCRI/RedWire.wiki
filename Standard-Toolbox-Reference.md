@@ -8,11 +8,11 @@ RedWire provides a set of common chips, transformers, and functions that you can
 
 Switches control which of their child chips are activated. They can also gather signals from their child chips and change the activation accordingly. 
 
-- __Do All__ (alias __Do Forever__) - The most basic switch, it activates all of its children at each frame. It never returns a `DONE` signal.
-- __Do One at a Time__ - It activates a single child at once, until that child sends a `DONE` signal. Note that Emitters always send a `DONE` signal. It takes a single inout pin, that it uses to keep track of the index of the given child. It should be wired to a memory pin with an initial value of 0. 
-- __Do for Some Time__ - Activates all of its children, and sends a `DONE` signal when a timer expires. It uses two pins for this: `time` is the given time (like the `io.time`, or a frame count), and `timer` is an inout pin that keeps track of the last time it began.
-- __Do While__ - Activates all of its children as long as a certain condition holds. This condition is provided in the `value` pin. It also returns a `DONE` signal when the condition fails.
-- __Do While__ - Activates all of its children as long as a certain condition holds. This condition is provided in the `value` pin. It also returns a `DONE` signal when the condition fails.
+- __Do All__ (alias __Do Forever__) - The most basic switch, it activates all of its children at each frame. It never returns a `RW.signals.DONE` signal.
+- __Do One at a Time__ - It activates a single child at once, until that child sends a `RW.signals.DONE` signal. Note that Emitters always send a `RW.signals.DONE` signal. It takes a single inout pin, that it uses to keep track of the index of the given child. It should be wired to a memory pin with an initial value of 0. 
+- __Do for Some Time__ - Activates all of its children, and sends a `RW.signals.DONE` signal when a timer expires. It uses two pins for this: `time` is the given time (like the `io.time`, or a frame count), and `timer` is an inout pin that keeps track of the last time it began.
+- __Do While__ - Activates all of its children as long as a certain condition holds. This condition is provided in the `value` pin. It also returns a `RW.signals.DONE` signal when the condition fails.
+- __Do While__ - Activates all of its children as long as a certain condition holds. This condition is provided in the `value` pin. It also returns a `RW.signals.DONE` signal when the condition fails.
 - __If__ - Activates its first child if the provided condition is true. If the condition is false, activates the second child (if it exists).
 - __When__ - Like an _If_ switch, but without the "else" part.
 - __Switch on Name`__ - Like an switch-case statement in many languages, activates one of its children depending on the current value it is tracking. It uses the "name" attribute of its children, which can be set to any JSON value, including strings, numbers, arrays, etc.
@@ -51,6 +51,10 @@ Chips and transformers can write into the log (that is shown at the bottom of th
 - `log.info(args...)` - Log an informational message.
 - `log.warn(args...)` - Log a message as a warning.
 - `log.error(args...)` - Log a message as an error level.
+
+## Signals
+
+Chips can communicate within their hierarchy by sending signals up to their parent chip. The signal is represented as a single JavaScript value. Processors can send signals by returning a value from their _update_ method. Switches can listen to signals with their _handleSignals_ method, and return a signal themselves. Emitters always return the signal `RW.signals.DONE`.
 
 ## Other
 
