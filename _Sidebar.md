@@ -12,4 +12,4 @@ Development:
 
 Problems:
 
-[Report a Bug](https://github.com/CyberCRI/RedWire/issues/new)
+- [Report a Bug](https://github.com/CyberCRI/RedWire/issues/new)
