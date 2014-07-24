@@ -9,3 +9,7 @@ Development:
 
 - [Getting Started](Getting-Started)
 - [Documentation](Documentation)
+
+Problems:
+
+[Report a Bug](https://github.com/CyberCRI/RedWire/issues/new)
