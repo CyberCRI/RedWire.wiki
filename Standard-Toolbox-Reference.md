@@ -37,12 +37,20 @@ Processors are chips that can take multiple input and output pins to handle cert
 Transformers are functions that you can call in your chips. They must be "pure", meaning that they do not modify their arguments. You can call them by writing `transformers.XXX()`, where XXX is the name of the transformer.
 
 - `pointIntersectsShape(point, shape)` returns true if the provided 2D position collides with the given shape
-- `shapesIntersect(left, right, assets)` returns true if the any of the objects in the left set intersect with the right set. The assets should be provided in case the shapes reference imagess.
+- `shapesIntersect(left, right, assets)` returns true if the any of the objects in the left set intersect with the right set. The assets should be provided in case the shapes reference images.
 - `coordinatesToString(coordinates)` returns the string of pretty-printed 2D vectors and `{x, y}` objects
 - `distance(point1, point2)` return the distance between the two points 
 - `getAssetSize(asset)` returns the size of a given image asset.
 - `addVectors(a, b)` returns the addition of the 2D vectors
 - `makeSpriteShape(spriteSheet, frame, position)` returns an image shape that will display a frame from the provided spriteSheet asset, set to the given position.
+
+## Logging functions
+
+Chips and transformers can write into the log (that is shown at the bottom of the edit screen) using a family of log functions. The messages are labeled with the frame that they were logged on, and the origin of the message. Each of them takes a variable number of arguments, much like `console.log()`. 
+
+- `log.info(args...)` - Log an informational message.
+- `log.warn(args...)` - Log a message as a warning.
+- `log.error(args...)` - Log a message as an error level.
 
 ## Other
 
