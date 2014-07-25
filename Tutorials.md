@@ -485,10 +485,41 @@ That's probably not what we want. Let's put this emitter under a "Limit Rate" sw
 
 When you git play this time, there will be a little break between the sounds.
 
-
-
 ![limit sound rate](images/limitSoundRate.png)
 
+Now let's add some music to it. The difference between music and clips in RedWire is that only one piece of music can play at a time. Also, the music will automatically loop when it finishes.
+
+Download [techno.mp3](assets/techno.mp3) to your computer, and then over to the assets. Create a new channel called "music", with the type _music_. Create a new emitter under the root that simply sends to `io.sound.music`, with the following code:
+
+```javascript
+{
+    asset: "techno.mp3"
+}
+```
+
+That's all it takes! If you want to change the music currently playing, you just send a different asset, and the music will change on the fly.
+
+With recorded music we can do whatever we like, but for sound effects it's actually a lot more fun to play with the old-school game sounds that JSFX generates. To do this, first go to to the [jsfx site](http://www.egonelbre.com/js/jsfx/) and come up with some sounds that you like. The effects are described as JavaScript arrays, for example: `["square",0.0000,0.4000,0.0000,0.3200,0.0000,0.2780,20.0000,496.0000,2400.0000,0.4640,0.0000,0.0000,0.0100,0.0003,0.0000,0.0000,0.0000,0.0235,0.0000,0.0000,0.0000,0.0000,1.0000,0.0000,0.0000,0.0000,0.0000]`
+
+The easiest way to store these sound descriptions is in memory. Add a memory pin called "clickSound". Then switch the memory panel over to the "Code" view. 
+
+![switch code view](images/switchCodeView.png)
+
+This will let us copy and paste easily. Paste the sound clip you want in the place of the `""` that was created by default.
+
+![code view click sound](images/codeViewClickSound.png)
+
+Next, create a channel called "fx", with the type _fx_. Drop a new "When" switch under the board root. Call it "When mouse just down", and set it to track the condition `io.mouse.justDown`. Drag a new emitter under the switch, and call it "Play FX". Send the following to `io.sound.fx`:
+
+```javascript
+[{
+    fx: memory.clickSound
+}]
+```
+
+![board fx](images/boardFx.png)
+
+Now each time you click you should hear the cool sound that you made with jsfx!
 
 ## Last step: Share!
 
