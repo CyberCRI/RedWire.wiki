@@ -154,7 +154,7 @@ The Sound buffer uses a notion of _audio channels_, which act much like canvas l
 - __music__ - Longer-playing music, such as an OGG or MP3 file, stored as an asset. Music channels only play one piece of music at a time, and the music is automatically looped. To play music, send a single object to the channel. The object can contain the following properties:
     - `asset`: The name of the audio asset to play
 - __fx__ - Old-school game sounds generated using the [jsfx.js library](https://github.com/egonelbre/jsfx). You can create a sound using [jsfx demo page](http://www.egonelbre.com/js/jsfx/), which will return a JavaScript description of the sound to generated. The channel expects an array of objects with the following properties:
-    - `fx`: The JavaScript array created using the [jsfx demo page](http://www.egonelbre.com/js/jsfx/). It looks like `["square",0.0000,0.4000,0.0000,0.3200,0.0000,0.2780,20.0000,496.0000,2400.0000,0.4640,0.0000,0.0000,0.0100,0.0003,0.0000,0.0000,0.0000,0.0235,0.0000,0.0000,0.0000,0.0000,1.0000,0.0000,0.0000,0.0000,0.0000]`
+    - `fx`: The JavaScript array created using the [jsfx demo page](http://www.egonelbre.com/js/jsfx/). For example: `["square",0.0000,0.4000,0.0000,0.3200,0.0000,0.2780,20.0000,496.0000,2400.0000,0.4640,0.0000,0.0000,0.0100,0.0003,0.0000,0.0000,0.0000,0.0235,0.0000,0.0000,0.0000,0.0000,1.0000,0.0000,0.0000,0.0000,0.0000]`
 
 ## Creating a new IO buffer
 
