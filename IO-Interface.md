@@ -8,13 +8,13 @@ The callback that creates the IO buffer can receive an "options" pin that can be
 
 ## Existing IO buffers
 
-### Keyboard IO buffer
+### Keyboard 
 
 The keyboard IO buffer is input-only. It provides the a single value:
 
 *   `keysDown`: An object containing as keys all the keyboard keys considered pressed for this game loop. To find out which keycode to check for, check out [this keycode table].
 
-### Mouse IO buffer
+### Mouse 
 
 The mouse IO buffer performs input and output. It provides the following:
 
@@ -33,7 +33,6 @@ The graphics IO buffer is input and output, using the Canvas API. It can be conf
 
 On the input side, this configuration is provided to the game code. On the output side, the graphics IO buffer looks at a single pin `shapes`, a list of shapes to draw. Each shape is an object, which can contain the following pins:
 
-*   `layer` (optional): The name of the layer that the shape should be drawn on. If not is given, the "default" layer is used.
 *   `order (optional)`: A number. Within a layer, shapes with a higher order are placed on top of lower order ones. Defaults to 0.
 *   `fillStyle` and `strokeStyle`: Contains properties for filling shapes and for drawing around shapes, respectively. One or both can be given. The values can be a CSS color value (as a string) or a gradient (an object).  If none is given, then that operation is not done (for example, if `strokeStyle is defined, but not `fillStyle`, then only the boundary of the shape will be drawn). If it is a gradient, the following properties apply:
     *   `type`: `radialGradient` or `linearGradient`
@@ -79,7 +78,7 @@ On the input side, this configuration is provided to the game code. On the outpu
 
 To draw shapes, use the `drawShape()` transformer. This automatically adds the shape to the list of shapes that will be drawn at the end of the execution of the game code.
 
-### HTML IO buffer
+### HTML 
 
 The HTML IO buffer is used to display HTML and gather input from the user. It does this via the powerful two-way template bindings provided by [Rivets.JS]. It can be configured with two options:
 
@@ -122,7 +121,7 @@ The "updateHtmlTemplate" transformer can be useful to gather form data from the 
 
 To format your HTML templates, consider loading a new CSS file, which applies styles to the `#gameContant` div and it's children. 
 
-### HTTP IO buffer
+### HTTP 
 
 The HTTP IO buffer sends and receives HTTP requests in an asynchronous manner. Behind the scenes, it uses JQuery's AJAX methods.
 
@@ -144,15 +143,28 @@ Once the response comes back, the HTTP IO buffer will add a key in the `IO buffe
 
 The response is allowed to persist in `IO buffers.http.responses` until it is removed by game code.
 
+### Sound 
+
+The Sound IO buffer plays audio clips, music, and 8-bit sound effects using the [jsfx.js library](https://github.com/egonelbre/jsfx). 
+
+The Sound buffer uses a notion of _audio channels_, which act much like canvas layers. Depending on hte type of channel, the interface is a bit different:
+
+- _clip_ - An audio clip, such as an OGG or MP3 file, stored as an asset. Audio clips are played until the end, and are not looped. To play a clip, send an array of objects to the channel. The objects can contain the following properties:
+    - `asset`: The name of the audio asset to play
+- _music_ - Longer-playing music, such as an OGG or MP3 file, stored as an asset. Music channels only play one piece of music at a time, and the music is automatically looped. To play music, send a single object to the channel. The object can contain the following properties:
+    - `asset`: The name of the audio asset to play
+- _fx_ - Old-school game sounds generated using the [jsfx.js library](https://github.com/egonelbre/jsfx). You can create a sound using [jsfx demo page](http://www.egonelbre.com/js/jsfx/), which will return a JavaScript description of the sound to generated. The channel expects an array of objects with the following properties:
+    - `fx`: The JavaScript array created using the [jsfx demo page](http://www.egonelbre.com/js/jsfx/). It looks like `["square",0.0000,0.4000,0.0000,0.3200,0.0000,0.2780,20.0000,496.0000,2400.0000,0.4640,0.0000,0.0000,0.0100,0.0003,0.0000,0.0000,0.0000,0.0235,0.0000,0.0000,0.0000,0.0000,1.0000,0.0000,0.0000,0.0000,0.0000]`
+
 ## Creating a new IO buffer
 
 1.  IO buffers are recorded as attributes of the global object `GE.io`. You can see examples in `io.coffee`. An IO buffer is an object containing two attributes: `meta` and `factory`. Meta only serves the purpose of containing the `visual` parameter, which should be set to `true` for all IO buffers that show things on the screen.
 
 2.  IO buffers are created when the game loads (or reloads) by calling the `factory` function and passing the options object to it. The callback must return an object with three items: 
 
-    a.  `provideData(config, assets)` - Takes no arguments and returns the data to be given to the game code. For example, the keyboard IO buffer provides a list of keys that are down.
+    a.  `provideData()` - Takes no arguments and returns the data to be given to the game code. For example, the keyboard IO buffer provides a list of keys that are down.
 
-    b.  `establishData(data, config, assets)`: Takes the data as manipulated by the game code. For example, the graphics IO buffer reads the list of shapes to be rendered on the screen.
+    b.  `establishData(data)`: Takes the data as manipulated by the game code. For example, the graphics IO buffer reads the list of shapes to be rendered on the screen.
 
     c.  `destroy()`: Called when the IO buffer should be cleanly stopped (before a reload, for example). All event listeners should be canceled, for example, or DOM elements removed. 
 
