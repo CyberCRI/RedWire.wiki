@@ -70,7 +70,7 @@ On the input side, this configuration is provided to the game code. On the outpu
         *   `points`: An array of points to draw in a line or polygon. 
         *   `lineWidth` (optional): A number
         *   `lineCap` (optional): "butt", "round", or "square"
-        *   `lineJoint` (optional): "bevel", "round", or "miter"
+        *   `lineJoin` (optional): "bevel", "round", or "miter"
         *   `miterLimit` (optional): A number > 0
     *   `circle`:
         *   `position`: 2-element array
