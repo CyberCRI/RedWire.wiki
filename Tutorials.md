@@ -7,6 +7,19 @@ Welcome to RedWire, a new game engine dedicated to remixing and mashing up games
 If you know some JavaScript that will help, but it's not absolutely necessary.
 
 - [Step 1: Load Redwire](#step-1-load-redwire)
+- [Step 2: Draw a circle](#step-2-draw-a-circle)
+- [Step 3: Follow the mouse](#step-3-follow-the-mouse)
+- [Step 4: React to the mouse button](#step-4-react-to-the-mouse-button)
+- [Step 5: Images](#step-5-images)
+- [Step 6: Memory](#step-6-memory)
+- [Step 7: Sequences](#step-7-sequences)
+- [Step 8: Splitting it up](#step-8-splitting-it-up)
+- [Step 9: Transform and roll out!](#step-9-transform-and-roll-out)
+- [Step 10: Circuits](#step-10-circuits)
+- [Step 11: Mashup with Drag and Drop](#step-11-mashup-with-drag-and-drop)
+- [Step 12: Sound](#step-12-sound)
+- [Last step: Share!](#last-step-share)
+
 
 ## Step 1: Load RedWire
 
@@ -139,7 +152,7 @@ You can do a lot more with switches than what we show in this example. You can p
 This circle is beautiful, of course. But let's use some professional artwork for a change...
 
 
-### Step 5: Images
+## Step 5: Images
 
 Why not a background image? Grab the wallpapers from the awesome [A MAZE game festival](http://amaze-berlin.de/2014/do-you-wallpapers) and download them to your computer. Then you can drag them onto the grey box in the assets panel.
 
