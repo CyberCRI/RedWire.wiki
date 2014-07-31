@@ -6,7 +6,7 @@ Welcome to RedWire, a new game engine dedicated to remixing and mashing up games
 
 If you know some JavaScript that will help, but it's not absolutely necessary.
 
-- [#step-1-load-redwire](Step 1: Load Redwire)
+- [Step 1: Load Redwire](#step-1-load-redwire)
 
 ## Step 1: Load RedWire
 
