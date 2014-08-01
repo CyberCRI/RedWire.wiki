@@ -2,12 +2,13 @@ Game making:
 
 - [Tutorials](Tutorials)
 - [Toolbox Reference](Standard-Toolbox-Reference)
-- [IO Interface](IO-interface)
+- [IO Buffers](IO-buffers)
 - [Open Game Resources](Open-Game-Resources)
 
 Development:
 
 - [Getting Started](Getting-Started)
+- [Writing IO Buffers](Writing-IO-buffers)
 - [Documentation](Documentation)
 
 Problems:
