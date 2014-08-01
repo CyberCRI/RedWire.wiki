@@ -12,7 +12,7 @@ The keyboard IO buffer is input-only. It provides the a single value:
 
 Example: `if(io.keysDown["38"]) log.info("up arrow pressed");`
 
-### Mouse 
+## Mouse 
 
 The mouse IO buffer performs input and output. It provides the following:
 
@@ -23,9 +23,9 @@ The mouse IO buffer performs input and output. It provides the following:
 
 Example: `if(io.mouse.justDown) log.info("the mouse was clicked at ", io.mouse.position);`
 
-### Graphics IO buffer
+## Canvas
 
-The graphics IO buffer has a pin for each layer which accepts a list of shapes to draw. Each shape is an object, which can contain the following attributes:
+The canvas IO buffer has a pin for each layer which accepts a list of shapes to draw. Each shape is an object, which can contain the following attributes:
 
 *   `order (optional)`: A number. Within a layer, shapes with a higher order are placed on top of lower order ones. Defaults to 0.
 *   `fillStyle` and `strokeStyle`: Contains properties for filling shapes and for drawing around shapes, respectively. One or both can be given. The values can be a CSS color value (as a string) or a gradient (an object).  If none is given, then that operation is not done (for example, if `strokeStyle is defined, but not `fillStyle`, then only the boundary of the shape will be drawn). If it is a gradient, the following properties apply:
@@ -130,7 +130,7 @@ Play a JSFX sound:
 ```
 
 
-### HTML 
+## HTML 
 
 The HTML IO buffer is used to display HTML and gather input from the user. It does this via the powerful two-way template bindings provided by [Rivets.JS]. It can be configured with two options:
 
@@ -174,7 +174,7 @@ The "updateHtmlTemplate" transformer can be useful to gather form data from the 
 To format your HTML templates, consider loading a new CSS file, which applies styles to the `#gameContant` div and it's children. 
 
 
-### HTTP 
+## HTTP 
 
 The HTTP IO buffer sends and receives HTTP requests in an asynchronous manner. Behind the scenes, it uses JQuery's AJAX methods.
 
