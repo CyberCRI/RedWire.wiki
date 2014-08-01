@@ -1,3 +1,5 @@
+![logo](images/logo.png)
+
 IO buffers are the only way for code on the RedWire platform to read or write to the environment. We use IO buffers for player interaction through the keyboard and mouse, drawing on the screen and playing sounds, and even interaction with other computers via networking.
 
 ## Keyboard 

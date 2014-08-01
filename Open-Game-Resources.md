@@ -1,3 +1,9 @@
+![logo](images/logo.png)
+
+# Open Game Resources
+
+When looking around for game assets, check out these sites:
+
 ## Art
 * http://spritedatabase.net/
 * http://opengameart.org/
