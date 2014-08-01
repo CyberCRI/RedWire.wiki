@@ -93,7 +93,7 @@ Examples (could be sent to a layer pin like `io.canvas.fg`:
 ```
 
 
-### Sound 
+## Sound 
 
 The Sound IO buffer plays audio clips, music, and 8-bit sound effects using the [jsfx.js library](https://github.com/egonelbre/jsfx). 
 
