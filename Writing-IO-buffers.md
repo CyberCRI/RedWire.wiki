@@ -1,0 +1,5 @@
+Following the RedWire philosophy, IO buffers communicate using a data-only interface. They can provide data to be read by game code, and can receive the modified data after the game code has had the chance to modify it. 
+
+Furthermore, the only state that a IO buffer should contain regards its internal operation, and it should not share this state with the game. For example, the graphics IO buffer keeps track of the canvas layers and properties that have been set, so that it can avoid unnecessary rendering. But it does not provide this data to the game. Similarly, the keyboard and mouse IO buffers use the DOM event system to keep track of user input as internal state. 
+
+The callback that creates the IO buffer can receive an "options" pin that can be used to specify any static configuration for the IO buffer (for example, the graphics IO buffer has the order and names of layers set in the options).
