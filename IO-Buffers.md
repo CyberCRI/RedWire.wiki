@@ -66,7 +66,64 @@ The graphics IO buffer has a pin for each layer which accepts a list of shapes t
         *   `position`: 2-element array
         *   `radius`: A number
 
+Examples (could be sent to a layer pin like `io.canvas.fg`: 
+
+```javascript
+[ 
+    // Draw box
+    {
+        type: "rectangle",
+        size: [100, 200], // 100px wide, 200px tall
+        fillStyle: "blue"
+    },
+
+    // Draw text at mouse position
+    {
+        type: "text", 
+        text: "Hello World",
+        fillStyle: "red",
+        font: "40px Courier New",
+        position: io.mouse.position
+    }
+]```
+
+
+### Sound 
+
+The Sound IO buffer plays audio clips, music, and 8-bit sound effects using the [jsfx.js library](https://github.com/egonelbre/jsfx). 
+
+The Sound buffer uses a notion of _audio channels_, which act much like canvas layers. Depending on hte type of channel, the interface is a bit different:
+
+- __clip__ - An audio clip, such as an OGG or MP3 file, stored as an asset. Audio clips are played until the end, and are not looped. To play a clip, send an array of objects to the channel. The objects can contain the following properties:
+    - `asset`: The name of the audio asset to play
+- __music__ - Longer-playing music, such as an OGG or MP3 file, stored as an asset. Music channels only play one piece of music at a time, and the music is automatically looped. To play music, send a single object to the channel. The object can contain the following properties:
+    - `asset`: The name of the audio asset to play
+- __fx__ - Old-school game sounds generated using the [jsfx.js library](https://github.com/egonelbre/jsfx). You can create a sound using [jsfx demo page](http://www.egonelbre.com/js/jsfx/), which will return a JavaScript description of the sound to generated. The channel expects an array of objects with the following properties:
+    - `fx`: The JavaScript array created using the [jsfx demo page](http://www.egonelbre.com/js/jsfx/). For example: `["square",0.0000,0.4000,0.0000,0.3200,0.0000,0.2780,20.0000,496.0000,2400.0000,0.4640,0.0000,0.0000,0.0100,0.0003,0.0000,0.0000,0.0000,0.0235,0.0000,0.0000,0.0000,0.0000,1.0000,0.0000,0.0000,0.0000,0.0000]`
+
 Examples: 
+
+Play a single sound clip:
+```javascript
+[{
+    asset: "crash.ogg"
+}]
+```
+
+Play some music:
+```javascript
+{
+    asset: "myMusic.mp3"
+}
+```
+
+Play a JSFX sound:
+```javascript
+[{
+    fx: ["square",0.0000,0.4000,0.0000,0.3200,0.0000,0.2780,20.0000,496.0000,2400.0000,0.4640,0.0000,0.0000,0.0100,0.0003,0.0000,0.0000,0.0000,0.0235,0.0000,0.0000,0.0000,0.0000,1.0000,0.0000,0.0000,0.0000,0.0000]
+}]
+```
+
 
 ### HTML 
 
@@ -111,6 +168,7 @@ The "updateHtmlTemplate" transformer can be useful to gather form data from the 
 
 To format your HTML templates, consider loading a new CSS file, which applies styles to the `#gameContant` div and it's children. 
 
+
 ### HTTP 
 
 The HTTP IO buffer sends and receives HTTP requests in an asynchronous manner. Behind the scenes, it uses JQuery's AJAX methods.
@@ -132,38 +190,6 @@ Once the response comes back, the HTTP IO buffer will add a key in the `IO buffe
     * `error`: The error returned by the server. 
 
 The response is allowed to persist in `IO buffers.http.responses` until it is removed by game code.
-
-### Sound 
-
-The Sound IO buffer plays audio clips, music, and 8-bit sound effects using the [jsfx.js library](https://github.com/egonelbre/jsfx). 
-
-The Sound buffer uses a notion of _audio channels_, which act much like canvas layers. Depending on hte type of channel, the interface is a bit different:
-
-- __clip__ - An audio clip, such as an OGG or MP3 file, stored as an asset. Audio clips are played until the end, and are not looped. To play a clip, send an array of objects to the channel. The objects can contain the following properties:
-    - `asset`: The name of the audio asset to play
-- __music__ - Longer-playing music, such as an OGG or MP3 file, stored as an asset. Music channels only play one piece of music at a time, and the music is automatically looped. To play music, send a single object to the channel. The object can contain the following properties:
-    - `asset`: The name of the audio asset to play
-- __fx__ - Old-school game sounds generated using the [jsfx.js library](https://github.com/egonelbre/jsfx). You can create a sound using [jsfx demo page](http://www.egonelbre.com/js/jsfx/), which will return a JavaScript description of the sound to generated. The channel expects an array of objects with the following properties:
-    - `fx`: The JavaScript array created using the [jsfx demo page](http://www.egonelbre.com/js/jsfx/). For example: `["square",0.0000,0.4000,0.0000,0.3200,0.0000,0.2780,20.0000,496.0000,2400.0000,0.4640,0.0000,0.0000,0.0100,0.0003,0.0000,0.0000,0.0000,0.0235,0.0000,0.0000,0.0000,0.0000,1.0000,0.0000,0.0000,0.0000,0.0000]`
-
-## Creating a new IO buffer
-
-1.  IO buffers are recorded as attributes of the global object `GE.io`. You can see examples in `io.coffee`. An IO buffer is an object containing two attributes: `meta` and `factory`. Meta only serves the purpose of containing the `visual` parameter, which should be set to `true` for all IO buffers that show things on the screen.
-
-2.  IO buffers are created when the game loads (or reloads) by calling the `factory` function and passing the options object to it. The callback must return an object with three items: 
-
-    a.  `provideData()` - Takes no arguments and returns the data to be given to the game code. For example, the keyboard IO buffer provides a list of keys that are down.
-
-    b.  `establishData(data)`: Takes the data as manipulated by the game code. For example, the graphics IO buffer reads the list of shapes to be rendered on the screen.
-
-    c.  `destroy()`: Called when the IO buffer should be cleanly stopped (before a reload, for example). All event listeners should be canceled, for example, or DOM elements removed. 
-
-3.  The game loop runs (often many times):
-    1.  `provideData()` is called on each IO buffer
-    2.  The game code is run
-    3.  `establishData(data)` is called on each IO buffer
-
-4. In case of reload, the IO buffers are stopped by calling `destroy()` on each one. 
 
 
 [this keycode table]: http://www.cambiaresearch.com/articles/15/javascript-char-codes-key-codes 
