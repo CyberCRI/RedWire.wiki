@@ -5,7 +5,6 @@ If you are designing games, start with the [Tutorials](wiki/Tutorials) and the [
 If you want to contribute to RedWire, check these out:
 - [Getting Started](https://github.com/CyberCRI/RedWire/wiki/Getting-Started) Page
 - Our [Manifesto](https://github.com/CyberCRI/RedWire/wiki/RedWire-Manifesto)
-- [Io Interface](https://github.com/CyberCRI/RedWire/wiki/Io-Interface)
 - Our [GIT Workflow](https://github.com/CyberCRI/RedWire/wiki/Our-Git-workflow)
 - [Compiling](https://github.com/CyberCRI/RedWire/wiki/Compiling)
 - [Documentation](https://github.com/CyberCRI/RedWire/wiki/Documentation)
