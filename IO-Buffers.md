@@ -17,15 +17,11 @@ The mouse IO buffer performs input and output. It provides the following:
 *   `justDown`: A Boolean value if the left-mouse button was just pressed the last frame.
 *   `justUp`: A Boolean value if the left-mouse button was just released the last frame.
 
+Example: `if(io.mouse.justDown) log.info("the mouse was clicked at ", io.mouse.position);`
+
 ### Graphics IO buffer
 
-The graphics IO buffer is input and output, using the Canvas API. It can be configured with two options:
-
-*   `size`: A 2-element array giving the width and height of the canvas in pixels. It defaults to 960x540.
-
-*   `layers`: An array of layer names. The order is important, as each layer is considered as on top of the layers preceding it in the list. If no list is given, the IO buffers creates a single layer called "default".
-
-On the input side, this configuration is provided to the game code. On the output side, the graphics IO buffer looks at a single pin `shapes`, a list of shapes to draw. Each shape is an object, which can contain the following pins:
+The graphics IO buffer has a pin for each layer which accepts a list of shapes to draw. Each shape is an object, which can contain the following attributes:
 
 *   `order (optional)`: A number. Within a layer, shapes with a higher order are placed on top of lower order ones. Defaults to 0.
 *   `fillStyle` and `strokeStyle`: Contains properties for filling shapes and for drawing around shapes, respectively. One or both can be given. The values can be a CSS color value (as a string) or a gradient (an object).  If none is given, then that operation is not done (for example, if `strokeStyle is defined, but not `fillStyle`, then only the boundary of the shape will be drawn). If it is a gradient, the following properties apply:
@@ -70,7 +66,7 @@ On the input side, this configuration is provided to the game code. On the outpu
         *   `position`: 2-element array
         *   `radius`: A number
 
-To draw shapes, use the `drawShape()` transformer. This automatically adds the shape to the list of shapes that will be drawn at the end of the execution of the game code.
+Examples: 
 
 ### HTML 
 
