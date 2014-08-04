@@ -46,6 +46,27 @@ The canvas IO buffer has a pin for each layer which accepts a list of shapes to 
         *   `colorStops`: An array of objects containing
             *   `position`: A number between 0 and 1
             *   `color`: A CSS color value (string)
+
+```javascript
+[ 
+    // Draw box
+    {
+        type: "rectangle",
+        size: [100, 200], // 100px wide, 200px tall
+        fillStyle: "blue"
+    },
+
+    // Draw text at mouse position
+    {
+        type: "text", 
+        text: "Hello World",
+        fillStyle: "red",
+        font: "40px Courier New",
+        position: io.mouse.position
+    }
+]
+```
+
 *   `translation` (optional):   A 2-element array
 *   `rotation` (optional):   A number in degrees
 *   `scale` (optional):   A single number or a 2-element array
@@ -70,29 +91,29 @@ The canvas IO buffer has a pin for each layer which accepts a list of shapes to 
         *   `position`: 2-element array
         *   `radius`: A number
 
-Examples (could be sent to a layer pin like `io.canvas.fg`: 
-
+Example (sent to a layer pin like `io.canvas.fg`): 
 ```javascript
 [ 
     // Draw box
-    {
-        type: "rectangle",
-        size: [100, 200], // 100px wide, 200px tall
-        fillStyle: "blue"
+    [{ 
+    type: "rectangle",
+    fillStyle: { 
+        type: "linearGradient",
+        startPosition: io.mouse.position,
+        endPosition: [0, 0],
+        colorStops: [{
+            position: memory.colorStop, 
+            color: transformers.makeRgbaColorCode(memory.color1, memory.color2, memory.color3, memory.color4)
+        },
+        {
+            position: 1-memory.colorStop, 
+            color: transformers.makeRgbaColorCode(memory.color2, memory.color3, memory.color1, memory.color4)
+        }]
     },
-
-    // Draw text at mouse position
-    {
-        type: "text", 
-        text: "Hello World",
-        fillStyle: "red",
-        font: "40px Courier New",
-        position: io.mouse.position
-    }
-]
+    position: [0, 0],
+    size: io.canvas.size
+}]
 ```
-
-
 ## Sound 
 
 The Sound IO buffer plays audio clips, music, and 8-bit sound effects using the [jsfx.js library](https://github.com/egonelbre/jsfx). 
