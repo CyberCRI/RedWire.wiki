@@ -47,21 +47,24 @@ The canvas IO buffer has a pin for each layer which accepts a list of shapes to 
             *   `position`: A number between 0 and 1
             *   `color`: A CSS color value (string)
 
-Example:
+Example (sent to a layer pin like `io.canvas.fg`):
 ```javascript
 [{ 
-    // Draw box
+    // Draw gradient
     type: "rectangle",
     fillStyle: { 
         type: "linearGradient",
+    // Position gradient on canvas, here [0, 0] to the mouse
         startPosition: io.mouse.position,
         endPosition: [0, 0],
         colorStops: [{
-            position: memory.colorStop, 
+            position: memory.colorStop,
+    // Draw first gradient RGB color in memory
             color: transformers.makeRgbaColorCode(memory.color1, memory.color2, memory.color3, memory.color4)
         },
         {
-            position: 1-memory.colorStop, 
+            position: 1-memory.colorStop,
+   // Draw second gradient RGB color in memory 
             color: transformers.makeRgbaColorCode(memory.color2, memory.color3, memory.color1, memory.color4)
         }]
     },
@@ -97,24 +100,23 @@ Example:
 Example (sent to a layer pin like `io.canvas.fg`): 
 ```javascript
 [ 
+    [ 
     // Draw box
-    [{ 
-    type: "rectangle",
-    fillStyle: { 
-        type: "linearGradient",
-        startPosition: io.mouse.position,
-        endPosition: [0, 0],
-        colorStops: [{
-            position: memory.colorStop, 
-            color: transformers.makeRgbaColorCode(memory.color1, memory.color2, memory.color3, memory.color4)
-        },
-        {
-            position: 1-memory.colorStop, 
-            color: transformers.makeRgbaColorCode(memory.color2, memory.color3, memory.color1, memory.color4)
-        }]
+    {
+        type: "rectangle",
+        size: [100, 200], // 100px wide, 200px tall
+        fillStyle: "blue"
     },
-    position: [0, 0],
-    size: io.canvas.size
+
+    // Draw text at mouse position
+    {
+        type: "text", 
+        text: "Hello World",
+        fillStyle: "red",
+        font: "40px Courier New",
+        position: io.mouse.position
+    }
+]
 }]
 ```
 ## Sound 
