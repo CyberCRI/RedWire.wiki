@@ -58,11 +58,12 @@ Example (sent to a layer pin like `io.canvas.fg`):
         startPosition: io.mouse.position,
         endPosition: [0, 0],
         colorStops: [{
-            position: memory.colorStop,
-    // Draw first gradient RGB color in memory
+    // Define where color 1 and 2 mix
+             position: memory.colorStop,
+    // Create a array with transformers.makeRgbaColorCode and draw first gradient RGB color in memory
             color: transformers.makeRgbaColorCode(memory.color1, memory.color2, memory.color3, memory.color4)
-        },
-        {
+            },
+            {
             position: 1-memory.colorStop,
    // Draw second gradient RGB color in memory 
             color: transformers.makeRgbaColorCode(memory.color2, memory.color3, memory.color1, memory.color4)
