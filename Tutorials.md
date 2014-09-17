@@ -497,7 +497,7 @@ When you hit OK, you won't hear the sound right away. To preserve developer sani
 
 That's probably not what we want. Let's put this emitter under a "Limit Rate" switch that will only play it every once in a while. To do this, we'll need to create a new memory pin (make sure you are at the first frame!). Call it `timeOfLastSound` and give it a value of `0`. Then drag over a "Limit Rate" switch and put our emitter under it. Call the switch "Only play once in a while". Set the pin "currentTime" to `io.time`, "minTime" to `5000` and lastTime to simply bind to `memory.timeOfLastSound`. 
 
-When you git play this time, there will be a little break between the sounds.
+When you hit play this time, there will be a little break between the sounds.
 
 ![limit sound rate](images/limitSoundRate.png)
 
