@@ -224,6 +224,13 @@ Once the response comes back, the HTTP IO buffer will add a key in the `IO buffe
 The response is allowed to persist in `IO buffers.http.responses` until it is removed by game code.
 
 
+## Time
+
+The `io.time` buffer is useful for getting the current time, or measuring the time elapsed between two events. It returns the number of milliseconds since January 1st 1970. This makes it equivalent to calling `Date.now()` in JavaScript, except that it provides the same value for all chips running in the same frame.
+
+To use it to measure time, use an emitter to store the value of `io.time` in memory, and then later use the difference between the new time and the previous time to know how many milliseconds have passed in the interval.
+
+
 [this keycode table]: http://www.cambiaresearch.com/articles/15/javascript-char-codes-key-codes 
 [Mozilla's demo]: https://developer.mozilla.org/samples/canvas-tutorial/6_1_canvas_composite.html
 [Line styles details]: http://www.whatwg.org/specs/web-apps/current-work/multipage/the-canvas-element.html#line-styles
