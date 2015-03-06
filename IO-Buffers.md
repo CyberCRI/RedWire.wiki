@@ -159,19 +159,17 @@ Play a JSFX sound:
 
 ## HTML 
 
-The HTML IO buffer is used to display HTML and gather input from the user. It does this via the powerful two-way template bindings provided by [Rivets.JS]. It can be configured with two options:
+The HTML IO buffer is used to display HTML and gather input from the user. It does this via the powerful two-way template bindings provided by [Rivets.JS]. It can be shown alongside other graphic layers such as canvas. It can be configured with two options:
 
 *   `size`: A 2-element array giving the width and height of the canvas in pixels. It defaults to 960x540.
 
-By default the HTML is placed over the canvas layers using absolute positioning, so that it is always visible.
+To use the HTML buffer, create an HTML layer using the Layers panel. This will control where the HTML layer is stacked compared to other layers, such as canvases. To show a layer, write to the corresponding pin in the `io.html` buffer.
 
-The HTML IO buffer interface has `out` and `in` objects. The first can be manipulated by game code to tell the IO buffer what HTML templates to display, and what data to use for them. The second provides the values entered by the user, useful in the case that the user can manipulate them (using form elements, for example). 
+Each pin is represented by an object with the following attributes: 
 
-Both `out` and `in` are in the format `{ templateName: { asset: "", values: { name: value, ... }, ... }, ...}`
-
-*   `templateName`: Replace this key with a unique name that you use for your template. 
 *   `asset`: The name of the HTML asset that is used as a template
-*   `values`: An object mapping attribute names to the data associated with them.
+*   `values`: An object mapping attribute names to the data associated with them. Values can be shown in the HTML, and also reflect updates made by the player (such as HTML form inputs). 
+*   `initialValues`: Like `values`, but only set when the layer is first shown. This allows you to provide default inputs for HTML inputs such as text boxes, and let the player override them.  
 
 Here is an example HTML template, using a form. To understand it, it is worth look at the [Rivets.JS] documentation as well. 
 
@@ -191,14 +189,7 @@ Notice that all values are bound to the `data` object. Rivets.JS allows other ob
 
 Rivets.JS uses direct function calls to handle DOM events, which is not compatible with RedWire. Instead, the target of the event (such as `data-on-click="form.done"` in the above example) is treated as a boolean. It is set to true for the tick immediately following the event firing, and false the rest of the time.
 
-The "updateHtmlTemplate" transformer can be useful to gather form data from the player. The first time it is run, it displays the template using the values provided by the memory. After that, all data sent by the HTML IO buffer are copied over to the memory. It takes the following pins:
-
-*   `htmlIo` (inout): A link to the HTML IO buffer
-*   `memoryValues` (inout) : A link to the data used to fill the template
-*   `assetName` (in): The name of the asset containing the template
-*   `templateName` (in): A unique name for the template. 
-
-To format your HTML templates, consider loading a new CSS file, which applies styles to the `#gameContant` div and it's children. 
+To format your HTML templates, consider loading a new CSS file, which applies styles to the `#gameContant` div and its children. 
 
 
 ## HTTP 
