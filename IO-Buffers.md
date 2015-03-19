@@ -222,6 +222,21 @@ The `io.time` buffer is useful for getting the current time, or measuring the ti
 To use it to measure time, use an emitter to store the value of `io.time` in memory, and then later use the difference between the new time and the previous time to know how many milliseconds have passed in the interval.
 
 
+## Browser Location
+
+The browser location buffer gives access to the current URL. This allows the developer to pass parameters to the game. For example a link like `http://redwire.io/game/bd02558e68c85865/play?externalId=1234` contains a the "externalId" parameter in the query string, that the game can use to pass to metrics data.
+
+`io.location` provides a read-only object with the following properties:
+
+* url - The complete URL, like `http://redwire.io/game/bd02558e68c85865/play?externalId=1234`
+* protocol: The protocol, either `http` or `https` 
+* host: The host, like `redwire.io`
+* port: The port, like 80
+* path: The path, like `/game/bd02558e68c85865/play`
+* query: The query portion (following the question mark), split into an object for convenience. In the example above, this would be `{ externalId: "1234" }`
+* hash: The hash, following the `#` sign   
+
+
 [this keycode table]: http://www.cambiaresearch.com/articles/15/javascript-char-codes-key-codes 
 [Mozilla's demo]: https://developer.mozilla.org/samples/canvas-tutorial/6_1_canvas_composite.html
 [Line styles details]: http://www.whatwg.org/specs/web-apps/current-work/multipage/the-canvas-element.html#line-styles
