@@ -237,6 +237,40 @@ The browser location buffer gives access to the current URL. This allows the dev
 * hash: The hash, following the `#` sign   
 
 
+## RedMetrics game analytics
+
+RedWire is integrated with the open-sourcea and open-data game analytics service called [RedMetrics](https://redmetrics.io).
+
+To use RedMetrics, first visit the website in order to [create a new game and a new game version](https://redmetrics.io/admin/gameVersion). Copy the unique IDs that the website provides, you'll need them later.
+
+Next, switch back to the editing view of your RedWire game. Configure the RedMetrics service in the IO panel in the lower-right of the game editing interface. Fill in `https://api.redmetrics.io` as the server name and paste the game version ID you copied earlier.
+
+Already at this stage, RedMetrics will publish _snapshots_ of your gameplay at regular intervals. In order to send _events_ and provide detailed _player_ information, you need to send data to the `io.metrics` buffer.
+
+The `io.metrics` buffer has a `player` attribute that defines the player information. This player defines an object with the following propertes:
+
+* birthDate - Date. This date _must not_ be more exact than the nearest month and year. You can use the `Date().toISOString()` function to format it.
+* region - String
+* country - String
+* gender - String (either "MALE", "FEMALE", or "OTHER")
+* externalId - String that can be set by developers in order to link the player with another database. This _must not_ be a personally identifiable marker such as an email address.
+* customData - Object containing arbitrary data. This _must not_ be contain personally identifiable markers such as name or exact address.
+
+The `io.metrics` buffer also contains an `events` buffer. It's used much like drawing shapes using the `io.canvas` buffer. Each event is represented by an object with the following properties:
+
+* type - String. Standard event types are: 
+    * "start"
+    * "end"
+    * "win"
+    * "fail"
+    * "restart"
+    * "gain"
+    * "lose"
+* customData - Any data structure. For "gain" and “lose” events, specifies the number of things are gained or lost.
+* section - String. Section String describing what "level" the player was in when the event occured. Adding more elements separated by points specifiy the section within a hierarchy. For example, “level1.section2.subsection3”
+* coordinates - Array. Coordinate where the event occurred 
+
+
 [this keycode table]: http://www.cambiaresearch.com/articles/15/javascript-char-codes-key-codes 
 [Mozilla's demo]: https://developer.mozilla.org/samples/canvas-tutorial/6_1_canvas_composite.html
 [Line styles details]: http://www.whatwg.org/specs/web-apps/current-work/multipage/the-canvas-element.html#line-styles
