@@ -11,14 +11,14 @@
 
 ## Getting the code
 
-The branch that currently contains the last, fully-working version is the **master** branch. To get a local copy of the repository in a folder named _RedWireFolderName_, type:
+The branch that currently contains the last, fully-working version is the **master** branch. To get a local copy of the repository in a folder named _RedWire_, type:
 ```
- git clone https://github.com/CyberCRI/RedWire.git *RedWireFolderName*
+ git clone https://github.com/CyberCRI/RedWire.git 
 ```
 
 ## Downloading the dependencies
 
-To get the project dependencies go to the client folder *RedWireFolderName*/client and then type:
+To get the project dependencies go to the client folder *RedWire*/client and then type:
 ```
  npm install
  bower install
@@ -31,19 +31,43 @@ To then compile the code as soon as it is edited, type in the same folder:
  grunt watch
 ```
 
-## Deployment
+## Running
 
-To deploy it locally go to the server folder _RedWireFolderName_/server and then type:
+RedWire uses [deployed](http://deployd.com/) as a back-end, and another web server, such as [nginx](http://nginx.org/) as a front-end. In addition, RedWire uses the HTML5-mode URL rewriting mode in AngularJS in order to have easily sharable URLs. 
+
+In practice, this means that:
+* All request URLs starting with `/api` are forwarded onto the back-end (reverse proxy)
+* All remaining requests to valid files can be served directly
+* Any requests to invalid files (like `/` or `/game`) are served with `/index.html` 
+
+### Running the backend
+
+Go to the server folder _RedWire_/server and then type:
 ```
  dpd -e dev
 ```
 
-On Mac OSX with MongoDB already installed via Homebrew, this may not work due to a bug in deployd. In that case, you can use the `server/runProduction.coffee` script instead, which will launch it on port 5000.
+If this works, the back-end will run on port 2403.
 
-## DB initialization
+However, on Mac OSX with MongoDB already installed via Homebrew, this may not work due to a bug in deployd. In that case, you can use the `server/runProduction.coffee` script instead, which will launch it on port 5000. Don't forget to run MongoDB before launching deployd, or deployd will quit on the first connection attempt.
+
+### Running the front-end
+
+We use nginx to run the front-end, but you can probably use any web server you like. 
+
+### Reverse proxy
+
+We include a [sample nginx config file](https://github.com/CyberCRI/RedWire/blob/master/server/redwire.nginx.sample.conf) that shows you how to dispatch requests to the correct files or other servers. To use it, simply copy the sample config file to create your own, and load it with nginx. On OSX this can be done by adding an `include` directive into the `/usr/local/etc/nginx/nginx.conf` file. 
+
+Again, you could likely use another web server can forward on requests to other services. We would appreciate any additional sample configurations!
+
+
+## Initializing the database with games
+
+On a fresh install there won't be any games in the database. Let's fix that!
 
 ### 1 - Key generation
-You first have to generate a dpd key. Go to the server folder _RedWireFolderName_/server and then type:
+You first have to generate a dpd key. Go to the server folder _RedWire_/server and then type:
 ```
  dpd keygen
  dpd showkey
@@ -51,7 +75,7 @@ You first have to generate a dpd key. Go to the server folder _RedWireFolderName
 Copy the generated key.
 
 ### 2 - Pairing with the dashboard
-In your browser, go to 
+In your browser, go to the dashboard (the link below assumes that deployd is running on port 2403, but it could be 5000 if you are using the `runProduction.sh` script).
 ```
 http://localhost:2403/dashboard/users/data/
 ```
@@ -61,16 +85,14 @@ Paste the key when requested.
 Create an admin user.
 
 ### 4 - Game initialization
-In your console, go to client folder, then type
+In your console, go to client folder, then type (again, assuming deployd is on port 2403):
 ```
 tools/reset_db.coffee http://localhost:2403 *adminUserName* *adminPassword* games/*
 ```
 
-
 ## Test
 
-To test RedWire, you just need to access *http://localhost:2403* from your browser.
-
+To test RedWire, you just need to access *http://localhost:2403* from your browser (change the port as necessary).
 
 
 ## Frequently Encountered Errors
