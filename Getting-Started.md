@@ -77,7 +77,7 @@ Copy the generated key.
 ### 2 - Pairing with the dashboard
 In your browser, go to the dashboard (the link below assumes that deployd is running on port 2403, but it could be 5000 if you are using the `runProduction.sh` script).
 
-http://localhost:2403/dashboard/users/data/
+[http://localhost:2403/dashboard/users/data/]
 
 Paste the key when requested.
 
