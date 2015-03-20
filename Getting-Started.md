@@ -76,9 +76,9 @@ Copy the generated key.
 
 ### 2 - Pairing with the dashboard
 In your browser, go to the dashboard (the link below assumes that deployd is running on port 2403, but it could be 5000 if you are using the `runProduction.sh` script).
-```
+
 http://localhost:2403/dashboard/users/data/
-```
+
 Paste the key when requested.
 
 ### 3 - Admin user
@@ -92,7 +92,7 @@ tools/reset_db.coffee http://localhost:2403 *adminUserName* *adminPassword* game
 
 ## Test
 
-To test RedWire, you just need to access *http://localhost:2403* from your browser (change the port as necessary).
+To test RedWire, you just need to access http://localhost:2403 from your browser (change the port as necessary).
 
 
 ## Frequently Encountered Errors
