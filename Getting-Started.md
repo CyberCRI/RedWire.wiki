@@ -42,7 +42,7 @@ In practice, this means that:
 
 ### Running the backend
 
-Go to the server folder _RedWire_/server and then type:
+Go to the server folder `RedWire/server` and then type:
 ```
  dpd -e dev
 ```
@@ -67,7 +67,7 @@ Again, you could likely use another web server can forward on requests to other 
 On a fresh install there won't be any games in the database. Let's fix that!
 
 ### 1 - Key generation
-You first have to generate a dpd key. Go to the server folder _RedWire_/server and then type:
+You first have to generate a dpd key. Go to the server folder `RedWire/server` and then type:
 ```
  dpd keygen
  dpd showkey
@@ -77,7 +77,7 @@ Copy the generated key.
 ### 2 - Pairing with the dashboard
 In your browser, go to the dashboard (the link below assumes that deployd is running on port 2403, but it could be 5000 if you are using the `runProduction.sh` script).
 
-[http://localhost:2403/dashboard/users/data/]
+[http://localhost:2403/dashboard/users/data/](http://localhost:2403/dashboard/users/data/)
 
 Paste the key when requested.
 
@@ -92,7 +92,7 @@ tools/reset_db.coffee http://localhost:2403 *adminUserName* *adminPassword* game
 
 ## Test
 
-To test RedWire, you just need to access http://localhost:2403 from your browser (change the port as necessary).
+To test RedWire, you just need to access [http://localhost:2403](http://localhost:2403) from your browser (change the port as necessary).
 
 
 ## Frequently Encountered Errors
