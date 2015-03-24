@@ -1,12 +1,10 @@
 ## Prerequisites
 
 * [Node.js](http://nodejs.org/)
-
 * [NPM](https://npmjs.org/)
-
-* Global installation of Deployd:
+* Global installation of Deployd, bower, et grunt-cli:
 ```
- sudo npm install -g deployd
+ sudo npm install -g deployd bower grunt-cli
 ```
 
 ## Getting the code
