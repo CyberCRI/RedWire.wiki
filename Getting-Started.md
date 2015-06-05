@@ -80,13 +80,29 @@ In your browser, go to the dashboard (the link below assumes that deployd is run
 Paste the key when requested.
 
 ### 3 - Admin user
-Create an admin user.
+Create an admin user in the deployd dasboard. Click on "Data" under the Users collection, then type in a new user at the bottom. You'll need a username, a password, and check the "isAdmin" box to make it an admin user.
 
 ### 4 - Game initialization
-In your console, go to client folder, then type (again, assuming deployd is on port 2403):
+There is a script called `tools/command_db.coffee` that can be used to import and remove from the database without going through the RedWire interface. Here we will use it to import games into the database.
+
+First, navigate to the client folder in your console.
+
+In Mac or Linux you can type something like the following to import the latest games stored in GitHub (again, assuming deployd is on port 2403):
+
 ```
-tools/reset_db.coffee http://localhost:2403 *adminUserName* *adminPassword* games/*
+tools/command_db.coffee -b http://localhost:2403 -u *adminUserName* -p *adminPassword* import games/v4/*
 ```
+
+In Windows, the shell won't let you import all the games at once. You'll have to do one at a time like this:
+
+```
+coffee tools/command_db.coffee -b http://localhost:2403 -u *adminUserName* -p *adminPassword* import games/v4/animal_train_v4.json
+```
+
+Or you can use a for loop to load a whole directory like this:
+
+'''for %f in (games\v4\*) do coffee tools/command_db.coffee -b http://localhost:2403 -u *adminUserName* -p *adminPassword* import %f
+'''
 
 ## Test
 
