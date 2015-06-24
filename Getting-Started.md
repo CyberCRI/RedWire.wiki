@@ -16,7 +16,7 @@ The branch that currently contains the last, fully-working version is the **mast
 
 ## Downloading the dependencies
 
-To get the project dependencies go to the client folder *RedWire*/client and then type:
+To get the project dependencies go to the client folder `RedWire/client` and then type:
 ```
  npm install
  bower install
@@ -31,7 +31,7 @@ To then compile the code as soon as it is edited, type in the same folder:
 
 ## Running
 
-RedWire uses [deployed](http://deployd.com/) as a back-end, and another web server, such as [nginx](http://nginx.org/) as a front-end. In addition, RedWire uses the HTML5-mode URL rewriting mode in AngularJS in order to have easily sharable URLs. 
+RedWire uses [deployd](http://deployd.com/) as a back-end, and another web server, such as [nginx](http://nginx.org/) as a front-end. In addition, RedWire uses the HTML5-mode URL rewriting mode in AngularJS in order to have easily sharable URLs. 
 
 In practice, this means that:
 * All request URLs starting with `/api` are forwarded onto the back-end (reverse proxy)
@@ -85,7 +85,7 @@ Create an admin user in the deployd dasboard. Click on "Data" under the Users co
 ### 4 - Game initialization
 There is a script called `tools/command_db.coffee` that can be used to import and remove from the database without going through the RedWire interface. Here we will use it to import games into the database.
 
-You will need to have coffee-script installed. You can get it with <code>npm install -g coffee-script</code>
+You will need to have CoffeeScript installed. You can get it with `npm install -g coffee-script`
 
 First, navigate to the client folder in your console.
 
@@ -103,12 +103,13 @@ coffee tools/command_db.coffee -b http://localhost:2403 -u *adminUserName* -p *a
 
 Or you can use a for loop to load a whole directory like this:
 
-'''for %f in (games\v4\*) do coffee tools/command_db.coffee -b http://localhost:2403 -u *adminUserName* -p *adminPassword* import %f
+'''
+for %f in (games\v4\*) do coffee tools/command_db.coffee -b http://localhost:2403 -u *adminUserName* -p *adminPassword* import %f
 '''
 
 ## Test
 
-To test RedWire, you just need to access [http://localhost:2403](http://localhost:2403) from your browser (change the port as necessary).
+To test RedWire, you just need to access [http://localhost:2403/tests/index.html](http://localhost:2403/tests/index.html) from your browser (change the port as necessary).
 
 
 ## Frequently Encountered Errors
