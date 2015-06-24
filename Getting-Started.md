@@ -85,6 +85,8 @@ Create an admin user in the deployd dasboard. Click on "Data" under the Users co
 ### 4 - Game initialization
 There is a script called `tools/command_db.coffee` that can be used to import and remove from the database without going through the RedWire interface. Here we will use it to import games into the database.
 
+You will need to have coffee-script installed. You can get it with <code>npm install -g coffee-script</code>
+
 First, navigate to the client folder in your console.
 
 In Mac or Linux you can type something like the following to import the latest games stored in GitHub (again, assuming deployd is on port 2403):
