@@ -141,24 +141,15 @@ This circle is beautiful, of course. But let's use some professional artwork for
 
 ## Step 5: Images
 
-Why not a background image? Grab the wallpapers from the awesome [A MAZE game festival](http://amaze-berlin.de/2014/do-you-wallpapers) and download them to your computer. Then you can drag them onto the grey box in the assets panel.
+Why not a background image? Grab the wallpapers from the awesome [A MAZE game festival](http://amaze-berlin.de/2014/do-you-wallpapers) and download them to your computer. Then you can drag them onto the assets panel.
 
 Each asset has a name. By default the name is equal to the filename used to import it, but you can click on the name to change it. In this case, let's change the name to "amaze".
 
 ![assets](images/assets.png)
 
-Drag a new emitter onto the board to draw the image. You can call it something like "Draw the background" and send the following value to "io.canvas.bg" (the background layer):
+Drag a "Draw Image" processor onto the board to draw the picture. You can call it something like "Draw the background" and set the canvas pin to draw to "io.canvas.bg" (the default background layer). 
 
-```javascript
-[{ 
-    type: "image", 
-    asset: "amaze",
-    position: [0, 0],
-    scale: 1/2
-}]
-```
-
-You can see from the code that it draws an image, with the upper-left at [0, 0] and scaled to half size because the picture is about twice as large as the canvas size (which is 960x540). 
+You might want to edit the draw chip to scale the picture so that it fits nicely into the canvas (which is 960x540). You can do so by setting the "scale" pin to `1/2` or `0.5`. 
 
 If all goes well, the image will set behind the circle . That's because the "bg" layer is in back of the "fg" layer used for the circle. You can drag the layers around in the layer panel to change the order.
 
