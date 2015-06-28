@@ -287,7 +287,7 @@ We're already storing the click positions in memory, but now we need to setup th
 
 Now, move "Draw Circle" under the splitter. Edit "Draw Circle" to use `bindings.click` instead of `io.mouse.position`. 
 
-Finally, you can remove the "If" switch that doesn't serve a purpose anymore, or reverse the condition so that it says "Click somewhere" only when the mouse is up. The board will look like this:
+Finally, you can remove the "If" switch that doesn't serve a purpose anymore, or reverse the condition so that it says "Click somewhere" only when the mouse is up (the condition would be something like `!io.mouse.down`). The board will look like this:
 
 ![sequence board](images/splitterBoard.png)
 
