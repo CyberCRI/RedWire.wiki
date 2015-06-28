@@ -104,35 +104,33 @@ Recording is great, but it does take RedWire longer to recalculate after each ch
 
 ## Step 4: React to the mouse button
 
-Let's say we want to have the circle change color when we press it. We can do this easily be editing the chip and setting the `fillStyle` to something like `fillStyle: io.mouse.down && "green" || "red"` or `fillStyle: io.mouse.down ? "green" : "red"`. This is JavaScript syntax for picking the color "green" when the mouse is down (the pin `io.mouse.down` is true when the mouse is down, and false when it is up). 
+Let's say we want to have the circle change color when we press it. We can do this easily be editing the chip and setting the `color` to something like `io.mouse.down && "green" || "red"` or `io.mouse.down ? "green" : "red"`. This is JavaScript syntax for picking the color "green" when the mouse is down (the pin `io.mouse.down` is true when the mouse is down, and false when it is up). 
 
-But what if we want to do something more complicated, like drawing a circle when the mouse is down, but writing text when the mouse is up? This is a pain with a single emitter. But a _switch_ let's us do this easily.
+But what if we only want to draw the circle when the mouse button is pressed? This is a bit different. To return to the electronics metaphor, we want to either power up or power down our chip depending on what the user is doing. This is where _switches_ come in.
 
-A switch is another type of chip, with input and output pins like the others. But a switch can have "children", and control which of those children are turned on at each frame. It makes this decision based on its input. So in our case, we can use a switch that turns on one chip when the mouse is down, and another when the mouse is up.
+A switch is another type of chip, with input and output pins like the others. But a switch can have "children", and control which of those children are turned on at each frame. It makes this decision based on its input. So in our case, we can use a switch that activates its children only when the mouse is down.
+
+RedWire comes with a switch called "On Mouse Down". You can drag it over to your board, and then drag the "Draw Circle" chip under it, like in the following image: 
+
+![on mouse down board](images/onMouseDownBoard.png)
+
+Play the game, and now you should should only see the circle shown when you click.
+
+But what if we want to do something more complicated, like drawing a circle when the mouse is down, but writing text when the mouse is up? To do that, we can use a switch that turns on one chip when the mouse is down, and another when the mouse is up.
 
 ![switch](images/switch.png)
 
-The easiest way to do this is to use the "If" switch, that you'll find in the Switches tab of the toolbox. You can drag it over to the board just like you did for the first emitter. 
+The easiest way in RedWire is to use the "If" switch, that you'll find in the Switches tab of the toolbox. You can drag it over to the board just like you did for the first emitter. 
 
 Click edit and give the switch a name, like "If the mouse is down". Here, the switch already has a pin, called "value". In the box on the right, provide it the value `io.mouse.down`.
 
 ![if dialog](images/ifDialog.png)
 
-Now drag the existing emitter and drop it on the if switch. This means that the emitter will only be turned on when the mouse is down. 
+Now drag the "Draw Circle" chip and drop it on the "If" switch. This means that the "Draw Circle" will only be turned on when the mouse is down. You can then delete the previous "On Mouse Down" chip.
 
-Like an "if-else" expression in many programming languages, you can give it a second child that is turned on when the value is false. To do so, drag a new emitter from the toolbox onto the if switch.
+Like an "if-else" expression in many programming languages, you can give it a second child that is turned on when the value is false. To do so, drag a "Draw Text" chip from the toolbox onto the if switch.
 
-Call the new one "Draw text", send the value to `io.canvas.fg`, and give it the following code:
-
-```javascript
-[{ 
-    type: "text", 
-    text: "Click somewhere!",
-    fillStyle: "red",
-    font: "40px Courier New",
-    position: io.mouse.position
-}]
-```
+Click edit, set the "canvas" pin to `io.canvas.fg`, and change the text to `"Click somewhere"`.
 
 When you hit play, you should see the text except when you click, when it will change into a circle. 
 
