@@ -37,7 +37,9 @@ At this point, you need to login. Hit the "Login" button in the upper-right, and
 
 Now the "Fork" button will become available. Press it and you will see that the top now says "Blank (version 1) by [username]".
 
-While we're at it, let's make this game our by changing it's name. Click on the name "Blank" and type in something else, like "Super Circle Game", and click the checkbox. Now go ahead and save it by pressing the "Save" button on the upper-right. You'll see that we're now on version 2. 
+While we're at it, let's make this game our by changing it's name. Click on the name "Blank" and type in something else, like "Super Circle Game", and click the checkbox.  
+
+Although we've made changes on our own computer, no one else can see them yet. Now go ahead and show the world your forked game by pressing the "Publish" button on the upper-right. You'll see that we're now on version 2. 
 
 So far, so good... now let's make the game actually _do_ something.
 
@@ -46,41 +48,35 @@ So far, so good... now let's make the game actually _do_ something.
 
 In RedWire, every bit of functionality, every line of code, is contained within a _chip_. Like chips in electronics, each has _pins_ that can take values in and send them out. One of these chips is called the _IO buffer_. The _IO buffer_ lets the game interact with the outside world, including the player. For example, mouse movement, keyboard presses, graphics and sound all go through the IO buffer. 
 
-Let's do something very simple: draw a circle on the screen. In order to do this, we need to put in a chip that sends the circle to the _canvas_ pin on the IO buffer. We'll use an emitter chip to do this. You can think of it like in the diagram below:
+Let's do something very simple: draw a circle on the screen. In order to do this, we need to put in a chip that sends the circle to the _canvas_ pin on the IO buffer. We'll use the "Draw Circle" chip to do exactly that.
 
 ![emitter](images/emitter.png)
 
-You'll find the emitter in the "Basic" tab in the Toolbox panel in the upper-right. Click it and drag it over to the board, where you can drop it on top of the "Play the game" chip. Once it's there, you can click the edit button ![edit](images/editButton.png).
+You'll find the "Draw Circle" chip under the "Processors" tab in the Toolbox panel in the upper-left. Click it and drag it over to the board, where you can drop it on top of the "Main" chip. Once it's there, you can click the edit button ![edit](images/editButton.png).
 
-This button will bring up a big dialog box where you can fill out what the emitter does. You can start by giving it a name on the top, like "Draw a circle". 
+This button will bring up a big dialog box where you can fill out what the chip does. You can start by giving it a name on the top, like "Draw a circle". 
 
-An emitter doesn't have any pins to start out with. To create one, press the plus button. The big black box is the _source_, where you provide the value that the emitter will send out. The smaller box on the right is the _destination_, where the emitter's pin is wired up to. In the destination on the right, put in `io.canvas.fg`. In the source box, put in the following code:
+For the time being, we don't actually see anything on the screen. That's because we didn't yet tell the chip what layer to draw the circle on. Click on the drop down box in the middle near the bottom, next to "canvas", and pick "simple". A text box will appear to the right. Now enter `io.canvas.fg` into the box.
 
-```javascript
-[{ 
-    type: "circle", 
-    fillStyle: "blue", 
-    position: [150, 200], 
-    radius: 100
-}]
-``` 
-
-The window should like the picture below:
-
-![emitter dialog](images/emitterDialog.png)
-
-Once you OK, you should see a blue circle drawn in the middle. 
+Once you hit the Done button, you should see a blue circle drawn in the middle. 
 
 ![blue circle](images/blueCircle.png)
 
-Let's go over what we just did. The code we typed in describes a list of _shapes_ that we want to display. The shapes are written as JavaScript objects. Each shape has a type (e.g. circle, rectangle, path) and some other properties that describes how they appear (color, position, size, etc.). In this case, we asked to draw a shape of type "circle", filled in with blue, at the position [150, 200] in X, Y coordinates, with a radius of 100. 
+The window should like the picture below:
 
-We set the destination of the pin to a layer called "fg". If you look at the layers panel on the bottom right, you'll see that this game has two layers by default: "bg" and "fg". By clicking the plus button beneath these two, you can add more layers. 
+![draw a circle dialog](images/drawACircleDialog.png)
+
+What if we don't want the circle to be blue? Well, just click the edit button next to the "Draw Circle" chip again, and enter a value like `"red"` into the first big text box. Press Done again and the circle should have changed colors. In fact, pretty much all [CSS colors](https://developer.mozilla.org/docs/CSS/color) should do.
+
+We can also change the position of the circle by providing a position for the "position" pin. Positions in RedWire are provided as 2-element arrays, in the `[x, y]` format. So we can give a position like `[200, 100]`, which will draw the a circle that's centered 200 pixels to the right, and 100 pixels down. 
+
+Changing the size of the circle is even easier- just provide a number to the "radius" pin.  
+
+Finally, let's talk about layers. We set the "canvas"  pin to a layer called "fg". If you look at the layers panel on the bottom right, you'll see that this game has two layers by default: "bg" and "fg". By clicking the plus button beneath these two, you can add more layers. 
 
 ![layers](images/layers.png)
 
-
-You can play around with the different values for the position, radius and fill style (pretty much all [CSS colors](https://developer.mozilla.org/docs/CSS/color) should do), and when you should save again. Next, let's make this interactive!
+Next, let's make this interactive!
 
 
 ## Step 3: Follow the mouse
