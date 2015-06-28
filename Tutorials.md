@@ -285,22 +285,13 @@ We're already storing the click positions in memory, but now we need to setup th
 
 ![sequence board](images/splitterDialog.png)
 
-Now, move "Draw Circle" under the splitter. Edit "Draw Circle" to use `bindings.click` instead of `io.mouse.position`. The code for "Draw Circle" now looks like:
-
-```javascript
-[{ 
-    type: "circle", 
-    fillStyle: "blue", 
-    position: bindings.click, 
-    radius: memory.radius
-}]
-```
+Now, move "Draw Circle" under the splitter. Edit "Draw Circle" to use `bindings.click` instead of `io.mouse.position`. 
 
 Finally, you can remove the "If" switch that doesn't serve a purpose anymore, or reverse the condition so that it says "Click somewhere" only when the mouse is up. The board will look like this:
 
 ![sequence board](images/splitterBoard.png)
 
-By now, we've taken a tour of most of the RedWire functionality. Only one building block remains: transformers.
+By now, we've taken a tour of most of the RedWire functionality. Only two building blocks remain: transformers and circuits.
 
 
 ## Step 9: Transform and roll out! 
