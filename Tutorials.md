@@ -120,7 +120,7 @@ But what if we want to do something more complicated, like drawing a circle when
 
 ![switch](images/switch.png)
 
-The easiest way in RedWire is to use the "If" switch, that you'll find in the Switches tab of the toolbox. You can drag it over to the board just like you did for the first emitter. 
+The easiest way in RedWire is to use the "If" switch, that you'll find in the Switches tab of the toolbox. You can drag it over to the board just like you did for the first chip. 
 
 Click edit and give the switch a name, like "If the mouse is down". Here, the switch already has a pin, called "value". In the box on the right, provide it the value `io.mouse.down`.
 
@@ -182,7 +182,7 @@ To get this to work, we'll create a pin in memory called "radius". First, make s
 
 ![add memory](images/addMemory.png)
 
-Type in "radius" for the name, and give 100 for the value.
+Type in `radius` in the text box on the left, and `100` in the text box on the right. This means that we want to create a memory pin called "radius" with an initial value of 100.
 
 ![memory radius](images/memoryRadius.png)
 
@@ -190,7 +190,11 @@ Now edit the "Draw circle" chip so that the radius is equal to `memory.radius`. 
 
 Once again, once you start modifying the memory, make sure that you do it on the first frame if you want it to be saved with the game!
 
-Now, drop a new emitter on the board, and call it "Increase the radius". Set the calculated value to `memory.radius + 1`, and send the value to `memory.radius`:
+Now we want to radius to change over time. We're going to use a new type of chip do do this, called an _emitter_. An emitter is a chip that doesn't do anything by itself, but let's manipulate memory and IO values as we'd like.
+
+Drag an emitter chip from under the "Basic" tab on to the board. Click on its edit button. Call it "Increase the radius". 
+
+Emitters work by calculating a value and then sending that value to a pin. In the big box in the middle is where we do the calculating. In our case, we want to put `memory.radius + 1`. On the right, we say where we want to send that value. Since we want to overwrite the previous radius, we'll set the box on the right to `memory.radius`:
 
 ![increase radius](images/increaseRadius.png)
 
