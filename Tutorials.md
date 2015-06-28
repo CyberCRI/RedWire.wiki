@@ -194,7 +194,7 @@ Now we want to radius to change over time. We're going to use a new type of chip
 
 Drag an emitter chip from under the "Basic" tab on to the board. Click on its edit button. Call it "Increase the radius". 
 
-Emitters work by calculating a value and then sending that value to a pin. In the big box in the middle is where we do the calculating. In our case, we want to put `memory.radius + 1`. On the right, we say where we want to send that value. Since we want to overwrite the previous radius, we'll set the box on the right to `memory.radius`:
+Emitters work by calculating a value and then sending that value to a pin. Press the plus button in the middle of the dialog box. In the big box in the middle is where we do the calculating. In our case, we want to put `memory.radius + 1`. On the right, we say where we want to send that value. Since we want to overwrite the previous radius, we'll set the box on the right to `memory.radius`:
 
 ![increase radius](images/increaseRadius.png)
 
