@@ -85,16 +85,9 @@ We can't get very far with a circle that doesn't move. In in order to do that, w
 
 ![follow mouse](images/followMouse.png)
 
-All we need to do it edit the chip, and change that static position `[150, 200]` to `io.mouse.position`. In the end, your code should look like this:
+All we need to do it edit the chip, and change that static position to `io.mouse.position`. In the end, your "Draw Circle" chip should look like this:
 
-```javascript
-[{ 
-    type: "circle", 
-    fillStyle: "blue", 
-    position: io.mouse.position, 
-    radius: 100
-}]
-```
+![moving circle](images/movingCircle.png)
 
 In order to see what this does, hit the blue "play" button in the upper left of the screen. As you move the mouse around the game screen, the circle should follow you. 
 
