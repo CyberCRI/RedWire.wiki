@@ -300,39 +300,35 @@ _Transformers_ are basically just JavaScript functions, but they have a special 
 
 Generally, transformers are useful to avoid typing long blocks of code in an emitter, and to centralize code that you use multiple times.  
 
-Let's create our own transformer to see how it's done. In the toolbox, open the "Transformers" tab and hit the plus button at the bottom. Give the transformer the name "drawBg" (because we'll be calling it from JavaScript, it's more practical to use names without spaces). Copy the following code in the big box:
+Let's create our own transformer to see how it's done. Let's make a transformer that helps us draw stars!
+
+In the toolbox, open the "Transformers" tab and hit the plus button at the bottom. Give the transformer the name "makeStarPoints" (because we'll be calling it from JavaScript, it's more practical to use names without spaces). 
+
+Transformers can take arguments just like functions in other languages. You can add an argument by pressing the plus button under "Arguments", and putting the name in the box. In our case, our transformer will take 3 arguments: `nPoints`, `innerRadius`, and `outerRadius`.
+
+Creating the star shape itself requires a bit of geometry, but we'll steal an algorithm from off the internet - [thanks, Larry Spencer](http://www.fascinatedwithsoftware.com/blog/post/2012/11/03/How-to-Draw-a-Star-with-HTML5.aspx)! Copy the following code into the big text box:
 
 ```javascript
-return [{ 
-    type: "image", 
-    asset: asset,
-    position: [0, 0],
-    scale: 0.5
-}];
+var points = [];
+for (var ixVertex = 0; ixVertex <= 2 * nPoints; ++ixVertex) {
+    var angle = ixVertex * Math.PI / nPoints - Math.PI / 2;
+    var radius = ixVertex % 2 == 0 ? outerRadius : innerRadius;
+    points.push([radius * Math.cos(angle), radius * Math.sin(angle)]);
+}
+return points;
 ```
 
-This is pretty much the same code as we used to draw the background in the emitter, except for two differences: 
+Notice that like classic JavaScript functions, the transformer can have local variables, and must `return` a value at the end to do anything useful. 
 
-1. We added a `return` to the beginning, since JavaScript functions don't do this automatically. 
-2. We don't just draw the "amaze" image every time. Instead, we want the transformer to take the name of the asset as an argument.
+The result should look like:
 
-Now add the argument by pressing the plus button under "Arguments", and give it the name "asset". It should look like so:
+![star transformer](images/starTransformer.png)
 
-![transformer](images/transformer.png)
+To use it, drag a "Draw Path" processor onto the board, call it "Draw a star", and send the shape to following to `io.canvas.fg`. Set the position to something like `[300, 300]`, and set the "points" pin to `transformers.makeStarPoints(5, 50, 100)`.
 
-Press "Done". Now edit the "Draw background" emitter and replace the block of code with the short and sweet `transformers.drawBg("amaze")`. When you hit "Done" again, you should see exactly the same result. How boring is that?
+![draw star path](images/drawStarPath.png)
 
-Allright, let's see why that's cool. Add the second wallpaper image as an asset, calling it "amazeNight". 
-
-![amaze night](images/amazeNightAssets.png)
-
-Then change the "Draw background" emitter so that is changes the background depending on the current radius. You can use this code: 
-
-```javascript
-memory.radius > 100 && transformers.drawBg("amaze") || transformers.drawBg("amazeNight")
-```
-
-When you hit play, you'll see that the background will change as the circles grow and shrink.
+When you hit Done, you'll see your pretty star!
 
 
 ## Step 10: Circuits
@@ -353,48 +349,15 @@ When you do this, you'll see that the board, memory, and layers panels will lose
 
 Let's create a new canvas layer, called "fg". Since this is a new circuit, the name won't conflict with the existing one.
 
-Creating the star shape itself requires a bit of geometry, but we'll steal an algorithm from off the internet - [thanks, Larry Spencer](http://www.fascinatedwithsoftware.com/blog/post/2012/11/03/How-to-Draw-a-Star-with-HTML5.aspx)! Create a transformer called "makeStarPoints" and give it 3 arguments: nPoints, innerRadius, and outerRadius. Then give it the following body: 
+We want to have the star drawing happen inside this circuit. Go back to the main circuit and look for the arrow button next to the "Draw a star" chip you made in the last step. Pressing the button will open a menu where you can tell RedWire to move the chip to the "star" circuit.
 
-```javascript
-var points = [];
-for (var ixVertex = 0; ixVertex <= 2 * nPoints; ++ixVertex) {
-    var angle = ixVertex * Math.PI / nPoints - Math.PI / 2;
-    var radius = ixVertex % 2 == 0 ? outerRadius : innerRadius;
-    points.push([radius * Math.cos(angle), radius * Math.sin(angle)]);
-}
-return points;
-```
-
-The result should look like:
-
-![star transformer](images/starTransformer.png)
-
-To use it, drag a new emitter into the board, call it "Draw star", and send the following to `io.canvas.fg`:
-
-```javascript
-[{
-    type: "path",
-    points: transformers.makeStarPoints(5, 50, 100),
-    fillStyle: "green",
-    translation: [200, 200]
-}]
-```
+![move circuit button](images/moveCircuitButton.png)
 
 Once you click Done, you'll see... nothing. Because we haven't included the _star_ circuit into the _main_ circuit yet. To do that, click the "home" button at the top of the board to switch back to the main board. Then drag the star circuit into the board right at the top. You'll see a new layer created for the main board, also called "star". This layer contains all the visual output of the star circuit. We can move them around just like the other layers.
 
 Now switch back to the star circuit by clicking the gray button right next to the circuit chip in the board ![switch circuit instance button](images/changeCircuitInstanceButton.png). Let's give the star some animation.
 
-Add a new variable to memory- "frameCount", and give an initial value, like 100. Then modify the "Draw Star" chip to rotate the star by this number of degrees:
-
-```javascript
-[{
-    type: "path",
-    points: transformers.makeStarPoints(5, 50, 100),
-    fillStyle: "green",
-    translation: [200, 200],
-    rotation: memory.frameCount % 360
-}]
-```
+Add a new variable to memory- `frameCount`, and give an initial value, like 100. Then modify the "Draw Star" chip to rotate the star by this number of degrees, by assigning the expression `memory.frameCount % 360` to the "rotate" pin.
 
 Next, add an emitter that simply increments the frame count in memory. When you hit play, you should see a rotating star.
 
@@ -402,27 +365,13 @@ Let's imagine that we want two of these stars, but in different positions. To do
 
 ![star pins](images/starPins.png)
 
-Alter the "Draw star" emitter to use this circuit pin for its translation attribute:
-
-```javascript
-[{
-    type: "path",
-    points: transformers.makeStarPoints(5, 50, 100),
-    fillStyle: "green",
-    translation: circuit.position,
-    rotation: memory.frameCount % 360
-}]
-```
+Alter the "Draw star" emitter to use this circuit pin for its position attribute.
 
 Finally, we can go back to the main chip by pressing the "home" button. Drag and drop another circuit chip besides the first one. Click the edit button on each, and give a different value for the position pin, like `[200, 200]` for one and `[700, 400]` for the other. When you click play, you should see two different stars spinning at the same speed.
 
 ![balls and stars](images/ballsAndStars.png)
 
 What's great about circuits is that we can inspect them in the same way as the rest of the system, by recording a session and seeing how their memory changes.
-
-Once last thing- there's a quick way to move chips around between circuits. Just press the arrow button next to a chip on the board and select what circuit you want to move it to. It will show up as the last chip of the top chip.
-
-![move circuit button](images/moveCircuitButton.png)
 
 
 ## Step 11: Mashup with Drag and Drop
