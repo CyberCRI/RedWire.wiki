@@ -24,7 +24,12 @@ To get the project dependencies go to the client folder `RedWire/client` and the
 
 ## Build
 
-To then compile the code as soon as it is edited, type in the same folder:
+To then compile the code, type in the client folder:
+```
+ grunt build
+```
+
+If you will be making lots of changes, it is more convenient to have the code recompiled continuously. To do so, type:
 ```
  grunt watch
 ```
