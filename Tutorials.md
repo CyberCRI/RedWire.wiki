@@ -141,7 +141,7 @@ This circle is beautiful, of course. But let's use some professional artwork for
 
 ## Step 5: Images
 
-Why not a background image? Grab the wallpapers from the awesome [A MAZE game festival](http://amaze-berlin.de): [day](images/amaze/amazeberlin2014wp_day_1920x1080.jpg) and [night]([day](images/amaze/amazeberlin2014wp_night_1920x1080.jpg). Then you can drag them onto the assets panel.
+Why not a background image? Grab the wallpapers from the awesome [A MAZE game festival](http://amaze-berlin.de): [day](images/amaze/amazeberlin2014wp_day_1920x1080.jpg) and [night](images/amaze/amazeberlin2014wp_night_1920x1080.jpg). Then you can drag them onto the assets panel.
 
 Each asset has a name. By default the name is equal to the filename used to import it, but you can click on the name to change it. In this case, let's change the name to "amaze".
 
