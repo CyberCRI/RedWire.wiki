@@ -365,7 +365,7 @@ Let's imagine that we want two of these stars, but in different positions. To do
 
 ![star pins](images/starPins.png)
 
-Alter the "Draw star" emitter to use this circuit pin for its position attribute.
+Alter the "Draw star" emitter to use this circuit pin for its position attribute (`circuit.position`).
 
 Finally, we can go back to the main chip by pressing the "home" button. Drag and drop another circuit chip besides the first one. Click the edit button on each, and give a different value for the position pin, like `[200, 200]` for one and `[700, 400]` for the other. When you click play, you should see two different stars spinning at the same speed.
 
