@@ -10,7 +10,7 @@ Click on the "Remix Me With RedWire" button at the bottom of the page where you 
 
 You should arrive at a page like this:
 
-![](02)
+![](images/colourCharge/02.png)
 
 The interface is divided in 6 modulable windows:
 A - The list of chips. It is the toolbox where we take the chips to drag and drop them on the Board (E)
@@ -24,13 +24,13 @@ For the edition of levels, we only need the Board and the Memory.
 
 ## 1 - See what we will edit
 
-![](03)
+![](images/colourCharge/03.png)
 
 As you see, there are 3 chips in the Board. There format is: Icon; name; (Type); bunch of icons.
 
 The chip named "Display level preview" is a Splitter. This kind of chip goes through all instances of a memory. This one goes through all the instances of levels (each level basically). Let's UNMUTE it.
 
-![](04)
+![](images/colourCharge/04.png)
 
 We use this function in order to preview the level we will create. Now click on the pencil in the bunch of icons at the right of the Splitter.
 
@@ -38,11 +38,11 @@ The section "Split(required)" give to the Splitter what array he must go through
 
 So what chip "Display level preview" is doing is displaying a preview of the level two. The number is the number of the level here:
 
-![](05)
+![](images/colourCharge/05.png)
 
 We use the Splitter to access the level 2. Lets open the level 2 and see what is within it.
 
-![](06)
+![](images/colourCharge/06.png)
 
 There are 16 elements, all of them have 3 arguments. Each of these 16 elements are a sphere, and the 3 arguments are the position in x, in y, and the color (between 1 and 6).
 
@@ -51,23 +51,23 @@ If you want to change a level, change the parameters of each sphere and then ref
 When you are done modifying the level two (or another), lets mute the Splitter again and try your changes in game.
 To do so, click on the blue button at the right of the RedWire logo.
 
-![](07)
+![](images/colourCharge/07.png)
 
 ## 2 - Create a new level 
 
 If you want to create a new level, just duplicate an instance in the "allLevels" array.
 
-![](08)
+![](images/colourCharge/08.png)
 
 If you want to create a new color sphere, just duplicate an instance within your level.
 
-![](09)
+![](images/colourCharge/09.png)
 
 ## 3 - Saving your levels
 
 To save your levels, you need to have your own copy of the game. To do so you have to login, then click on the button "Fork". That will create a copy of the original game on the server.
 
-![](10)
+![](images/colourCharge/10.png)
 
 To save your game, just click on the "Publish" button. That will save your changes and create a copy of the game in this list: https://redwire.io/game/list
 
