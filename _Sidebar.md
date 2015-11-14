@@ -1,10 +1,13 @@
-Game making:
+Tutorials:
 
 - [Tutorials](Tutorials)
+- [Creating New Levels for Colour Charge game](Creating-New-Levels-for-Colour-Charge-game)
+
+Reference:
+
 - [Toolbox Reference](Standard-Toolbox-Reference)
 - [IO Buffers](IO-buffers)
 - [Open Game Resources](Open-Game-Resources)
-- [Creating New Levels for Colour Charge game](Creating-New-Levels-for-Colour-Charge-game)
 
 Development:
 
