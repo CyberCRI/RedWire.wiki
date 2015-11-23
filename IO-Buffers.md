@@ -9,6 +9,8 @@ IO buffers are the only way for code on the RedWire platform to read or write to
 The keyboard IO buffer is input-only. It provides the a single value:
 
 *   `keysDown`: An object containing as keys all the keyboard keys considered pressed for this game loop. To find out which keycode to check for, check out [this keycode table].
+*   `keysJustDown`: An object like `keysDown`, but containing only the keys that were first pressed this frame.
+*   `keysJustUp`: An object like `keysDown`, but containing only the keys that just came up this frame.
 
 Example: `if(io.keysDown["38"]) log.info("up arrow pressed");`
 
