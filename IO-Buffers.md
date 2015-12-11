@@ -276,12 +276,20 @@ The `io.metrics` buffer also contains an `events` buffer. It's used much like dr
 
 A popular way to distribute surveys is via Google Forms. RedWire has a feature for generating a link your Google Form survey that can pre-fill a form element with information provided by your game, such as a unique ID.
 
-To use it, first create your survey with Google Forms. Then click the "Send Form" button, which will provide a link to send. We need to get the the ID, which is the random letters and numbers found in the middle of the URL. For example, if the link is `https://docs.google.com/forms/d/1PLjYxyHhVo1B29PiMTyXK4L99C6dM_RebbKMKj5_jjY/viewform?usp=send_form` then the ID is `1PLjYxyHhVo1B29PiMTyXK4L99C6dM_RebbKMKj5_jjY`. 
+To use it, first create your survey with Google Forms. Then click the "Send Form" button, which will provide a link to send. We need to get the the ID, which is made up of the random letters and numbers found in the middle of the URL. For example, if the link is `https://docs.google.com/forms/d/1PLjYxyHhVo1B29PiMTyXK4L99C6dM_RebbKMKj5_jjY/viewform?usp=send_form` then the ID is `1PLjYxyHhVo1B29PiMTyXK4L99C6dM_RebbKMKj5_jjY`. 
 
-Next, drag the `Show Survey Link` chip onto the board. The first parameter, `survey`, is the unique ID that you just found, quoted as a string. The last parameter, `ioSurvey`, should be set to `io.survey`. 
+Next, drag the `Show Survey Link` chip onto the board. The first pin, `survey`, is the unique ID that you just found, quoted as a string. The last pin, `ioSurvey`, should be set to `io.survey`. 
 
+If you want RedWire to pre-fill one of the fields in your survey to include a unique ID such as the player ID from RedMetrics, you need to take a few more steps. First, create a text box that you want RedWire to fill in. Next, visit the actual survey by clicking "View Live Form" in Google Forms. Now right-click on the text box and pick "Inspect" (the actual commande depends on your browser). You should be able to see the HTML source code that generates the text box, which will look something like the following:
+
+```html
+<input type="text" name="entry.615108944" value="111" class="ss-q-short valid" id="entry_615108944" dir="auto" aria-label="External Id  " title="">  
+```
+
+What you're looking for is the "id" field. In this case, it is `entry_615108944`. Now copy that value, and put it as the string value of the `idField` pin. For the `idValue` pin, provide whatever you want to pre-fill the text field with. Now when the player clicks on the link, the survey will pre-fill with the value that you provide.
+
+The survey link will show as long as the chip is active.
  
-
 
 [this keycode table]: http://www.cambiaresearch.com/articles/15/javascript-char-codes-key-codes 
 [Mozilla's demo]: https://developer.mozilla.org/samples/canvas-tutorial/6_1_canvas_composite.html
