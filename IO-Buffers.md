@@ -272,6 +272,16 @@ The `io.metrics` buffer also contains an `events` buffer. It's used much like dr
 * section - String. Section String describing what "level" the player was in when the event occured. Adding more elements separated by points specifiy the section within a hierarchy. For example, “level1.section2.subsection3”
 * coordinates - Array. Coordinate where the event occurred 
 
+## Survey
+
+A popular way to distribute surveys is via Google Forms. RedWire has a feature for generating a link your Google Form survey that can pre-fill a form element with information provided by your game, such as a unique ID.
+
+To use it, first create your survey with Google Forms. Then click the "Send Form" button, which will provide a link to send. We need to get the the ID, which is the random letters and numbers found in the middle of the URL. For example, if the link is `https://docs.google.com/forms/d/1PLjYxyHhVo1B29PiMTyXK4L99C6dM_RebbKMKj5_jjY/viewform?usp=send_form` then the ID is `1PLjYxyHhVo1B29PiMTyXK4L99C6dM_RebbKMKj5_jjY`. 
+
+Next, drag the `Show Survey Link` chip onto the board. The first parameter, `survey`, is the unique ID that you just found, quoted as a string. The last parameter, `ioSurvey`, should be set to `io.survey`. 
+
+ 
+
 
 [this keycode table]: http://www.cambiaresearch.com/articles/15/javascript-char-codes-key-codes 
 [Mozilla's demo]: https://developer.mozilla.org/samples/canvas-tutorial/6_1_canvas_composite.html
