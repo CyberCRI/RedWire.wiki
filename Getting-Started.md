@@ -1,7 +1,7 @@
 ## Prerequisites
 
 * [Redis](https://redis.io/)
-* Possible [MongoDB](https://docs.mongodb.com/manual/installation/) 
+* Possibly [MongoDB](https://docs.mongodb.com/manual/installation/) 
 * [Node.js](http://nodejs.org/) - version 6 and up
 * [NPM](https://npmjs.org/)
 * Global installation of [Deployd](http://deployd.com/), bower, grunt-cli, and coffee-script:
