@@ -1,10 +1,12 @@
 ## Prerequisites
 
-* [Node.js](http://nodejs.org/)
+* [Redis](https://redis.io/)
+* Possible [MongoDB](https://docs.mongodb.com/manual/installation/) 
+* [Node.js](http://nodejs.org/) - version 6 and up
 * [NPM](https://npmjs.org/)
-* Global installation of Deployd, bower, et grunt-cli:
+* Global installation of [Deployd](http://deployd.com/), bower, grunt-cli, and coffee-script:
 ```
- sudo npm install -g deployd bower grunt-cli
+ sudo npm install -g deployd bower grunt-cli coffee-script
 ```
 
 ## Getting the code
